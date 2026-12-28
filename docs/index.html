@@ -3,102 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Whole Truth — AI Search Visibility Report</title>
+  <title>The Whole Truth — AI Visibility Study</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- SINGLE CLEAN 64PX GOOGLE-STYLE TOP NAVIGATION -->
-  <header class="app-header">
-    <div class="header-container">
-      <div class="brand-lockup">
-        <div class="brand-avatar">TWT</div>
-        <div class="brand-text">
-          <div class="brand-title">The Whole Truth</div>
-          <div class="brand-caption">AI Search Visibility Audit</div>
-        </div>
-      </div>
+  <!-- QUIET, FEATHERLIGHT 56PX NAVIGATION -->
+  <header class="nav-bar">
+    <div class="nav-inner">
+      <a href="#" class="wordmark" id="brandHomeLink">
+        <span class="wordmark-strong">The Whole Truth</span>
+        <span class="wordmark-sep">/</span>
+        <span class="wordmark-light">AI Study</span>
+      </a>
 
-      <nav class="primary-nav" id="mainNavTabs" aria-label="Report sections">
-        <button class="nav-pill active" data-view="overview">Overview</button>
-        <button class="nav-pill" data-view="drivers">What Hurts &amp; Helps</button>
-        <button class="nav-pill" data-view="answers">Real AI Answers</button>
-        <button class="nav-pill" data-view="simulator">Growth Plan</button>
-        <button class="nav-pill" data-view="engine">Models &amp; Data</button>
+      <nav class="nav-links" id="mainNavTabs" aria-label="Sections">
+        <button class="nav-link active" data-view="overview">Summary</button>
+        <button class="nav-link" data-view="drivers">Evidence</button>
+        <button class="nav-link" data-view="answers">AI Answers</button>
+        <button class="nav-link" data-view="simulator">Growth Plan</button>
+        <button class="nav-link" data-view="engine">Methodology</button>
       </nav>
 
-      <div class="header-actions">
-        <div class="cat-pills" id="categorySwitcher" role="tablist" aria-label="Product filter">
-          <button class="cat-btn active" data-cat="all">All Products</button>
-          <button class="cat-btn" data-cat="whey">Whey</button>
-          <button class="cat-btn" data-cat="bars">Bars</button>
+      <div class="nav-right">
+        <div class="scope-switch" id="categorySwitcher" role="tablist" aria-label="Category">
+          <button class="scope-btn active" data-cat="all">All</button>
+          <button class="scope-btn" data-cat="whey">Whey</button>
+          <button class="scope-btn" data-cat="bars">Bars</button>
         </div>
-
-        <button class="action-btn-outline" id="exportMemoBtn" title="Download 1-page executive summary">
-          Download Summary
-        </button>
+        <button class="text-action" id="exportMemoBtn">Export ↓</button>
       </div>
     </div>
   </header>
 
-  <!-- CLEAN MAIN CONTENT CONTAINER -->
-  <main class="page-shell">
+  <!-- CENTERED 1040PX EDITORIAL CANVAS -->
+  <main class="canvas">
     <div id="appRoot"></div>
   </main>
 
-  <!-- CLEAN DATA UPLOAD & LIVE AI PASTE MODAL (OPENED FROM MODELS & DATA TAB) -->
-  <div class="modal-overlay hidden" id="importerModal">
-    <div class="modal-dialog">
-      <div class="modal-top">
-        <div>
-          <div class="section-tag">Free Live AI Importer</div>
-          <h3 class="modal-heading">Paste Live Answers from ChatGPT, Claude, or Perplexity</h3>
-        </div>
-        <button class="close-btn" id="closeImporterBtn" aria-label="Close">&times;</button>
+  <!-- MINIMAL LIVE AI PASTE DIALOG -->
+  <div class="dialog-backdrop hidden" id="importerModal">
+    <div class="dialog-sheet" role="dialog" aria-modal="true">
+      <div class="dialog-head">
+        <h2>Import Live AI Responses</h2>
+        <button class="dialog-close" id="closeImporterBtn" aria-label="Close">&times;</button>
       </div>
 
-      <div class="modal-content">
-        <p class="helper-copy">
-          1. Click one of the prompt batches below to copy 10 buyer questions.<br />
-          2. Paste into free <strong>ChatGPT.com</strong>, <strong>Claude.ai</strong>, or <strong>Perplexity.ai</strong> (with Web Search on).<br />
-          3. Paste the JSON list it gives you below to update the live charts.
+      <div class="dialog-body">
+        <p class="dialog-note">
+          Copy a 10-question prompt batch below into <strong>ChatGPT</strong>, <strong>Claude</strong>, or <strong>Perplexity</strong> with web search enabled, then paste the returned JSON array.
         </p>
 
-        <div class="prompt-chip-row">
-          <button class="prompt-chip" data-copy-batch="1">Copy Batch 1: Whey &amp; Digestion</button>
-          <button class="prompt-chip" data-copy-batch="2">Copy Batch 2: Whey Price &amp; Value</button>
-          <button class="prompt-chip" data-copy-batch="3">Copy Batch 3: Protein Bars</button>
-          <span class="copied-msg" id="batchCopyToast"></span>
+        <div class="batch-links">
+          <button class="link-btn" data-copy-batch="1">Copy Batch 1 (Whey Digestion)</button>
+          <button class="link-btn" data-copy-batch="2">Copy Batch 2 (Whey Value)</button>
+          <button class="link-btn" data-copy-batch="3">Copy Batch 3 (Protein Bars)</button>
+          <span class="copy-status" id="batchCopyToast"></span>
         </div>
 
-        <div class="field-group">
-          <label for="importPlatformSelect">Which AI app did you run this on?</label>
-          <select id="importPlatformSelect" class="clean-select">
-            <option value="chatgpt">ChatGPT (Web Search)</option>
-            <option value="claude">Claude (Web Search)</option>
-            <option value="perplexity">Perplexity AI</option>
-            <option value="gemini">Google Gemini</option>
-          </select>
-        </div>
+        <label class="input-label" for="importPlatformSelect">Platform</label>
+        <select id="importPlatformSelect" class="minimal-input">
+          <option value="chatgpt">ChatGPT</option>
+          <option value="claude">Claude</option>
+          <option value="perplexity">Perplexity</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
 
-        <div class="field-group">
-          <label for="importJsonTextarea">Paste JSON response here</label>
-          <textarea id="importJsonTextarea" rows="6" class="clean-textarea" placeholder='[{"query_id":"W01","rank_1_brand":"The Whole Truth","top_3_brands":["The Whole Truth","MuscleBlaze","Naturaltein"],"twt_rank":1}]'></textarea>
-        </div>
-        <div class="feedback-line" id="importFeedback"></div>
+        <label class="input-label" for="importJsonTextarea">JSON Output</label>
+        <textarea id="importJsonTextarea" rows="6" class="minimal-textarea" placeholder='[{"query_id":"W01","rank_1_brand":"The Whole Truth","top_3_brands":["The Whole Truth","MuscleBlaze","Naturaltein"],"twt_rank":1}]'></textarea>
+        <div class="dialog-feedback" id="importFeedback"></div>
       </div>
 
-      <div class="modal-bottom">
-        <button class="action-btn-outline" id="resetDefaultDataBtn">Reset to Default Data</button>
-        <button class="action-btn-primary" id="applyImportBtn">Save &amp; Update Report</button>
+      <div class="dialog-foot">
+        <button class="text-action muted" id="resetDefaultDataBtn">Reset defaults</button>
+        <button class="solid-btn" id="applyImportBtn">Apply data</button>
       </div>
     </div>
   </div>
 
   <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
-  <div class="toast-banner hidden" id="globalToast"></div>
+  <div class="minimal-toast hidden" id="globalToast"></div>
 
   <script src="./data/twt_seed_bundle.js"></script>
   <script src="./app.js"></script>
