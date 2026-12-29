@@ -311,7 +311,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
       </div>
 
       <div class="bento-3">
-        <div class="bento-card stagger" style="--d:35ms">
+        <div class="bento-card stagger" style="--d:15ms">
           <div class="bento-label">
             <span>Current #1 Win Rate</span>
             <span class="apple-tag tag-blue">Top 3 in ${cat.twt_top3_shortlist_pct.toFixed(0)}%</span>
@@ -322,7 +322,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
           <p class="bento-caption">Share of Indian buyer queries where AI names The Whole Truth its #1 pick with live search on.</p>
         </div>
 
-        <div class="bento-card stagger" style="--d:70ms">
+        <div class="bento-card stagger" style="--d:30ms">
           <div class="bento-label">
             <span>Live Web Search Drag</span>
             <span class="apple-tag tag-red">${cat.twt_memory_share_pct.toFixed(1)}% &rarr; ${cat.twt_search_share_pct.toFixed(1)}%</span>
@@ -333,7 +333,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
           <p class="bento-caption">Drop caused by 3 recurring <code>r/Fitness_India</code> threads on ₹/gram cost and bar calories.</p>
         </div>
 
-        <div class="bento-card stagger" style="--d:105ms">
+        <div class="bento-card stagger" style="--d:45ms">
           <div class="bento-label">
             <span>Potential With Fixes</span>
             <span class="apple-tag tag-green">${sim.isLeader ? "#1 Category Leader" : "Strong #2"}</span>
@@ -349,7 +349,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
       </div>
 
       <div class="bento-2">
-        <div class="bento-card stagger" style="--d:140ms">
+        <div class="bento-card stagger" style="--d:60ms">
           <div class="card-title-row">
             <div>
               <h2 class="card-h2">Performance by AI Assistant</h2>
@@ -359,7 +359,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
           <div class="clean-rows">${platformsHtml}</div>
         </div>
 
-        <div class="bento-card stagger" style="--d:175ms">
+        <div class="bento-card stagger" style="--d:75ms">
           <div class="card-title-row">
             <div>
               <h2 class="card-h2">Market Standing</h2>
@@ -374,7 +374,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
         </div>
       </div>
 
-      <div class="bento-card stagger" style="--d:210ms">
+      <div class="bento-card stagger" style="--d:90ms">
         <div class="card-title-row">
           <div>
             <h2 class="card-h2">Win Rate Across Buyer Segments</h2>
