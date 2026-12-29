@@ -313,8 +313,7 @@ else:
 # ==============================================================================
 # 4. LIVE EVIDENCE HARVESTER (JSON + RSS FALLBACK + GEMINI GROUNDING + FLOOR)
 # ==============================================================================
-import requests, trafilatura
-from youtube_transcript_api import YouTubeTranscriptApi
+import requests
 
 EVIDENCE_CKPT = CHECKPOINT_DIR / "02_live_evidence_corpus.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"}
@@ -756,9 +755,9 @@ from pathlib import Path
 
 nb_out = Path(r"C:\Users\Mitesh\.gemini\antigravity\scratch\twt-geo-intelligence\colab\TWT_GEO_G4_WindTunnel_OptionA.ipynb")
 c1 = [
-    "!pip install -q --upgrade pip uv\n",
-    "!uv pip install --system -q vllm google-genai pydantic requests beautifulsoup4 trafilatura youtube-transcript-api\n",
-    'print("Packages installed! Now run Cell 2.")',
+    "import sys, subprocess\n",
+    'subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "vllm", "google-genai", "pydantic", "requests"])\n',
+    'print("Packages installed into active kernel! If Colab shows Restart session, click it, then run Cell 2.")',
 ]
 c2_lines = [line + "\n" for line in GOLD_CELL_2.strip().split("\n")]
 c2_lines[-1] = c2_lines[-1].rstrip("\n")
