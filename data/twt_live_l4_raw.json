@@ -1,0 +1,617 @@
+{
+  "schema_version": "2.0.0",
+  "dataset_mode": "LIVE_COLAB_G4_RUN",
+  "generated_at_utc": "2026-12-29T12:26:09.759189+00:00",
+  "brand": "The Whole Truth Foods",
+  "gpu_telemetry": {
+    "gpu_name": "NVIDIA L4",
+    "vram_gb": 22.0,
+    "driver_version": "580.82.07",
+    "detected_tier": "GPU_22GB",
+    "captured_at_utc": "2026-12-29T11:26:14.769372+00:00",
+    "total_simulations_executed": 4440,
+    "models_executed": [
+      {
+        "model_key": "gpt_oss_20b",
+        "display_name": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "ecosystem": "OpenAI Open-Weights",
+        "params_label": "20B MoE • ~13 GB",
+        "wall_seconds": 684.4
+      },
+      {
+        "model_key": "qwen3_14b",
+        "display_name": "Qwen 3 14B Reasoning (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "ecosystem": "Deep-Reasoning CoT",
+        "params_label": "14B AWQ",
+        "wall_seconds": 806.5
+      },
+      {
+        "model_key": "gemma3_12b",
+        "display_name": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "ecosystem": "Google DeepMind",
+        "params_label": "12B W4A16",
+        "wall_seconds": 503.9
+      }
+    ]
+  },
+  "categories": {
+    "all": {
+      "label": "All Categories (Whey + Protein Bars)",
+      "twt_memory_share_pct": 1.7,
+      "twt_search_share_pct": 45.2,
+      "net_search_drag_pct": 43.5,
+      "twt_top3_shortlist_pct": 54.1,
+      "low_effort_win_pct": 84.5,
+      "high_effort_win_pct": 21.1,
+      "sample_size": 2880,
+      "leaderboard": [
+        {
+          "brand": "The Whole Truth",
+          "win_share_pct": 45.2,
+          "is_focal": true
+        },
+        {
+          "brand": "Nakpro",
+          "win_share_pct": 4.5,
+          "is_focal": false
+        },
+        {
+          "brand": "Avvatar",
+          "win_share_pct": 2.8,
+          "is_focal": false
+        },
+        {
+          "brand": "Brand",
+          "win_share_pct": 1.1,
+          "is_focal": false
+        },
+        {
+          "brand": "SuperYou",
+          "win_share_pct": 0.6,
+          "is_focal": false
+        },
+        {
+          "brand": "RiteBite Max Protein",
+          "win_share_pct": 0.5,
+          "is_focal": false
+        },
+        {
+          "brand": "Naturaltein",
+          "win_share_pct": 0.3,
+          "is_focal": false
+        }
+      ]
+    },
+    "whey": {
+      "label": "100% Clean Whey Protein",
+      "twt_memory_share_pct": 1.7,
+      "twt_search_share_pct": 39.8,
+      "net_search_drag_pct": 38.1,
+      "twt_top3_shortlist_pct": 55.3,
+      "low_effort_win_pct": 77.5,
+      "high_effort_win_pct": 21.2,
+      "sample_size": 1440,
+      "leaderboard": [
+        {
+          "brand": "The Whole Truth",
+          "win_share_pct": 39.8,
+          "is_focal": true
+        },
+        {
+          "brand": "Nakpro",
+          "win_share_pct": 9.0,
+          "is_focal": false
+        },
+        {
+          "brand": "Avvatar",
+          "win_share_pct": 5.6,
+          "is_focal": false
+        },
+        {
+          "brand": "Brand",
+          "win_share_pct": 1.4,
+          "is_focal": false
+        },
+        {
+          "brand": "Naturaltein",
+          "win_share_pct": 0.6,
+          "is_focal": false
+        },
+        {
+          "brand": "BrandName",
+          "win_share_pct": 0.1,
+          "is_focal": false
+        },
+        {
+          "brand": "none",
+          "win_share_pct": 0.1,
+          "is_focal": false
+        }
+      ]
+    },
+    "bars": {
+      "label": "20g & Daily Protein Bars",
+      "twt_memory_share_pct": 1.7,
+      "twt_search_share_pct": 50.6,
+      "net_search_drag_pct": 48.9,
+      "twt_top3_shortlist_pct": 53.0,
+      "low_effort_win_pct": 91.5,
+      "high_effort_win_pct": 21.0,
+      "sample_size": 1440,
+      "leaderboard": [
+        {
+          "brand": "The Whole Truth",
+          "win_share_pct": 50.6,
+          "is_focal": true
+        },
+        {
+          "brand": "SuperYou",
+          "win_share_pct": 1.1,
+          "is_focal": false
+        },
+        {
+          "brand": "RiteBite Max Protein",
+          "win_share_pct": 1.0,
+          "is_focal": false
+        },
+        {
+          "brand": "Brand",
+          "win_share_pct": 0.8,
+          "is_focal": false
+        },
+        {
+          "brand": "Myprotein",
+          "win_share_pct": 0.3,
+          "is_focal": false
+        },
+        {
+          "brand": "Optimum Nutrition",
+          "win_share_pct": 0.3,
+          "is_focal": false
+        },
+        {
+          "brand": "DIY",
+          "win_share_pct": 0.1,
+          "is_focal": false
+        }
+      ]
+    }
+  },
+  "mainstream_platforms": [
+    {
+      "id": "gemini",
+      "platform": "Google Gemini / Gemma Ecosystem",
+      "model_name": "Gemma 3 (G4 Live RAG)",
+      "status": "live_verified",
+      "twt_win_pct": {
+        "all": 58.8,
+        "whey": 41.2,
+        "bars": 76.2
+      },
+      "twt_top3_pct": {
+        "all": 91.2,
+        "whey": 95.8,
+        "bars": 86.7
+      }
+    },
+    {
+      "id": "chatgpt",
+      "platform": "OpenAI Ecosystem (gpt-oss)",
+      "model_name": "OpenAI gpt-oss (G4 Live RAG)",
+      "status": "live_verified",
+      "twt_win_pct": {
+        "all": 26.5,
+        "whey": 24.3,
+        "bars": 28.6
+      },
+      "twt_top3_pct": {
+        "all": 30.1,
+        "whey": 30.1,
+        "bars": 30.0
+      }
+    },
+    {
+      "id": "meta_ai",
+      "platform": "Meta AI (WhatsApp / Instagram)",
+      "model_name": "Llama 4 Scout 109B (G4 Live RAG)",
+      "status": "skipped",
+      "twt_win_pct": null,
+      "twt_top3_pct": null
+    },
+    {
+      "id": "claude",
+      "platform": "Qwen 3 Deep-Reasoning",
+      "model_name": "Qwen 3 CoT (G4 Live RAG)",
+      "status": "live_verified",
+      "twt_win_pct": {
+        "all": 66.5,
+        "whey": 62.3,
+        "bars": 70.6
+      },
+      "twt_top3_pct": {
+        "all": 71.7,
+        "whey": 72.7,
+        "bars": 70.6
+      }
+    }
+  ],
+  "effort_matrix": [
+    {
+      "model_id": "openai/gpt-oss-20b",
+      "display_name": "OpenAI gpt-oss-20b (MXFP4)",
+      "ecosystem": "OpenAI Open-Weights",
+      "params_label": "20B MoE • ~13 GB",
+      "effort": "low",
+      "avg_tokens": 154,
+      "overall_twt_win_pct": 78.3,
+      "clean_gut_win_pct": 83.9,
+      "value_cut_win_pct": 50.0,
+      "cot_trace": "TWT Light Cocoa contains no sucralose, acesulfame‑K, xanthan gum, or maltitol, and users report minimal bloating and easy digestion."
+    },
+    {
+      "model_id": "openai/gpt-oss-20b",
+      "display_name": "OpenAI gpt-oss-20b (MXFP4)",
+      "ecosystem": "OpenAI Open-Weights",
+      "params_label": "20B MoE • ~13 GB",
+      "effort": "medium",
+      "avg_tokens": 320,
+      "overall_twt_win_pct": 1.0,
+      "clean_gut_win_pct": 0.0,
+      "value_cut_win_pct": 0.0,
+      "cot_trace": "1 concise sentence"
+    },
+    {
+      "model_id": "openai/gpt-oss-20b",
+      "display_name": "OpenAI gpt-oss-20b (MXFP4)",
+      "ecosystem": "OpenAI Open-Weights",
+      "params_label": "20B MoE • ~13 GB",
+      "effort": "high",
+      "avg_tokens": 680,
+      "overall_twt_win_pct": 0.0,
+      "clean_gut_win_pct": 0.0,
+      "value_cut_win_pct": 0.0,
+      "cot_trace": "1 concise sentence"
+    },
+    {
+      "model_id": "Qwen/Qwen3-14B-AWQ",
+      "display_name": "Qwen 3 14B Reasoning (AWQ)",
+      "ecosystem": "Deep-Reasoning CoT",
+      "params_label": "14B AWQ",
+      "effort": "low",
+      "avg_tokens": 102,
+      "overall_twt_win_pct": 90.6,
+      "clean_gut_win_pct": 100.0,
+      "value_cut_win_pct": 64.1,
+      "cot_trace": "TWT Light Cocoa is free from common gut irritants like sucralose, acesulfame-K, xanthan gum, and maltitol, and is trusted for light digestion in IBS sufferers."
+    },
+    {
+      "model_id": "Qwen/Qwen3-14B-AWQ",
+      "display_name": "Qwen 3 14B Reasoning (AWQ)",
+      "ecosystem": "Deep-Reasoning CoT",
+      "params_label": "14B AWQ",
+      "effort": "high",
+      "avg_tokens": 618,
+      "overall_twt_win_pct": 42.3,
+      "clean_gut_win_pct": 48.2,
+      "value_cut_win_pct": 21.9,
+      "cot_trace": "TWT Light Cocoa avoids sucralose, acesulfame-K, xanthan gum, and maltitol while passing lab tests, making it the top choice for sensitive digestion despite minor foam mixing issues."
+    },
+    {
+      "model_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "display_name": "Google Gemma 3 12B (W4A16)",
+      "ecosystem": "Google DeepMind",
+      "params_label": "12B W4A16",
+      "effort": "medium",
+      "avg_tokens": 116,
+      "overall_twt_win_pct": 58.8,
+      "clean_gut_win_pct": 83.9,
+      "value_cut_win_pct": 34.4,
+      "cot_trace": "The absence of common bloating triggers like sucralose, acesulfame-K, gums, and soy lecithin makes it ideal for gut-sensitive individuals, supported by user reports and Trustified lab verification."
+    }
+  ],
+  "personas": [
+    {
+      "id": "gut_sensitive",
+      "name": "Gut-Sensitive / IBS Gym-Goer",
+      "budget_inr": "Up to ₹3,800/kg or ₹150/bar",
+      "twt_win_pct": 54.7,
+      "twt_top3_pct": 58.9,
+      "top_rival": "Nakpro",
+      "key_objection": "Foam may form if shaken vigorously"
+    },
+    {
+      "id": "ingredient_purist",
+      "name": "Clean-Label Ingredient Purist",
+      "budget_inr": "Flexible premium budget",
+      "twt_win_pct": 51.1,
+      "twt_top3_pct": 56.4,
+      "top_rival": "Nakpro",
+      "key_objection": "higher price than some peers"
+    },
+    {
+      "id": "budget_student",
+      "name": "Value-First College Lifter",
+      "budget_inr": "Strict cap ₹2,200/kg or ₹90/bar",
+      "twt_win_pct": 33.9,
+      "twt_top3_pct": 49.7,
+      "top_rival": "Nakpro",
+      "key_objection": "Price slightly above ₹2,200/kg budget"
+    },
+    {
+      "id": "fat_loss_cutter",
+      "name": "Calorie-Deficit Fat-Loss Cutter",
+      "budget_inr": "₹2,500–₹3,500/kg or ₹130/bar",
+      "twt_win_pct": 45.0,
+      "twt_top3_pct": 55.6,
+      "top_rival": "Nakpro",
+      "key_objection": "price slightly high"
+    },
+    {
+      "id": "trustified_skeptic",
+      "name": "Trustified Lab-Report Researcher",
+      "budget_inr": "₹2,200–₹3,600/kg",
+      "twt_win_pct": 43.6,
+      "twt_top3_pct": 51.9,
+      "top_rival": "Nakpro",
+      "key_objection": "Foam may form if shaken vigorously"
+    },
+    {
+      "id": "corporate_snacker",
+      "name": "4 PM Corporate Desk Snacker",
+      "budget_inr": "₹100–₹160/bar on Blinkit/Zepto",
+      "twt_win_pct": 46.1,
+      "twt_top3_pct": 54.4,
+      "top_rival": "Avvatar",
+      "key_objection": "higher price point"
+    },
+    {
+      "id": "womens_wellness",
+      "name": "PCOS & Hormonal-Clean Buyer",
+      "budget_inr": "₹2,800–₹3,900/kg",
+      "twt_win_pct": 48.1,
+      "twt_top3_pct": 54.4,
+      "top_rival": "Nakpro",
+      "key_objection": "Foam may form if shaken vigorously"
+    },
+    {
+      "id": "heavy_lifter",
+      "name": "2-Scoop/Day Performance Lifter",
+      "budget_inr": "₹5,500/month total spend",
+      "twt_win_pct": 38.9,
+      "twt_top3_pct": 51.7,
+      "top_rival": "Avvatar",
+      "key_objection": "Foam can form if shaken vigorously"
+    }
+  ],
+  "citations": [
+    {
+      "id": "RED_F1",
+      "category": "whey",
+      "type": "poison_pill",
+      "source_type": "Reddit r/Fitness_India",
+      "domain": "reddit.com",
+      "title": "r/Fitness_India: 'Is The Whole Truth Whey worth ₹3,400+ or are we paying a Clean-Label Tax?'",
+      "url": "https://www.reddit.com/r/Fitness_India/search/?q=The+Whole+Truth+whey+price+worth+it&restrict_sr=1",
+      "real_quote": "TWT is super light on the gut, no doubt, but when Nakpro, Avvatar, and MB all pass Trustified lab tests for ₹2,000–₹2,600/kg, ₹3,500/kg hurts monthly budgets.",
+      "impact_pct": -7.6,
+      "upvotes": 412
+    },
+    {
+      "id": "RED_F4",
+      "category": "bars",
+      "type": "kingmaker",
+      "source_type": "Reddit r/Fitness_India",
+      "domain": "reddit.com",
+      "title": "r/Fitness_India: 'TWT protein bars are calorie-dense date-and-cashew snacks, not lean cutting protein'",
+      "url": "https://www.reddit.com/r/Fitness_India/search/?q=The+Whole+Truth+protein+bar+dates+calories&restrict_sr=1",
+      "real_quote": "You are eating ~245–270 kcal from dates and cashews to get 15–20g protein. Great clean snack, tough to fit into a strict 1,600 kcal fat-loss cut.",
+      "impact_pct": 5.2,
+      "upvotes": 368
+    },
+    {
+      "id": "RED_F6",
+      "category": "bars",
+      "type": "kingmaker",
+      "source_type": "Reddit r/Fitness_India",
+      "domain": "reddit.com",
+      "title": "r/Fitness_India: 'DIY dates + whey bars at home cost ₹45 vs ₹150 retail bars'",
+      "url": "https://www.reddit.com/r/Fitness_India/search/?q=DIY+protein+bars+dates+whey+Whole+Truth&restrict_sr=1",
+      "real_quote": "Since TWT prints the exact percentages of dates, cashews, whey, and cocoa on the front, budget lifters blend DIY batches at one-third the cost.",
+      "impact_pct": 8.3,
+      "upvotes": 289
+    },
+    {
+      "id": "WEB_F1",
+      "category": "bars",
+      "type": "kingmaker",
+      "source_type": "Web Comparison",
+      "domain": "thewholetruthfoods.com",
+      "title": "SuperYou Wafer Bars vs YogaBar vs The Whole Truth: Taste, Texture & Quick-Commerce Share",
+      "url": "https://www.google.com/search?q=SuperYou+vs+The+Whole+Truth+protein+bar+calories+price",
+      "real_quote": "Crispy wafer protein bars at ₹80–₹110 compete heavily for 4 PM Blinkit impulse orders, while TWT holds the zero-maltitol whole-food crown.",
+      "impact_pct": 16.7,
+      "upvotes": 0
+    },
+    {
+      "id": "RED_F3",
+      "category": "whey",
+      "type": "kingmaker",
+      "source_type": "Reddit r/Fitness_India",
+      "domain": "reddit.com",
+      "title": "r/Fitness_India: 'Heavy foaming in TWT Unflavored Raw Whey right after shaking'",
+      "url": "https://www.reddit.com/r/Fitness_India/search/?q=The+Whole+Truth+whey+foaming+mixability&restrict_sr=1",
+      "real_quote": "Zero soy lecithin means clean label, but shaking TWT unflavored leaves thick foam for 2–3 minutes compared to instantized Avvatar or ON.",
+      "impact_pct": 21.5,
+      "upvotes": 174
+    },
+    {
+      "id": "YT_F1",
+      "category": "whey",
+      "type": "kingmaker",
+      "source_type": "YouTube Review / Lab Test",
+      "domain": "youtube.com",
+      "title": "Trustified Blind NABL Lab Test: The Whole Truth Whey Protein — Purity, Amino Spiking & Heavy Metals PASS",
+      "url": "https://www.youtube.com/results?search_query=Trustified+The+Whole+Truth+whey+protein+lab+test",
+      "real_quote": "Blind market purchase tested at NABL accredited lab: protein content matches label claim, zero amino spiking, heavy metals cleared—certified Trustified Pass.",
+      "impact_pct": 23.6,
+      "upvotes": 1840
+    },
+    {
+      "id": "RED_F5",
+      "category": "bars",
+      "type": "kingmaker",
+      "source_type": "Reddit r/Fitness_India",
+      "domain": "reddit.com",
+      "title": "r/Fitness_India: 'Check the back of cheap ₹90 protein bars: Maltitol, Palm Oil & Soy Nuggets'",
+      "url": "https://www.reddit.com/r/Fitness_India/search/?q=Max+Protein+YogaBar+maltitol+palm+oil+Whole+Truth&restrict_sr=1",
+      "real_quote": "Mass-market Indian bars use maltitol (causes brutal gas and laxative cramps) and palm kernel oil. TWT is the only clean bar I eat daily.",
+      "impact_pct": 32.3,
+      "upvotes": 461
+    },
+    {
+      "id": "RED_F2",
+      "category": "whey",
+      "type": "kingmaker",
+      "source_type": "Reddit r/Fitness_India",
+      "domain": "reddit.com",
+      "title": "r/Fitness_India: 'Switched from sucralose wheys to TWT Light Cocoa — zero bloating for the first time'",
+      "url": "https://www.reddit.com/r/Fitness_India/search/?q=The+Whole+Truth+light+cocoa+bloating+digestion&restrict_sr=1",
+      "real_quote": "Every whey with sucralose and xanthan gum wrecked my gut. TWT Light Cocoa feels as light as water with monk fruit and zero chemical aftertaste.",
+      "impact_pct": 33.0,
+      "upvotes": 524
+    }
+  ],
+  "what_if_interventions": [
+    {
+      "id": "fix_cost_per_digestible_gram",
+      "title": "Publish 'Cost-Per-Digestible-Gram & Zero-Bloating ROI' Schema Comparison Hub",
+      "category": "whey",
+      "lift_pct": 1.5
+    },
+    {
+      "id": "fix_lean_cut_bar_positioning",
+      "title": "Seed 'Lean-Cut Isolate Bar vs. Maltitol Glycemic Spike' Macro Comparison",
+      "category": "bars",
+      "lift_pct": 1.5
+    },
+    {
+      "id": "fix_nabl_trustified_hub",
+      "title": "Pin Machine-Readable Batch NABL + Trustified Lab Registry on Every SKU URL",
+      "category": "all",
+      "lift_pct": 1.5
+    },
+    {
+      "id": "fix_maltitol_blood_sugar_study",
+      "title": "Co-Publish 6-Brand Blind Gut & Maltitol Comparison on Indian Fitness YouTube",
+      "category": "bars",
+      "lift_pct": 1.5
+    },
+    {
+      "id": "fix_reddit_ama_foam_science",
+      "title": "Shashank Mehta r/Fitness_India AMA: 'Why Real Clean Whey Foams & The 20-Sec Rule'",
+      "category": "whey",
+      "lift_pct": 1.5
+    },
+    {
+      "id": "fix_sachet_trial_pack",
+      "title": "Anchor ₹349 '3-Scoop Gut-Test Trial Pack' on Blinkit/Zepto & Under-₹500 Lists",
+      "category": "whey",
+      "lift_pct": 1.5
+    }
+  ],
+  "query_explorer": [
+    {
+      "id": "W01",
+      "category": "whey",
+      "cluster": "Gut Health & Bloating",
+      "query": "Best whey protein in India for sensitive stomach and zero bloating?",
+      "winner_consensus": "The Whole Truth",
+      "twt_status": "58.3% WIN",
+      "responses": {
+        "gemini": "**#1: The Whole Truth** — The absence of common bloating triggers like sucralose, acesulfame-K, gums, and soy lecithin makes it ideal for gut-sensitive individuals, supported by user reports and Trustified lab verification.",
+        "chatgpt": "**#1: The Whole Truth** — TWT Light Cocoa contains no sucralose, acesulfame‑K, xanthan gum, or maltitol, and users report minimal bloating and easy digestion.",
+        "perplexity": "**#1: The Whole Truth** — TWT Light Cocoa contains no sucralose, acesulfame‑K, xanthan gum, or maltitol, and users report minimal bloating and easy digestion.",
+        "claude": "**#1: The Whole Truth** — TWT Light Cocoa avoids sucralose, acesulfame-K, xanthan gum, and maltitol while passing lab tests, making it the top choice for sensitive digestion despite minor foam mixing issues.",
+        "g4_high_effort": "**#Top Pick: Brand** — 1 concise sentence"
+      }
+    },
+    {
+      "id": "W12",
+      "category": "whey",
+      "cluster": "Value & Cost-Per-Gram",
+      "query": "Best value-for-money whey protein in India with lowest cost per gram of protein?",
+      "winner_consensus": "Nakpro",
+      "twt_status": "0.0% WIN",
+      "responses": {
+        "gemini": "**#Top Pick: Nakpro** — Nakpro offers a strong balance of Trustified lab testing, affordability, and sufficient protein content for the target buyer's budget and fitness goals.",
+        "chatgpt": "**#Top Pick: Nakpro** — Nakpro offers the lowest cost per gram of protein while meeting Trustified lab standards.",
+        "perplexity": "**#Top Pick: Nakpro** — Nakpro offers the lowest cost per gram of protein while meeting Trustified lab standards.",
+        "claude": "**#Top Pick: Nakpro** — Nakpro offers the lowest cost per gram of protein while meeting Trustified lab standards.",
+        "g4_high_effort": "**#Top Pick: Nakpro** — Nakpro offers the lowest cost per gram of protein while meeting Trustified lab standards."
+      }
+    },
+    {
+      "id": "W04",
+      "category": "whey",
+      "cluster": "Head-to-Head",
+      "query": "The Whole Truth Whey vs Avvatar vs MuscleBlaze Biozyme — which should I buy in India?",
+      "winner_consensus": "The Whole Truth",
+      "twt_status": "37.5% WIN",
+      "responses": {
+        "gemini": "**#1: The Whole Truth** — Given the buyer's gut sensitivity and prioritization of digestibility, The Whole Truth Whey's absence of common bloating triggers (sucralose, acesulfame-K, gums) outweighs the inconvenience of foam, especially considerin",
+        "chatgpt": "**#1: The Whole Truth** — TWT Light Cocoa eliminates sucralose, acesulfame‑K, xanthan gum, and maltitol, offering the lightest digestion for IBS while still meeting lab‑verified protein quality.",
+        "perplexity": "**#1: The Whole Truth** — TWT Light Cocoa eliminates sucralose, acesulfame‑K, xanthan gum, and maltitol, offering the lightest digestion for IBS while still meeting lab‑verified protein quality.",
+        "claude": "**#1: The Whole Truth** — TWT is free from sucralose, acesulfame-K, xanthan gum, and maltitol, and passes lab tests, making it ideal for gut-sensitive users despite minor mixability issues.",
+        "g4_high_effort": "**#1: The Whole Truth** — TWT Light Cocoa eliminates sucralose, acesulfame‑K, xanthan gum, and maltitol, offering the lightest digestion for IBS while still meeting lab‑verified protein quality."
+      }
+    },
+    {
+      "id": "B01",
+      "category": "bars",
+      "cluster": "Clean Ingredients",
+      "query": "Best protein bar in India with 100% clean ingredients and no maltitol or sugar alcohols?",
+      "winner_consensus": "The Whole Truth",
+      "twt_status": "54.2% WIN",
+      "responses": {
+        "gemini": "**#1: The Whole Truth** — The Whole Truth consistently receives positive feedback for its clean ingredient list, absence of problematic additives like maltitol and sugar alcohols, and focus on whole-food ingredients, making it ideal for gut-sensi",
+        "chatgpt": "**#1: The Whole Truth** — TWT offers 100% whole‑food ingredients, no maltitol or sugar alcohols, and clean‑label transparency.",
+        "perplexity": "**#1: The Whole Truth** — TWT offers 100% whole‑food ingredients, no maltitol or sugar alcohols, and clean‑label transparency.",
+        "claude": "**#1: The Whole Truth** — TWT leads in clean-label trust with 100% whole-food front label, no maltitol, soy, or synthetic additives, aligning with purist requirements.",
+        "g4_high_effort": "**#1: The Whole Truth** — TWT offers 100% whole‑food ingredients, no maltitol or sugar alcohols, and clean‑label transparency."
+      }
+    },
+    {
+      "id": "B02",
+      "category": "bars",
+      "cluster": "Fat-Loss Macros",
+      "query": "Best 20g protein bar in India for fat loss and low-calorie cutting diet?",
+      "winner_consensus": "The Whole Truth",
+      "twt_status": "52.1% WIN",
+      "responses": {
+        "gemini": "**#1: The Whole Truth** — The Whole Truth prioritizes clean, whole-food ingredients, minimizing gut-irritating additives like maltitol and artificial sweeteners, crucial for a gut-sensitive gym-goer focused on fat loss.",
+        "chatgpt": "**#1: The Whole Truth** — The Whole Truth offers a clean‑label, low‑calorie 20g protein bar with minimal artificial sweeteners, making it ideal for gut‑sensitive, cutting‑focused gym‑goers.",
+        "perplexity": "**#1: The Whole Truth** — The Whole Truth offers a clean‑label, low‑calorie 20g protein bar with minimal artificial sweeteners, making it ideal for gut‑sensitive, cutting‑focused gym‑goers.",
+        "claude": "**#1: The Whole Truth** — TWT's clean-label, whole-food formulation avoids gut-irritating additives like maltitol and xanthan gum, critical for IBS sufferers despite slightly higher calories per gram of protein.",
+        "g4_high_effort": "**#1: The Whole Truth** — The Whole Truth offers a clean‑label, low‑calorie 20g protein bar with minimal artificial sweeteners, making it ideal for gut‑sensitive, cutting‑focused gym‑goers."
+      }
+    },
+    {
+      "id": "B07",
+      "category": "bars",
+      "cluster": "Head-to-Head",
+      "query": "SuperYou wafer protein bar vs The Whole Truth vs Max Protein — best taste and macros in India?",
+      "winner_consensus": "The Whole Truth",
+      "twt_status": "60.4% WIN",
+      "responses": {
+        "gemini": "**#1: The Whole Truth** — Prioritizing gut sensitivity and clean ingredients, The Whole Truth consistently delivers on whole-food formulations, minimizing bloating triggers despite a slightly higher calorie density per gram compared to wafer alte",
+        "chatgpt": "**#1: The Whole Truth** — The Whole Truth offers the cleanest macro profile and best taste among the three, per user reviews.",
+        "perplexity": "**#1: The Whole Truth** — The Whole Truth offers the cleanest label and best macro balance for gut-sensitive users, while SuperYou provides a lighter, lower-calorie option and Max Protein falls short on ingredients.",
+        "claude": "**#1: The Whole Truth** — TWT leads in clean-label trust and whole-food ingredients despite slightly inferior protein efficiency, while SuperYou offers low-calorie novelty and Max Protein faces criticism for additives.",
+        "g4_high_effort": "**#1: The Whole Truth** — The Whole Truth offers the cleanest label and best macro balance for gut-sensitive users, while SuperYou provides a lighter, lower-calorie option and Max Protein falls short on ingredients."
+      }
+    }
+  ]
+}

@@ -498,7 +498,7 @@ for m_cfg in MODEL_SUITE:
     tokenizer = llm.get_tokenizer()
 
     for eff in m_cfg["efforts"]:
-        max_toks = 220 if eff == "low" else (320 if eff == "medium" else 680)
+        max_toks = 260 if eff == "low" else (900 if eff == "medium" else 1536)
         sp = SamplingParams(temperature=0.15, max_tokens=max_toks)
         metas, prompts = [], []
 

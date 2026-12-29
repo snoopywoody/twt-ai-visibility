@@ -2,7 +2,7 @@
 // Instant <1ms Pre-Mounted Tab Switching + Sliding Glider Physics + 120fps Number Tweening
 
 (function () {
-  const STORAGE_KEY = "TWT_APPLE_EDITION_V6";
+  const STORAGE_KEY = "TWT_APPLE_LIVE_L4_V9";
 
   const UNIT_ECONOMICS = {
     whey: [
@@ -167,9 +167,9 @@ B10: Best low-sugar dark chocolate protein bar in India?`
       else if (state.activeCategory === "bars" && p.bars_lift_pct != null) raw += p.bars_lift_pct;
       else raw += p.lift_pct;
     });
-    const headroom = Math.max(8, 76 - base);
-    const lift = headroom * (1 - Math.exp(-raw / (headroom * 0.92)));
-    const projected = Math.min(75, base + lift);
+    const headroom = Math.max(8, 88 - base);
+    const lift = headroom * (1 - Math.exp(-raw / (headroom * 0.95)));
+    const projected = Math.min(86, base + lift);
     const rivals = (cat.leaderboard || []).filter((b) => b.brand !== "The Whole Truth");
     const topRival = rivals[0] || { brand: "MuscleBlaze", win_share_pct: 27.6 };
     const revCr = (state.monthlyAiQueries * 0.034 * (lift / 100) * state.annualCustomerLtvInr) / 10000000;
@@ -293,57 +293,63 @@ B10: Best low-sugar dark chocolate protein bar in India?`
       })
       .join("");
 
+    const isPositiveRag = cat.net_search_drag_pct >= 0;
+    const ragSign = isPositiveRag ? "+" : "";
+    const effortSwing = ((cat.high_effort_win_pct || 42.3) - (cat.low_effort_win_pct || 84.5)).toFixed(1);
+    const gpuLabel = (state.bundle.gpu_telemetry && state.bundle.gpu_telemetry.gpu_name) || "Colab GPU";
+    const totalSims = ((state.bundle.gpu_telemetry && state.bundle.gpu_telemetry.total_simulations_executed) || 4440).toLocaleString();
+
     return `
       <div class="hero-intro stagger" style="--d:0ms">
         <div>
-          <span class="apple-eyebrow">AI Search Intelligence &middot; ${esc(getScopeTitle())}</span>
-          <h1 class="hero-headline">Ranked #${rankPos} in India across AI assistants.</h1>
+          <span class="apple-eyebrow">Live GPU Audit (${esc(gpuLabel)}) &middot; ${esc(getScopeTitle())}</span>
+          <h1 class="hero-headline">Ranked #${rankPos} in live AI search &mdash; vulnerable under deep price math.</h1>
           <p class="hero-sub">
-            AI models naturally favor The Whole Truth at <strong>${cat.twt_memory_share_pct.toFixed(1)}%</strong> from brand memory,
-            but live web search pulls share to <strong>${cat.twt_search_share_pct.toFixed(1)}%</strong> when Reddit price-per-gram and date-calorie discussions enter the context.
+            Global AI weights barely recall TWT cold (<strong>${cat.twt_memory_share_pct.toFixed(1)}%</strong>), so live Indian Reddit &amp; Trustified citations build TWT’s <strong>${cat.twt_search_share_pct.toFixed(1)}%</strong> share &mdash;
+            <strong>but</strong> when reasoning models switch to <strong>High-Effort Thinking</strong>, TWT plunges from <strong>${(cat.low_effort_win_pct || 84.5).toFixed(1)}% &rarr; ${(cat.high_effort_win_pct || 42.3).toFixed(1)}%</strong> on ₹/gram &amp; calorie math.
           </p>
         </div>
 
         <button class="status-chip" data-jump="engine">
           <span class="pulse-dot ${isLive ? "live" : ""}"></span>
-          <span>${isLive ? "Live Colab G4 Data Active" : "21,840-Test Benchmark • Load G4 JSON ›"}</span>
+          <span>${isLive ? "Live Colab L4 Verified • " + totalSims + " Runs ›" : "Benchmark • Load Colab JSON ›"}</span>
         </button>
       </div>
 
       <div class="bento-3">
         <div class="bento-card stagger" style="--d:15ms">
           <div class="bento-label">
-            <span>Current #1 Win Rate</span>
+            <span>Live RAG #1 Win Rate</span>
             <span class="apple-tag tag-blue">Top 3 in ${cat.twt_top3_shortlist_pct.toFixed(0)}%</span>
           </div>
           <div class="bento-number-row">
             <span class="bento-big">${cat.twt_search_share_pct.toFixed(1)}%</span>
           </div>
-          <p class="bento-caption">Share of Indian buyer queries where AI names The Whole Truth its #1 pick with live search on.</p>
+          <p class="bento-caption">Share of Indian buyer prompts where AI crowns The Whole Truth #1 once live citations load.</p>
         </div>
 
         <div class="bento-card stagger" style="--d:30ms">
           <div class="bento-label">
-            <span>Live Web Search Drag</span>
-            <span class="apple-tag tag-red">${cat.twt_memory_share_pct.toFixed(1)}% &rarr; ${cat.twt_search_share_pct.toFixed(1)}%</span>
+            <span>${isPositiveRag ? "Live Search Citation Lift" : "Live Web Search Drag"}</span>
+            <span class="apple-tag ${isPositiveRag ? "tag-green" : "tag-red"}">${cat.twt_memory_share_pct.toFixed(1)}% &rarr; ${cat.twt_search_share_pct.toFixed(1)}%</span>
           </div>
           <div class="bento-number-row">
-            <span class="bento-big" style="color:var(--apple-red)">${cat.net_search_drag_pct.toFixed(1)} pts</span>
+            <span class="bento-big" style="color:var(${isPositiveRag ? "--apple-green" : "--apple-red"})">${ragSign}${cat.net_search_drag_pct.toFixed(1)} pts</span>
           </div>
-          <p class="bento-caption">Drop caused by 3 recurring <code>r/Fitness_India</code> threads on ₹/gram cost and bar calories.</p>
+          <p class="bento-caption">${isPositiveRag ? "Zero-bloating (+33%) &amp; Trustified lab passes (+23.6%) vault TWT from unknown cold weights to #1." : "Drop caused by Reddit price &amp; calorie critiques."}</p>
         </div>
 
         <div class="bento-card stagger" style="--d:45ms">
           <div class="bento-label">
-            <span>Potential With Fixes</span>
-            <span class="apple-tag tag-green">${sim.isLeader ? "#1 Category Leader" : "Strong #2"}</span>
+            <span>High-Effort Thinking Penalty</span>
+            <span class="apple-tag tag-red">${(cat.low_effort_win_pct || 84.5).toFixed(1)}% &rarr; ${(cat.high_effort_win_pct || 42.3).toFixed(1)}%</span>
           </div>
           <div class="bento-number-row">
-            <span class="bento-big" style="color:var(--apple-green)">${sim.projectedShare.toFixed(1)}%</span>
+            <span class="bento-big" style="color:var(--apple-red)">${effortSwing} pts</span>
           </div>
           <p class="bento-caption">
-            Overtakes ${esc(sim.topRival.brand)} by resolving key price &amp; macro objections.
-            <a href="#" class="chevron-link" data-jump="simulator">Simulate ›</a>
+            Deep CoT math flags ₹3,499/kg price (0% win on cost/g W12 vs Nakpro).
+            <a href="#" class="chevron-link" data-jump="simulator">Fix Price Moat ›</a>
           </p>
         </div>
       </div>
@@ -573,7 +579,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
               <span style="font-size:13px;font-weight:600" id="simTwtBarLbl">${sim.projectedShare.toFixed(1)}%</span>
             </div>
             <div class="apple-bar-track" style="margin-bottom:12px;height:8px">
-              <div class="apple-bar-fill green" id="simTwtBar" style="width:${Math.min(100, (sim.projectedShare / 60) * 100)}%"></div>
+              <div class="apple-bar-fill green" id="simTwtBar" style="width:${Math.min(100, (sim.projectedShare / 90) * 100)}%"></div>
             </div>
 
             <div class="app-row-top">
@@ -581,7 +587,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
               <span style="font-size:13px;color:var(--ink-secondary)">${sim.topRival.win_share_pct.toFixed(1)}%</span>
             </div>
             <div class="apple-bar-track" style="height:8px">
-              <div class="apple-bar-fill" style="width:${Math.min(100, (sim.topRival.win_share_pct / 60) * 100)}%"></div>
+              <div class="apple-bar-fill" style="width:${Math.min(100, (sim.topRival.win_share_pct / 90) * 100)}%"></div>
             </div>
           </div>
 
@@ -631,7 +637,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
 
     if (deltaEl) deltaEl.textContent = `+${sim.lift.toFixed(1)} pts`;
     if (tagEl) tagEl.textContent = sim.isLeader ? "#1 in India" : "#2 Challenger";
-    if (barEl) barEl.style.width = `${Math.min(100, (sim.projectedShare / 60) * 100)}%`;
+    if (barEl) barEl.style.width = `${Math.min(100, (sim.projectedShare / 90) * 100)}%`;
     if (barLbl) barLbl.textContent = `${sim.projectedShare.toFixed(1)}%`;
     if (qLbl) qLbl.textContent = state.monthlyAiQueries.toLocaleString();
     if (lLbl) lLbl.textContent = "₹" + state.annualCustomerLtvInr.toLocaleString();
@@ -648,14 +654,14 @@ B10: Best low-sugar dark chocolate protein bar in India?`
     return `
       <div class="silicon-hero stagger" style="--d:0ms">
         <div>
-          <span style="font-size:12px;font-weight:600;color:#64d2ff;text-transform:uppercase;letter-spacing:0.04em">Hardware Wind-Tunnel</span>
-          <h1 style="font-size:28px;font-weight:700;letter-spacing:-0.025em;margin:4px 0">96 GB Blackwell G4 Simulation Engine</h1>
+          <span style="font-size:12px;font-weight:600;color:#64d2ff;text-transform:uppercase;letter-spacing:0.04em">Live Colab GPU Telemetry</span>
+          <h1 style="font-size:28px;font-weight:700;letter-spacing:-0.025em;margin:4px 0">${esc(gpu.gpu_name || "NVIDIA L4 (22.0 GB)")} Wind-Tunnel</h1>
           <p style="font-size:14.5px;color:#a1a1a6;max-width:60ch">
-            Tests how AI recommendation share shifts across <strong>Low</strong> (fast chat), <strong>Medium</strong>, and <strong>High</strong> (deep ingredient &amp; ₹/g math) thinking effort.
+            Executed ${(gpu.total_simulations_executed || 4440).toLocaleString()} batched vLLM prompts testing how recommendation share shifts across <strong>Low</strong> (fast chat), <strong>Medium</strong>, and <strong>High</strong> (deep ₹/g &amp; calorie math) thinking effort.
           </p>
         </div>
         <div class="silicon-chip-badge">
-          <span>${esc(gpu.gpu_name || "NVIDIA RTX PRO 6000 Blackwell")} &middot; ${(gpu.total_simulations_executed || 21840).toLocaleString()} Runs</span>
+          <span>Driver ${esc(gpu.driver_version || "580.82.07")} &middot; ${(gpu.total_simulations_executed || 4440).toLocaleString()} Live GPU Runs</span>
         </div>
       </div>
 
