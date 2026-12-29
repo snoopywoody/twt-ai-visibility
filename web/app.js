@@ -173,7 +173,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
     const rivals = (cat.leaderboard || []).filter((b) => b.brand !== "The Whole Truth");
     const topRival = rivals[0] || { brand: "MuscleBlaze", win_share_pct: 27.6 };
     const revCr = (state.monthlyAiQueries * 0.034 * (lift / 100) * state.annualCustomerLtvInr) / 10000000;
-    return { base, lift, projected, topRival, isLeader: projected > topRival.win_share_pct, revCr };
+    return { base, lift, projected, projectedShare: projected, topRival, isLeader: projected > topRival.win_share_pct, revCr };
   }
 
   // ==========================================================================
