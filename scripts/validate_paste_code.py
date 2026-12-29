@@ -20,10 +20,10 @@ cc_major, cc_minor = torch.cuda.get_device_capability(0)
 print(f"Detected GPU: {gpu_name} | VRAM: {vram_gb} GB | Compute Capability: {cc_major}.{cc_minor}")
 
 if cc_major < 8 or vram_gb < 20:
-    raise RuntimeError(
-        f"Colab downgraded you to {gpu_name} ({vram_gb} GB, CC {cc_major}.{cc_minor})! "
-        "T4 cannot run bfloat16/MXFP4 or 96GB models. "
-        "Go to Runtime -> Disconnect and delete runtime -> Change runtime type -> pick G4 (or A100 / L4)."
+    print(
+        f"Note: Google Cloud's G4 pool is currently full, so Colab connected you to {gpu_name} ({vram_gb} GB). "
+        "Tip: You can switch to A100 or L4 under Runtime -> Change runtime type, OR let this continue — "
+        "auto-switching to T4-compatible FP16 4-bit AWQ mode automatically!"
     )
 
 try:
@@ -408,18 +408,24 @@ else:
 from vllm import LLM, SamplingParams
 from vllm.distributed.parallel_state import destroy_model_parallel
 
-if vram_gb >= 75:
+if vram_gb >= 75 and cc_major >= 8:
     MODEL_SUITE = [
-        {"key": "gpt_oss_120b", "hf_id": "openai/gpt-oss-120b", "display_name": "OpenAI gpt-oss-120b (MXFP4)", "ecosystem": "OpenAI Open-Weights", "params_label": "120B MoE • ~63 GB", "efforts": ["low", "medium", "high"], "run_causal": True, "multimodal": False, "max_len": 10240},
-        {"key": "llama4_scout", "hf_id": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16", "display_name": "Meta Llama 4 Scout (109B W4A16)", "ecosystem": "Meta AI", "params_label": "109B MoE • ~55 GB", "efforts": ["medium"], "run_causal": True, "multimodal": True, "max_len": 10240},
-        {"key": "qwen3_32b", "hf_id": "Qwen/Qwen3-32B", "display_name": "Qwen 3 32B Reasoning", "ecosystem": "Deep-Reasoning CoT", "params_label": "32B Dense", "efforts": ["low", "high"], "run_causal": False, "multimodal": False, "max_len": 10240},
-        {"key": "gemma3_27b", "hf_id": "RedHatAI/gemma-3-27b-it-FP8-dynamic", "display_name": "Google Gemma 3 27B (FP8)", "ecosystem": "Google DeepMind", "params_label": "27B FP8 • ~28 GB", "efforts": ["medium"], "run_causal": False, "multimodal": True, "max_len": 8192},
+        {"key": "gpt_oss_120b", "hf_id": "openai/gpt-oss-120b", "display_name": "OpenAI gpt-oss-120b (MXFP4)", "ecosystem": "OpenAI Open-Weights", "params_label": "120B MoE • ~63 GB", "efforts": ["low", "medium", "high"], "run_causal": True, "multimodal": False, "max_len": 10240, "dtype": "auto"},
+        {"key": "llama4_scout", "hf_id": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16", "display_name": "Meta Llama 4 Scout (109B W4A16)", "ecosystem": "Meta AI", "params_label": "109B MoE • ~55 GB", "efforts": ["medium"], "run_causal": True, "multimodal": True, "max_len": 10240, "dtype": "auto"},
+        {"key": "qwen3_32b", "hf_id": "Qwen/Qwen3-32B", "display_name": "Qwen 3 32B Reasoning", "ecosystem": "Deep-Reasoning CoT", "params_label": "32B Dense", "efforts": ["low", "high"], "run_causal": False, "multimodal": False, "max_len": 10240, "dtype": "auto"},
+        {"key": "gemma3_27b", "hf_id": "RedHatAI/gemma-3-27b-it-FP8-dynamic", "display_name": "Google Gemma 3 27B (FP8)", "ecosystem": "Google DeepMind", "params_label": "27B FP8 • ~28 GB", "efforts": ["medium"], "run_causal": False, "multimodal": True, "max_len": 8192, "dtype": "auto"},
+    ]
+elif vram_gb >= 20 and cc_major >= 8:
+    MODEL_SUITE = [
+        {"key": "gpt_oss_20b", "hf_id": "openai/gpt-oss-20b", "display_name": "OpenAI gpt-oss-20b (MXFP4)", "ecosystem": "OpenAI Open-Weights", "params_label": "20B MoE • ~13 GB", "efforts": ["low", "medium", "high"], "run_causal": True, "multimodal": False, "max_len": 8192, "dtype": "auto"},
+        {"key": "qwen3_14b", "hf_id": "Qwen/Qwen3-14B-AWQ", "display_name": "Qwen 3 14B Reasoning (AWQ)", "ecosystem": "Deep-Reasoning CoT", "params_label": "14B AWQ", "efforts": ["low", "high"], "run_causal": False, "multimodal": False, "max_len": 8192, "dtype": "auto"},
+        {"key": "gemma3_12b", "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16", "display_name": "Google Gemma 3 12B (W4A16)", "ecosystem": "Google DeepMind", "params_label": "12B W4A16", "efforts": ["medium"], "run_causal": True, "multimodal": True, "max_len": 8192, "dtype": "auto"},
     ]
 else:
+    # Automatic T4 (15 GB, sm_75) FP16 4-bit AWQ mode — never blocks even when G4/A100 are sold out!
     MODEL_SUITE = [
-        {"key": "gpt_oss_20b", "hf_id": "openai/gpt-oss-20b", "display_name": "OpenAI gpt-oss-20b (MXFP4)", "ecosystem": "OpenAI Open-Weights", "params_label": "20B MoE • ~13 GB", "efforts": ["low", "medium", "high"], "run_causal": True, "multimodal": False, "max_len": 8192},
-        {"key": "qwen3_14b", "hf_id": "Qwen/Qwen3-14B-AWQ", "display_name": "Qwen 3 14B Reasoning (AWQ)", "ecosystem": "Deep-Reasoning CoT", "params_label": "14B AWQ", "efforts": ["low", "high"], "run_causal": False, "multimodal": False, "max_len": 8192},
-        {"key": "gemma3_12b", "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16", "display_name": "Google Gemma 3 12B (W4A16)", "ecosystem": "Google DeepMind", "params_label": "12B W4A16", "efforts": ["medium"], "run_causal": True, "multimodal": True, "max_len": 8192},
+        {"key": "qwen3_8b", "hf_id": "Qwen/Qwen3-8B-AWQ", "display_name": "Qwen 3 8B Reasoning (4-bit AWQ)", "ecosystem": "Deep-Reasoning CoT", "params_label": "8B AWQ • ~6 GB FP16", "efforts": ["low", "medium", "high"], "run_causal": True, "multimodal": False, "max_len": 6144, "dtype": "half"},
+        {"key": "llama3_8b", "hf_id": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4", "display_name": "Meta Llama 3.1 8B (4-bit AWQ)", "ecosystem": "Meta AI", "params_label": "8B AWQ • ~5.8 GB FP16", "efforts": ["medium"], "run_causal": True, "multimodal": False, "max_len": 6144, "dtype": "half"},
     ]
 
 def get_cat_ev(cat: str, limit: int = 6) -> list:
@@ -468,8 +474,9 @@ for m_cfg in MODEL_SUITE:
     t0 = time.time()
     llm_kwargs = dict(
         model=m_cfg["hf_id"],
+        dtype=m_cfg.get("dtype", "auto"),
         trust_remote_code=True,
-        gpu_memory_utilization=0.90,
+        gpu_memory_utilization=0.88,
         max_model_len=m_cfg["max_len"],
         enable_prefix_caching=True,
     )
@@ -677,9 +684,11 @@ else:
 
 mainstream_platforms = [
     gem_entry,
-    g4_plat("gpt_oss", "chatgpt", "OpenAI Ecosystem (gpt-oss)", "OpenAI gpt-oss (G4 Live RAG)"),
-    g4_plat("llama4", "meta_ai", "Meta AI (WhatsApp / Instagram)", "Llama 4 Scout 109B (G4 Live RAG)"),
-    g4_plat("qwen3", "claude", "Qwen 3 Deep-Reasoning", "Qwen 3 CoT (G4 Live RAG)"),
+    g4_plat("gpt_oss", "chatgpt", "OpenAI Ecosystem (gpt-oss)", "OpenAI gpt-oss (GPU Live RAG)")
+    if any("gpt_oss" in r["model"] for r in rag_runs)
+    else g4_plat("qwen3", "chatgpt", "Reasoning RAG Engine", "Qwen 3 AWQ (GPU Live RAG)"),
+    g4_plat("llama", "meta_ai", "Meta AI (Llama Ecosystem)", "Meta Llama (GPU Live RAG)"),
+    g4_plat("qwen3", "claude", "Qwen 3 Deep-Reasoning", "Qwen 3 CoT (GPU Live RAG)"),
 ]
 
 # Build live verbatim query explorer for showcase prompts
