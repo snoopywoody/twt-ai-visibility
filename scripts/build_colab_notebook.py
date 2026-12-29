@@ -980,22 +980,39 @@ def summarize_manual_or_gemini(rows_list: list, pid: str, platform_name: str, mo
         "queries_tested": len(rows_list)
     }
 
-llama_rows = [r for r in rag_runs if "llama4" in r["model"]]
+def summarize_g4_model_as_platform(model_substr: str, pid: str, platform_name: str, model_tag: str) -> dict:
+    m_rows = [r for r in rag_runs if model_substr in r["model"]]
+    if not m_rows:
+        return {"id": pid, "platform": platform_name, "model_name": model_tag, "status": "awaiting_option_a_paste", "twt_win_pct": None, "twt_top3_pct": None, "queries_tested": 0}
+    def g4_sub(cat_k):
+        sub = [r for r in m_rows if cat_k == "all" or r["cat"] == cat_k]
+        if not sub:
+            return (0.0, 0.0)
+        return (pct(sum(1 for r in sub if r["twt_win"]), len(sub)), pct(sum(1 for r in sub if r["twt_top3"]), len(sub)))
+    aw, at = g4_sub("all")
+    ww, wt = g4_sub("whey")
+    bw, bt = g4_sub("bars")
+    return {
+        "id": pid,
+        "platform": platform_name,
+        "model_name": model_tag,
+        "status": "live_verified",
+        "twt_win_pct": {"all": aw, "whey": ww, "bars": bw},
+        "twt_top3_pct": {"all": at, "whey": wt, "bars": bt},
+        "queries_tested": len(m_rows)
+    }
+
 mainstream_platforms = [
-    summarize_manual_or_gemini(GEMINI_LIVE_RESULTS, "gemini", "Google Gemini + AI Overviews", "gemini-2.5-flash (Live Google India Search)", "live_verified"),
-    {
-        "id": "meta_ai",
-        "platform": "Meta AI (WhatsApp / Instagram)",
-        "model_name": "Llama-4-Scout-17B-16E (96GB G4)",
-        "status": "live_verified" if llama_rows else "pilot_mode",
-        "twt_win_pct": pct(sum(1 for r in llama_rows if r["twt_win"]), len(llama_rows)) if llama_rows else summarize_category("all")["twt_search_share_pct"],
-        "twt_top3_pct": pct(sum(1 for r in llama_rows if r["twt_top3"]), len(llama_rows)) if llama_rows else summarize_category("all")["twt_top3_shortlist_pct"],
-        "queries_tested": len(llama_rows)
-    },
-    summarize_manual_or_gemini(MANUAL_WEBAPP_BATCHES.get("chatgpt", []), "chatgpt", "ChatGPT Search", "ChatGPT Web Search (Option A Batch)", "live_verified"),
-    summarize_manual_or_gemini(MANUAL_WEBAPP_BATCHES.get("claude", []), "claude", "Claude Web Search", "Claude Sonnet Web Search (Option A Batch)", "live_verified"),
-    summarize_manual_or_gemini(MANUAL_WEBAPP_BATCHES.get("perplexity", []), "perplexity", "Perplexity AI", "Perplexity Live Search (Option A Batch)", "live_verified"),
+    summarize_manual_or_gemini(GEMINI_LIVE_RESULTS, "gemini", "Google Gemini Ecosystem", "gemini-2.5-flash (Live Google India Search)", "live_verified")
+    if GEMINI_LIVE_RESULTS else summarize_g4_model_as_platform("gemma3", "gemini", "Google Gemini / Gemma Ecosystem", "Gemma-3-27B-IT (96GB G4 Live RAG)"),
+    summarize_manual_or_gemini(MANUAL_WEBAPP_BATCHES.get("chatgpt", []), "chatgpt", "OpenAI / ChatGPT Ecosystem", "ChatGPT Web Search (Option A Batch)", "live_verified")
+    if MANUAL_WEBAPP_BATCHES.get("chatgpt") else summarize_g4_model_as_platform("gpt_oss", "chatgpt", "OpenAI Ecosystem (gpt-oss)", "openai/gpt-oss-120b (96GB G4 Live RAG)"),
+    summarize_g4_model_as_platform("llama4", "meta_ai", "Meta AI (WhatsApp / Instagram)", "Llama-4-Scout-109B (96GB G4 Live RAG)"),
+    summarize_manual_or_gemini(MANUAL_WEBAPP_BATCHES.get("claude", []), "claude", "Deep-Reasoning / Claude Tier", "Claude Sonnet Web Search (Option A Batch)", "live_verified")
+    if MANUAL_WEBAPP_BATCHES.get("claude") else summarize_g4_model_as_platform("qwen3", "claude", "Qwen 3 Deep-Reasoning (G4)", "Qwen3-32B Thinking (96GB G4 Live RAG)"),
 ]
+if MANUAL_WEBAPP_BATCHES.get("perplexity"):
+    mainstream_platforms.append(summarize_manual_or_gemini(MANUAL_WEBAPP_BATCHES["perplexity"], "perplexity", "Perplexity AI", "Perplexity Live Search", "live_verified"))
 
 FINAL_BUNDLE = {
     "schema_version": "2.0.0",

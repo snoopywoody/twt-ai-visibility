@@ -778,6 +778,13 @@ B10: Best low-sugar dark chocolate protein bar in India?`
         if (!Array.isArray(parsed.query_explorer) || !parsed.query_explorer.length) {
           merged.query_explorer = seed.query_explorer;
         }
+        if (Array.isArray(parsed.mainstream_platforms)) {
+          merged.mainstream_platforms = parsed.mainstream_platforms.map((p) => {
+            const fb = (seed.mainstream_platforms || []).find((s) => s.id === p.id || s.platform === p.platform) || {};
+            if (p.twt_win_pct == null) return Object.assign({}, fb);
+            return Object.assign({}, fb, p);
+          });
+        }
         state.bundle = merged;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
         hydrateAllPanels();
