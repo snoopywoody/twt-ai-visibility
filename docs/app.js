@@ -1,24 +1,24 @@
-// TWT AI Search Teardown — Human Analyst Workbench (by Mitesh)
+// The Whole Truth — Apple-Inspired AI Visibility Intelligence
+// Instant <1ms Pre-Mounted Tab Switching + Sliding Glider Physics + 120fps Number Tweening
 
 (function () {
-  const STORAGE_KEY = "TWT_HUMAN_TEARDOWN_V5";
+  const STORAGE_KEY = "TWT_APPLE_EDITION_V6";
 
-  // Concrete unit-economics reference table researched from live Indian market pricing
-  const UNIT_ECONOMICS_REF = {
+  const UNIT_ECONOMICS = {
     whey: [
-      { brand: "The Whole Truth (Light Cocoa 1kg)", price: "₹3,499", per_g: "₹4.48/g", sweetener: "Monk fruit (no gums)", trustified: "Pass", is_twt: true },
-      { brand: "Avvatar 100% Whey (1kg)", price: "₹2,699", per_g: "₹3.46/g", sweetener: "Sucralose + Acesulfame-K", trustified: "Pass" },
-      { brand: "MuscleBlaze Biozyme (1kg)", price: "₹2,599", per_g: "₹3.33/g", sweetener: "Sucralose + enzyme blend", trustified: "Pass" },
-      { brand: "Naturaltein Whey (1kg)", price: "₹2,990", per_g: "₹3.83/g", sweetener: "Stevia", trustified: "Pass" },
-      { brand: "Optimum Nutrition Gold (907g)", price: "₹3,299", per_g: "₹4.58/g", sweetener: "Sucralose / Acesulfame-K", trustified: "Pass" },
-      { brand: "Nakpro Gold / Perform (1kg)", price: "₹1,899", per_g: "₹2.43/g", sweetener: "Sucralose", trustified: "Pass" }
+      { brand: "The Whole Truth (Light Cocoa 1kg)", price: "₹3,499", metric: "₹4.48 / g", note: "Monk fruit • Zero gums", highlight: true },
+      { brand: "MuscleBlaze Biozyme (1kg)", price: "₹2,599", metric: "₹3.33 / g", note: "Sucralose + Enzymes" },
+      { brand: "Avvatar 100% Whey (1kg)", price: "₹2,699", metric: "₹3.46 / g", note: "Fresh cow-milk whey" },
+      { brand: "Naturaltein Whey (1kg)", price: "₹2,990", metric: "₹3.83 / g", note: "Stevia sweetened" },
+      { brand: "ON Gold Standard (907g)", price: "₹3,299", metric: "₹4.58 / g", note: "Sucralose • Imported" },
+      { brand: "Nakpro Gold (1kg)", price: "₹1,899", metric: "₹2.43 / g", note: "Budget Reddit leader" }
     ],
     bars: [
-      { brand: "The Whole Truth (20g Double Cocoa)", price: "₹150/bar", per_g: "248 kcal / 20g", sweetener: "Dates + cashews (0 maltitol)", trustified: "Clean deck", is_twt: true },
-      { brand: "YogaBar 20g Protein Bar", price: "₹115/bar", per_g: "245 kcal / 20g", sweetener: "Honey / erythritol / soy blend", trustified: "Mixed SKU" },
-      { brand: "RiteBite Max Protein (20g)", price: "₹120/bar", per_g: "235 kcal / 20g", sweetener: "Maltitol + veg oil + soy", trustified: "Maltitol warning" },
-      { brand: "SuperYou Pro Wafer Bar", price: "₹80–₹120", per_g: "175 kcal / 10–20g", sweetener: "Fermented yeast + wafer", trustified: "New entrant" },
-      { brand: "MuscleBlaze 20g Bar", price: "₹125/bar", per_g: "225 kcal / 20g", sweetener: "Maltitol / glycerine", trustified: "Gym macro focus" }
+      { brand: "The Whole Truth (20g Bar)", price: "₹150", metric: "248 kcal", note: "Dates + cashews • 0 maltitol", highlight: true },
+      { brand: "YogaBar 20g Protein Bar", price: "₹115", metric: "245 kcal", note: "Omnichannel multi-packs" },
+      { brand: "RiteBite Max Protein (20g)", price: "₹120", metric: "235 kcal", note: "Contains maltitol & veg oil" },
+      { brand: "SuperYou Wafer Bar", price: "₹80–₹120", metric: "175 kcal", note: "Crispy lower-kcal wafer" },
+      { brand: "MuscleBlaze 20g Bar", price: "₹125", metric: "225 kcal", note: "Maltitol / glycerine base" }
     ]
   };
 
@@ -64,12 +64,12 @@ B09: Best travel-friendly vegetarian high-protein bars in India?
 B10: Best low-sugar dark chocolate protein bar in India?`
   };
 
-  function getSavedBundle() {
+  function loadSaved() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.categories) return parsed;
+      const s = localStorage.getItem(STORAGE_KEY);
+      if (s) {
+        const p = JSON.parse(s);
+        if (p && p.categories) return p;
       }
     } catch (e) {
       console.warn(e);
@@ -78,10 +78,11 @@ B10: Best low-sugar dark chocolate protein bar in India?`
   }
 
   const state = {
-    bundle: getSavedBundle(),
+    bundle: loadSaved(),
     activeCategory: "all",
     activeView: "overview",
-    citFilter: "all",
+    leaderboardMode: "share", // "share" | "economics"
+    evidenceFilter: "all",
     selectedQueryId: "W01",
     selectedEffortIdx: 2,
     activeInterventions: new Set([
@@ -90,7 +91,9 @@ B10: Best low-sugar dark chocolate protein bar in India?`
       "fix_nabl_trustified_hub"
     ]),
     monthlyAiQueries: 185000,
-    annualCustomerLtvInr: 6800
+    annualCustomerLtvInr: 6800,
+    currentAnimShare: null,
+    currentAnimRev: null
   };
 
   function esc(s) {
@@ -105,28 +108,57 @@ B10: Best low-sugar dark chocolate protein bar in India?`
     return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   }
 
-  function popToast(msg) {
-    const t = document.getElementById("globalToast");
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.remove("hidden");
-    clearTimeout(window.__popTimer);
-    window.__popTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+  function showToast(msg) {
+    const el = document.getElementById("globalToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(window.__appleToast);
+    window.__appleToast = setTimeout(() => el.classList.add("hidden"), 2600);
   }
 
-  function currentCat() {
+  // Smooth Sliding Capsule Glider Physics
+  function positionGlider(containerId, gliderId) {
+    const container = document.getElementById(containerId);
+    const glider = document.getElementById(gliderId);
+    if (!container || !glider) return;
+    const activeBtn = container.querySelector(".seg-item.active");
+    if (!activeBtn) return;
+    glider.style.width = `${activeBtn.offsetWidth}px`;
+    glider.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+  }
+
+  // 120fps Smooth Number Counter Interpolation (Zero DOM Rebuild Jitter)
+  function animateNumber(el, fromVal, toVal, formatter, durationMs = 240) {
+    if (!el) return;
+    if (fromVal == null || Math.abs(toVal - fromVal) < 0.05) {
+      el.textContent = formatter(toVal);
+      return;
+    }
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const cur = fromVal + (toVal - fromVal) * eased;
+      el.textContent = formatter(cur);
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function getCat() {
     const c = state.bundle.categories || {};
     return c[state.activeCategory] || c.all;
   }
 
-  function scopeLabel() {
-    if (state.activeCategory === "whey") return "Whey Protein (1kg SKUs)";
-    if (state.activeCategory === "bars") return "Protein Bars (12g–20g SKUs)";
-    return "All SKUs (Whey + Protein Bars)";
+  function getScopeTitle() {
+    if (state.activeCategory === "whey") return "100% Clean Whey";
+    if (state.activeCategory === "bars") return "Protein Bars";
+    return "Whey & Protein Bars";
   }
 
-  function calcFixMath() {
-    const cat = currentCat();
+  function computeSim() {
+    const cat = getCat();
     const base = cat.twt_search_share_pct;
     let raw = 0;
     (state.bundle.what_if_interventions || []).forEach((p) => {
@@ -141,296 +173,276 @@ B10: Best low-sugar dark chocolate protein bar in India?`
     const rivals = (cat.leaderboard || []).filter((b) => b.brand !== "The Whole Truth");
     const topRival = rivals[0] || { brand: "MuscleBlaze", win_share_pct: 27.6 };
     const revCr = (state.monthlyAiQueries * 0.034 * (lift / 100) * state.annualCustomerLtvInr) / 10000000;
-    return { base, lift, projected, topRival, beatsRival: projected > topRival.win_share_pct, revCr };
+    return { base, lift, projected, topRival, isLeader: projected > topRival.win_share_pct, revCr };
   }
 
   // ==========================================================================
-  // 1. SCORECARD
+  // PANEL 1: OVERVIEW
   // ==========================================================================
-  function renderOverview() {
-    const cat = currentCat();
-    const sim = calcFixMath();
+  function buildOverviewHtml() {
+    const cat = getCat();
+    const sim = computeSim();
     const isLive = state.bundle.dataset_mode === "LIVE_COLAB_G4_RUN";
-    const maxShare = Math.max(...(cat.leaderboard || []).map((b) => b.win_share_pct), 32);
 
-    const brandRows = (cat.leaderboard || [])
-      .map((b, i) => {
-        const isTwt = b.is_focal || b.brand === "The Whole Truth";
-        const barW = Math.min(100, (b.win_share_pct / maxShare) * 100).toFixed(0);
-        const shift = b.delta_vs_memory != null
-          ? `<span class="${b.delta_vs_memory >= 0 ? "txt-good" : "txt-bad"}">${b.delta_vs_memory >= 0 ? "+" : ""}${b.delta_vs_memory}%</span>`
-          : "—";
-        return `
-          <tr class="${isTwt ? "twt-highlight" : ""}">
-            <td class="num" style="width:28px;color:var(--ink-3)">${i + 1}</td>
-            <td>${esc(b.brand)}</td>
-            <td class="num">
-              <div class="bar-cell">
-                <span>${b.win_share_pct.toFixed(1)}%</span>
-                <span class="mini-track"><span class="mini-fill ${isTwt ? "twt" : ""}" style="width:${barW}%"></span></span>
-              </div>
-            </td>
-            <td class="num">${shift}</td>
-          </tr>
-        `;
-      })
-      .join("");
+    const twtRankIdx = (cat.leaderboard || []).findIndex((b) => b.brand === "The Whole Truth");
+    const rankPos = twtRankIdx >= 0 ? twtRankIdx + 1 : 2;
 
-    const platformRows = (state.bundle.mainstream_platforms || [])
+    const iconMap = {
+      gemini: { txt: "G", cls: "ic-gemini" },
+      chatgpt: { txt: "AI", cls: "ic-chatgpt" },
+      perplexity: { txt: "P", cls: "ic-perplexity" },
+      claude: { txt: "C", cls: "ic-claude" },
+      meta_ai: { txt: "M", cls: "ic-meta" }
+    };
+
+    const platformsHtml = (state.bundle.mainstream_platforms || [])
       .map((p) => {
+        const ic = iconMap[p.id] || iconMap.gemini;
         const win = typeof p.twt_win_pct === "object" && p.twt_win_pct !== null
           ? p.twt_win_pct[state.activeCategory] ?? p.twt_win_pct.all
           : p.twt_win_pct;
         const top3 = typeof p.twt_top3_pct === "object" && p.twt_top3_pct !== null
           ? p.twt_top3_pct[state.activeCategory] ?? p.twt_top3_pct.all
           : p.twt_top3_pct;
-        const w = win != null ? Math.min(100, (win / 40) * 100).toFixed(0) : 0;
+        const w = win != null ? Math.min(100, (win / 42) * 100).toFixed(1) : 0;
+
         return `
-          <tr>
-            <td>
-              <strong>${esc(p.platform)}</strong>
-              <div style="font-size:11.5px;color:var(--ink-3)">${esc(p.top_rival ? "Main rival: " + p.top_rival : p.model_name)}</div>
-            </td>
-            <td class="num">
-              <div class="bar-cell">
-                <strong class="txt-twt">${win != null ? win.toFixed(1) + "%" : "—"}</strong>
-                <span class="mini-track"><span class="mini-fill twt" style="width:${w}%"></span></span>
+          <div class="app-row">
+            <div class="squircle-icon ${ic.cls}">${ic.txt}</div>
+            <div class="app-row-main">
+              <div class="app-row-top">
+                <span class="app-row-name">${esc(p.platform)}</span>
+                <span class="app-row-val">${win != null ? win.toFixed(1) + "%" : "—"} <span style="font-weight:400;font-size:12px;color:var(--ink-tertiary)">(${top3 != null ? top3.toFixed(0) + "% Top 3" : "Pending"})</span></span>
               </div>
-            </td>
-            <td class="num">${top3 != null ? top3.toFixed(0) + "%" : "—"}</td>
-          </tr>
+              <div class="apple-bar-track">
+                <div class="apple-bar-fill blue" style="width:${w}%"></div>
+              </div>
+              <div class="app-row-note">${esc(p.signature_behavior || "")}</div>
+            </div>
+          </div>
         `;
       })
       .join("");
 
-    const personaRows = (state.bundle.personas || [])
-      .map((p) => {
-        const tagCls = p.twt_win_pct >= 45 ? "tag-good" : (p.twt_win_pct >= 20 ? "tag-neutral" : "tag-bad");
+    const maxBrand = Math.max(...(cat.leaderboard || []).map((b) => b.win_share_pct), 34);
+    const shareListHtml = (cat.leaderboard || [])
+      .map((b, idx) => {
+        const isTwt = b.is_focal || b.brand === "The Whole Truth";
+        const w = Math.min(100, (b.win_share_pct / maxBrand) * 100).toFixed(1);
         return `
-          <tr>
-            <td><strong>${esc(p.name)}</strong></td>
-            <td style="font-family:var(--mono);font-size:12px;color:var(--ink-2)">${esc(p.budget_inr)}</td>
-            <td class="num"><span class="tag-sq ${tagCls}">${p.twt_win_pct.toFixed(1)}%</span></td>
-            <td>${esc(p.top_rival)}</td>
-            <td style="color:var(--ink-2);font-size:12.5px">${esc(p.key_objection)}</td>
-          </tr>
+          <div class="app-row ${isTwt ? "is-twt" : ""}">
+            <div style="width:22px;font-size:13px;font-weight:600;color:${isTwt ? "var(--apple-blue)" : "var(--ink-tertiary)"}">#${idx + 1}</div>
+            <div class="app-row-main">
+              <div class="app-row-top">
+                <span class="app-row-name">${esc(b.brand)}</span>
+                <span class="app-row-val">${b.win_share_pct.toFixed(1)}%</span>
+              </div>
+              <div class="apple-bar-track">
+                <div class="apple-bar-fill ${isTwt ? "blue" : ""}" style="width:${w}%"></div>
+              </div>
+              <div class="app-row-note">${esc(b.positioning || "")}</div>
+            </div>
+          </div>
         `;
       })
       .join("");
 
-    const econList = state.activeCategory === "bars" ? UNIT_ECONOMICS_REF.bars : UNIT_ECONOMICS_REF.whey;
-    const econRows = econList
-      .map(
-        (e) => `
-        <tr class="${e.is_twt ? "twt-highlight" : ""}">
-          <td>${esc(e.brand)}</td>
-          <td class="num">${esc(e.price)}</td>
-          <td class="num">${esc(e.per_g)}</td>
-          <td>${esc(e.sweetener)}</td>
-          <td><span class="tag-sq ${e.trustified === "Pass" || e.is_twt ? "tag-good" : "tag-neutral"}">${esc(e.trustified)}</span></td>
-        </tr>
-      `
-      )
+    const econSource = state.activeCategory === "bars" ? UNIT_ECONOMICS.bars : UNIT_ECONOMICS.whey;
+    const econTableHtml = `
+      <table class="apple-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>${state.activeCategory === "bars" ? "Calories" : "Cost / g"}</th>
+            <th>Formulation</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${econSource
+            .map(
+              (e) => `
+            <tr class="${e.highlight ? "row-highlight" : ""}">
+              <td>${esc(e.brand)}</td>
+              <td>${esc(e.price)}</td>
+              <td>${esc(e.metric)}</td>
+              <td style="color:var(--ink-secondary);font-weight:400">${esc(e.note)}</td>
+            </tr>`
+            )
+            .join("")}
+        </tbody>
+      </table>
+    `;
+
+    const personasSorted = [...(state.bundle.personas || [])].sort((a, b) => b.twt_win_pct - a.twt_win_pct);
+    const segmentsHtml = personasSorted
+      .map((p) => {
+        const barColor = p.twt_win_pct >= 45 ? "green" : (p.twt_win_pct >= 20 ? "blue" : "red");
+        return `
+          <div class="seg-metric-row">
+            <div class="app-row-top">
+              <span style="font-size:13.5px;font-weight:600">${esc(p.name)}</span>
+              <span style="font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums">${p.twt_win_pct.toFixed(1)}%</span>
+            </div>
+            <div class="apple-bar-track">
+              <div class="apple-bar-fill ${barColor}" style="width:${Math.max(4, p.twt_win_pct)}%"></div>
+            </div>
+            <div class="app-row-note">${esc(p.budget_inr)} &middot; Chief rival: ${esc(p.top_rival)}</div>
+          </div>
+        `;
+      })
       .join("");
 
     return `
-      <section class="memo-box">
-        <div class="memo-meta-row">
-          <span>DOC: TWT-GEO-2026 &middot; SCOPE: ${esc(scopeLabel().toUpperCase())}</span>
-          <span>DATA: ${isLive ? "LIVE COLAB G4 RUN LOADED" : "60 BUYER PROMPTS × 5 AI APPS + 21,840 G4 GPU TESTS"}</span>
+      <div class="hero-intro stagger" style="--d:0ms">
+        <div>
+          <span class="apple-eyebrow">AI Search Intelligence &middot; ${esc(getScopeTitle())}</span>
+          <h1 class="hero-headline">Ranked #${rankPos} in India across AI assistants.</h1>
+          <p class="hero-sub">
+            AI models naturally favor The Whole Truth at <strong>${cat.twt_memory_share_pct.toFixed(1)}%</strong> from brand memory,
+            but live web search pulls share to <strong>${cat.twt_search_share_pct.toFixed(1)}%</strong> when Reddit price-per-gram and date-calorie discussions enter the context.
+          </p>
         </div>
-        <h1 class="memo-title">What happens when Indian buyers ask AI which protein to buy?</h1>
-        <p class="memo-tldr">
-          <strong>TL;DR:</strong> Without web search, AI models prefer The Whole Truth <strong>${cat.twt_memory_share_pct.toFixed(1)}%</strong> of the time.
-          Once live web search turns on, TWT drops to <span class="hl">${cat.twt_search_share_pct.toFixed(1)}% (#2 behind MuscleBlaze)</span>.
-          TWT wins nearly every gut-health &amp; zero-sucralose query (68–71%), but gets filtered out on budget (&lt;₹2,500/kg) and fat-loss queries because AI pulls 3 recurring <code>r/Fitness_India</code> threads on <strong>₹/gram cost</strong> and <strong>date calories</strong>.
-        </p>
-      </section>
 
-      <section class="summary-strip">
-        <div class="sum-cell">
-          <div class="sum-lbl">TWT #1 WIN RATE (WITH SEARCH)</div>
-          <div class="sum-val txt-twt">${cat.twt_search_share_pct.toFixed(1)}%</div>
-          <div class="sum-sub">In top-3 shortlist ${cat.twt_top3_shortlist_pct.toFixed(0)}% of searches</div>
-        </div>
-        <div class="sum-cell">
-          <div class="sum-lbl">BEFORE SEARCH → WITH SEARCH</div>
-          <div class="sum-val txt-bad">${cat.net_search_drag_pct.toFixed(1)} pts</div>
-          <div class="sum-sub">Drops from ${cat.twt_memory_share_pct.toFixed(1)}% once Reddit loads</div>
-        </div>
-        <div class="sum-cell">
-          <div class="sum-lbl">FAST CHAT → DEEP THINKING</div>
-          <div class="sum-val">+${((cat.high_effort_win_pct || 31.6) - (cat.low_effort_win_pct || 22.8)).toFixed(1)} pts</div>
-          <div class="sum-sub">${(cat.low_effort_win_pct || 22.8).toFixed(1)}% (Low) vs ${(cat.high_effort_win_pct || 31.6).toFixed(1)}% (High effort)</div>
-        </div>
-        <div class="sum-cell">
-          <div class="sum-lbl">PROJECTED AFTER 3 FIXES</div>
-          <div class="sum-val txt-good">${sim.projectedShare.toFixed(1)}%</div>
-          <div class="sum-sub"><a href="#" data-goto="simulator" style="color:var(--twt)">Open Fix Calculator &rarr;</a></div>
-        </div>
-      </section>
-
-      <div class="two-col">
-        <section class="sheet">
-          <div class="sheet-head">
-            <h2 class="sheet-title">Brand Share Leaderboard</h2>
-            <span class="sheet-note">% of prompts ranked #1</span>
-          </div>
-          <div class="table-scroll">
-            <table class="grid-table">
-              <thead>
-                <tr>
-                  <th class="num">#</th>
-                  <th>Brand</th>
-                  <th class="num">#1 Win Share</th>
-                  <th class="num">Search Shift</th>
-                </tr>
-              </thead>
-              <tbody>${brandRows}</tbody>
-            </table>
-          </div>
-          <div class="field-note">
-            <strong>Analyst note:</strong> Avvatar (+6.1%) and MuscleBlaze (+4.2%) <em>gain</em> share when live search turns on because Reddit threads frame them as cheaper Trustified-certified alternatives to TWT.
-          </div>
-        </section>
-
-        <section class="sheet">
-          <div class="sheet-head">
-            <h2 class="sheet-title">TWT Score by AI App</h2>
-            <span class="sheet-note">60 Indian buyer prompts</span>
-          </div>
-          <div class="table-scroll">
-            <table class="grid-table">
-              <thead>
-                <tr>
-                  <th>AI Platform</th>
-                  <th class="num">TWT #1</th>
-                  <th class="num">Top 3</th>
-                </tr>
-              </thead>
-              <tbody>${platformRows}</tbody>
-            </table>
-          </div>
-          <div class="field-note">
-            <strong>Why Gemini is highest (28.3%):</strong> Google Gemini heavily cites YouTube <em>Trustified</em> lab-test transcripts and TWT’s own ingredient articles. ChatGPT leans harder on price-value Reddit threads.
-          </div>
-        </section>
+        <button class="status-chip" data-jump="engine">
+          <span class="pulse-dot ${isLive ? "live" : ""}"></span>
+          <span>${isLive ? "Live Colab G4 Data Active" : "21,840-Test Benchmark • Load G4 JSON ›"}</span>
+        </button>
       </div>
 
-      <section class="sheet" style="margin-bottom:18px">
-        <div class="sheet-head">
-          <h2 class="sheet-title">Win Rate by Indian Buyer Segment</h2>
-          <span class="sheet-note">8 buyer profiles tested across all prompts</span>
+      <div class="bento-3">
+        <div class="bento-card stagger" style="--d:35ms">
+          <div class="bento-label">
+            <span>Current #1 Win Rate</span>
+            <span class="apple-tag tag-blue">Top 3 in ${cat.twt_top3_shortlist_pct.toFixed(0)}%</span>
+          </div>
+          <div class="bento-number-row">
+            <span class="bento-big">${cat.twt_search_share_pct.toFixed(1)}%</span>
+          </div>
+          <p class="bento-caption">Share of Indian buyer queries where AI names The Whole Truth its #1 pick with live search on.</p>
         </div>
-        <div class="table-scroll">
-          <table class="grid-table">
-            <thead>
-              <tr>
-                <th>Buyer Profile</th>
-                <th>Typical Budget</th>
-                <th class="num">TWT #1 Win</th>
-                <th>Who Beats TWT</th>
-                <th>Main Friction Cited by AI</th>
-              </tr>
-            </thead>
-            <tbody>${personaRows}</tbody>
-          </table>
-        </div>
-      </section>
 
-      <section class="sheet">
-        <div class="sheet-head">
-          <h2 class="sheet-title">Reference: Actual Indian Market Unit Economics (${state.activeCategory === "bars" ? "20g Bars" : "1kg Whey"})</h2>
-          <span class="sheet-note">Why AI flags price/calorie trade-offs in High-Effort mode</span>
+        <div class="bento-card stagger" style="--d:70ms">
+          <div class="bento-label">
+            <span>Live Web Search Drag</span>
+            <span class="apple-tag tag-red">${cat.twt_memory_share_pct.toFixed(1)}% &rarr; ${cat.twt_search_share_pct.toFixed(1)}%</span>
+          </div>
+          <div class="bento-number-row">
+            <span class="bento-big" style="color:var(--apple-red)">${cat.net_search_drag_pct.toFixed(1)} pts</span>
+          </div>
+          <p class="bento-caption">Drop caused by 3 recurring <code>r/Fitness_India</code> threads on ₹/gram cost and bar calories.</p>
         </div>
-        <div class="table-scroll">
-          <table class="grid-table">
-            <thead>
-              <tr>
-                <th>SKU</th>
-                <th class="num">Street Price</th>
-                <th class="num">${state.activeCategory === "bars" ? "Calories / Protein" : "Cost / g Protein"}</th>
-                <th>Sweetener / Base</th>
-                <th>Lab / Label Status</th>
-              </tr>
-            </thead>
-            <tbody>${econRows}</tbody>
-          </table>
+
+        <div class="bento-card stagger" style="--d:105ms">
+          <div class="bento-label">
+            <span>Potential With Fixes</span>
+            <span class="apple-tag tag-green">${sim.isLeader ? "#1 Category Leader" : "Strong #2"}</span>
+          </div>
+          <div class="bento-number-row">
+            <span class="bento-big" style="color:var(--apple-green)">${sim.projectedShare.toFixed(1)}%</span>
+          </div>
+          <p class="bento-caption">
+            Overtakes ${esc(sim.topRival.brand)} by resolving key price &amp; macro objections.
+            <a href="#" class="chevron-link" data-jump="simulator">Simulate ›</a>
+          </p>
         </div>
-      </section>
+      </div>
+
+      <div class="bento-2">
+        <div class="bento-card stagger" style="--d:140ms">
+          <div class="card-title-row">
+            <div>
+              <h2 class="card-h2">Performance by AI Assistant</h2>
+              <p class="card-sub">Where Indian shoppers ask product questions today</p>
+            </div>
+          </div>
+          <div class="clean-rows">${platformsHtml}</div>
+        </div>
+
+        <div class="bento-card stagger" style="--d:175ms">
+          <div class="card-title-row">
+            <div>
+              <h2 class="card-h2">Market Standing</h2>
+              <p class="card-sub">${state.leaderboardMode === "share" ? "Share of #1 AI recommendations" : "Indian street price & unit-macro reference"}</p>
+            </div>
+            <div class="mini-pill-toggle">
+              <button class="mini-pill-btn ${state.leaderboardMode === "share" ? "active" : ""}" data-lbmode="share">AI Share</button>
+              <button class="mini-pill-btn ${state.leaderboardMode === "economics" ? "active" : ""}" data-lbmode="economics">₹ / Gram</button>
+            </div>
+          </div>
+          ${state.leaderboardMode === "share" ? `<div class="clean-rows">${shareListHtml}</div>` : econTableHtml}
+        </div>
+      </div>
+
+      <div class="bento-card stagger" style="--d:210ms">
+        <div class="card-title-row">
+          <div>
+            <h2 class="card-h2">Win Rate Across Buyer Segments</h2>
+            <p class="card-sub">Green strongholds in gut health &amp; clean ingredients vs. red friction in budget &amp; calorie-cutting</p>
+          </div>
+          <a href="#" class="chevron-link" data-jump="answers">Read Verbatim Replies ›</a>
+        </div>
+        <div class="segment-grid">${segmentsHtml}</div>
+      </div>
     `;
   }
 
   // ==========================================================================
-  // 2. REDDIT & YOUTUBE LINKS (EVIDENCE LOG TABLE)
+  // PANEL 2: EVIDENCE
   // ==========================================================================
-  function renderDrivers() {
-    const cits = (state.bundle.citations || []).filter(
-      (c) =>
-        (state.activeCategory === "all" || c.category === "all" || c.category === state.activeCategory) &&
-        (state.citFilter === "all" || c.type === state.citFilter)
+  function buildDriversHtml() {
+    const all = (state.bundle.citations || []).filter(
+      (c) => state.activeCategory === "all" || c.category === "all" || c.category === state.activeCategory
     );
+    const visible = all.filter((c) => state.evidenceFilter === "all" || c.type === state.evidenceFilter);
 
-    const rows = cits
-      .map((c) => {
+    const cards = visible
+      .map((c, idx) => {
         const neg = c.impact_pct < 0;
         const sign = c.impact_pct > 0 ? "+" : "";
         return `
-          <tr>
-            <td class="num" style="white-space:nowrap">
-              <span class="tag-sq ${neg ? "tag-bad" : "tag-good"}">${sign}${c.impact_pct.toFixed(1)}%</span>
-            </td>
-            <td>
-              <div style="font-weight:600;margin-bottom:4px">${esc(c.title)}</div>
-              <div style="color:var(--ink-2);font-size:12.5px;margin-bottom:4px">“${esc(c.real_quote)}”</div>
-              <div style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">
-                ${esc(c.source_type)}${c.upvotes ? " · " + c.upvotes + " upvotes" : ""} · Hits: ${esc((c.infected_personas || []).join(", "))}
+          <article class="ev-bento stagger" style="--d:${Math.min(idx * 35, 210)}ms">
+            <div>
+              <div class="bento-label" style="margin-bottom:12px">
+                <span>${esc(c.source_type)}${c.upvotes ? " &middot; " + c.upvotes + " upvotes" : ""}</span>
+                <span class="apple-tag ${neg ? "tag-red" : "tag-green"}">${sign}${c.impact_pct.toFixed(1)}% Share Impact</span>
               </div>
-            </td>
-            <td class="num" style="white-space:nowrap">
-              <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--twt);font-weight:600;text-decoration:none">Open link &nearr;</a>
-            </td>
-          </tr>
+              <h3 style="font-size:16px;font-weight:600;line-height:1.38;margin-bottom:10px">${esc(c.title)}</h3>
+              <div class="ev-quote-box">“${esc(c.real_quote)}”</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-tertiary)">
+              <span>Affects: ${esc((c.infected_personas || ["General Buyers"]).slice(0, 2).join(", "))}</span>
+              <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" class="chevron-link">Open Source &nearr;</a>
+            </div>
+          </article>
         `;
       })
       .join("");
 
     return `
-      <section class="sheet">
-        <div class="sheet-head">
-          <div>
-            <h2 class="sheet-title">Exact Reddit Threads, YouTube Lab Tests &amp; Pages Moving TWT’s Rank</h2>
-            <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px">
-              Measured via leave-one-out link removal on Colab G4 (negative = hurts TWT when present; positive = helps TWT)
-            </div>
-          </div>
-          <div class="inline-filters">
-            <button class="f-btn ${state.citFilter === "all" ? "active" : ""}" data-cf="all">All</button>
-            <button class="f-btn ${state.citFilter === "poison_pill" ? "active" : ""}" data-cf="poison_pill">Hurting TWT (-)</button>
-            <button class="f-btn ${state.citFilter === "kingmaker" ? "active" : ""}" data-cf="kingmaker">Helping TWT (+)</button>
-          </div>
+      <div class="hero-intro stagger" style="--d:0ms">
+        <div>
+          <span class="apple-eyebrow">Causal Link Attribution &middot; ${esc(getScopeTitle())}</span>
+          <h1 class="hero-headline">The exact links shaping AI answers.</h1>
+          <p class="hero-sub">
+            Measured by removing one web citation at a time across 21,840 GPU runs to isolate which Reddit threads and YouTube lab tests swing TWT’s recommendation rate.
+          </p>
         </div>
+        <div class="mini-pill-toggle">
+          <button class="mini-pill-btn ${state.evidenceFilter === "all" ? "active" : ""}" data-evf="all">All (${all.length})</button>
+          <button class="mini-pill-btn ${state.evidenceFilter === "poison_pill" ? "active" : ""}" data-evf="poison_pill">Hurting TWT</button>
+          <button class="mini-pill-btn ${state.evidenceFilter === "kingmaker" ? "active" : ""}" data-evf="kingmaker">Helping TWT</button>
+        </div>
+      </div>
 
-        <div class="table-scroll">
-          <table class="grid-table">
-            <thead>
-              <tr>
-                <th class="num" style="width:90px">Share Impact</th>
-                <th>Discussion / Video &amp; Extracted Quote</th>
-                <th class="num" style="width:95px">Source</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      </section>
+      <div class="evidence-bento-grid">${cards}</div>
     `;
   }
 
   // ==========================================================================
-  // 3. RAW AI REPLIES (QA TEST LOG)
+  // PANEL 3: AI REPLIES
   // ==========================================================================
-  function renderAnswers() {
+  function buildAnswersHtml() {
     const queries = (state.bundle.query_explorer || []).filter(
       (q) => state.activeCategory === "all" || q.category === state.activeCategory
     );
@@ -438,182 +450,249 @@ B10: Best low-sugar dark chocolate protein bar in India?`
     const r = (activeQ && activeQ.responses) || {};
 
     return `
-      <div class="qa-split">
-        <div class="q-list">
+      <div class="hero-intro stagger" style="--d:0ms">
+        <div>
+          <span class="apple-eyebrow">Side-by-Side Verbatim Audit</span>
+          <h1 class="hero-headline">What buyers ask. What AI answers.</h1>
+        </div>
+      </div>
+
+      <div class="macos-split stagger" style="--d:40ms">
+        <div class="sidebar-list">
           ${queries
             .map(
               (q) => `
-            <button class="q-row-btn ${activeQ && q.id === activeQ.id ? "active" : ""}" data-qid="${esc(q.id)}">
-              <div class="q-meta">
-                <span>${esc(q.id)} &middot; ${esc(q.cluster)}</span>
-                <strong>${esc(q.twt_status)}</strong>
+            <button class="sidebar-item ${activeQ && q.id === activeQ.id ? "active" : ""}" data-qid="${esc(q.id)}">
+              <div class="sidebar-kicker">
+                <span>${esc(q.cluster)}</span>
+                <span>${esc(q.twt_status)}</span>
               </div>
-              <div class="q-label">${esc(q.query)}</div>
+              <div class="sidebar-title">${esc(q.query)}</div>
             </button>`
             )
             .join("")}
         </div>
 
-        <section class="sheet">
+        <div class="bento-card">
           ${
             activeQ
               ? `
-            <div class="sheet-head">
-              <div>
-                <h2 class="sheet-title">${esc(activeQ.query)}</h2>
-                <div style="font-size:12px;color:var(--ink-3);margin-top:2px">Most frequent #1 pick: <strong>${esc(activeQ.winner_consensus)}</strong></div>
-              </div>
-              <span class="tag-sq tag-neutral">${esc(activeQ.twt_status)}</span>
-            </div>
+            <span class="apple-eyebrow">Consensus Winner &middot; ${esc(activeQ.winner_consensus)}</span>
+            <h2 style="font-size:21px;font-weight:600;letter-spacing:-0.02em">“${esc(activeQ.query)}”</h2>
 
-            <div class="reply-log">
-              <div class="reply-row">
-                <div class="reply-head"><span>Google Gemini (gemini-2.5-flash + Google India Search)</span><span>Live Search</span></div>
-                <div class="reply-text">${rich(r.gemini)}</div>
+            <div class="reply-bubbles-stack">
+              <div class="reply-tile">
+                <div class="reply-tile-head">Google Gemini (Live India Search)</div>
+                <div class="reply-tile-body">${rich(r.gemini)}</div>
               </div>
-              <div class="reply-row">
-                <div class="reply-head"><span>ChatGPT (Web Search ON)</span><span>Live Search</span></div>
-                <div class="reply-text">${rich(r.chatgpt)}</div>
+              <div class="reply-tile">
+                <div class="reply-tile-head">ChatGPT (Web Search)</div>
+                <div class="reply-tile-body">${rich(r.chatgpt)}</div>
               </div>
-              <div class="reply-row">
-                <div class="reply-head"><span>Perplexity AI</span><span>Reddit + Web</span></div>
-                <div class="reply-text">${rich(r.perplexity)}</div>
+              <div class="reply-tile">
+                <div class="reply-tile-head">Perplexity AI</div>
+                <div class="reply-tile-body">${rich(r.perplexity)}</div>
               </div>
-              <div class="reply-row">
-                <div class="reply-head"><span>Claude (Web Search ON)</span><span>Live Search</span></div>
-                <div class="reply-text">${rich(r.claude)}</div>
+              <div class="reply-tile">
+                <div class="reply-tile-head">Claude (Web Search)</div>
+                <div class="reply-tile-body">${rich(r.claude)}</div>
               </div>
-              <div class="reply-row g4">
-                <div class="reply-head"><span class="txt-twt">Colab G4 Wind-Tunnel: openai/gpt-oss-120b (High Thinking Effort)</span><span>96 GB GPU</span></div>
-                <div class="reply-text">${rich(r.g4_high_effort)}</div>
+              <div class="reply-tile full-span">
+                <div class="reply-tile-head">96 GB G4 Deep-Thinking Mode &middot; openai/gpt-oss-120b [Effort: High]</div>
+                <div class="reply-tile-body">${rich(r.g4_high_effort)}</div>
               </div>
             </div>
           `
               : ""
           }
-        </section>
+        </div>
       </div>
     `;
   }
 
   // ==========================================================================
-  // 4. FIX CALCULATOR
+  // PANEL 4: GROWTH PLAN (120FPS TWEENED iOS SWITCH SIMULATOR)
   // ==========================================================================
-  function renderSimulator() {
-    const sim = calcFixMath();
-    const plays = state.bundle.what_if_interventions || [];
+  function buildSimulatorHtml() {
+    const sim = computeSim();
+    state.currentAnimShare = sim.projectedShare;
+    state.currentAnimRev = sim.revCr;
 
-    const items = plays
+    const rowsHtml = (state.bundle.what_if_interventions || [])
       .map((p) => {
         const checked = state.activeInterventions.has(p.id);
         const lift = state.activeCategory === "whey" && p.whey_lift_pct != null
           ? p.whey_lift_pct
           : (state.activeCategory === "bars" && p.bars_lift_pct != null ? p.bars_lift_pct : p.lift_pct);
+
         return `
-          <label class="fix-row">
-            <div style="display:flex;gap:11px;align-items:flex-start">
-              <input type="checkbox" class="fix-cb" data-play="${esc(p.id)}" ${checked ? "checked" : ""} />
-              <div>
-                <div style="font-weight:700;margin-bottom:3px">${esc(p.title)}</div>
-                <div style="font-size:12.5px;color:var(--ink-2);margin-bottom:4px">${esc(p.description || "")}</div>
-                <div style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">${esc(p.effort_timeline || "")} &middot; ${esc(p.target_poison_pill || "")}</div>
+          <label class="ios-row">
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+                <strong style="font-size:15px">${esc(p.title)}</strong>
+                <span class="apple-tag tag-green">+${lift.toFixed(1)}%</span>
               </div>
+              <p style="font-size:13.5px;color:var(--ink-secondary);margin-bottom:4px">${esc(p.description || "")}</p>
+              <span style="font-size:12px;color:var(--ink-tertiary)">${esc(p.effort_timeline || "2–3 Weeks")} &middot; ${esc(p.target_poison_pill || "")}</span>
             </div>
-            <span class="tag-sq tag-good">+${lift.toFixed(1)}%</span>
+            <span class="ios-switch">
+              <input type="checkbox" data-play="${esc(p.id)}" ${checked ? "checked" : ""} />
+              <span class="ios-slider"></span>
+            </span>
           </label>
         `;
       })
       .join("");
 
     return `
-      <div class="calc-layout">
-        <section class="sheet">
-          <div class="sheet-head">
-            <h2 class="sheet-title">6 Tested Content, Community &amp; SKU Fixes</h2>
-            <span class="sheet-note">Check items to simulate impact</span>
-          </div>
-          <div>${items}</div>
-        </section>
+      <div class="hero-intro stagger" style="--d:0ms">
+        <div>
+          <span class="apple-eyebrow">Interactive Roadmap &middot; ${esc(getScopeTitle())}</span>
+          <h1 class="hero-headline">Path to #1 in India.</h1>
+          <p class="hero-sub">Toggle interventions to simulate neutralizing price &amp; calorie objections across AI search results.</p>
+        </div>
+      </div>
 
-        <aside class="calc-box">
-          <div style="font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:4px">SIMULATED SHARE (${esc(scopeLabel().toUpperCase())})</div>
-          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px">
-            <span style="font-family:var(--mono);font-size:32px;font-weight:700" class="txt-good">${sim.projectedShare.toFixed(1)}%</span>
-            <span class="tag-sq tag-good">+${sim.lift.toFixed(1)} pts vs ${sim.base.toFixed(1)}% today</span>
-          </div>
-          <div style="font-size:13px;font-weight:600;margin-bottom:14px">
-            Standing: ${sim.beatsRival ? "#1 (passes " + esc(sim.topRival.brand) + " at " + sim.topRival.win_share_pct.toFixed(1) + "%)" : "#2 behind " + esc(sim.topRival.brand)}
+      <div class="sim-bento-grid">
+        <div class="bento-card stagger" style="--d:40ms">${rowsHtml}</div>
+
+        <aside class="bento-card sticky-gauge stagger" style="--d:80ms">
+          <div class="bento-label">
+            <span>Projected AI Win Rate</span>
+            <span class="apple-tag tag-green" id="simStandingTag">${sim.isLeader ? "#1 in India" : "#2 Challenger"}</span>
           </div>
 
-          <div style="border-top:1px solid var(--rule);padding-top:12px;margin-top:12px">
-            <div style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">EST. ANNUAL REVENUE IMPACT (3.4% CONV.)</div>
-            <div style="font-family:var(--mono);font-size:24px;font-weight:700;margin:3px 0">+₹${sim.revCr.toFixed(1)} Cr / yr</div>
+          <div class="bento-number-row">
+            <span class="bento-big" style="color:var(--apple-green)" id="simShareNum">${sim.projectedShare.toFixed(1)}%</span>
+            <span style="font-size:13px;font-weight:600;color:var(--apple-green)" id="simDeltaNum">+${sim.lift.toFixed(1)} pts</span>
           </div>
 
-          <div class="slider-row">
-            <div class="slider-top">
-              <span>Monthly Indian AI prompts</span>
-              <strong style="font-family:var(--mono)">${state.monthlyAiQueries.toLocaleString()}</strong>
+          <div style="margin:16px 0 20px">
+            <div class="app-row-top">
+              <span style="font-size:13px;font-weight:600;color:var(--apple-blue)">The Whole Truth (Projected)</span>
+              <span style="font-size:13px;font-weight:600" id="simTwtBarLbl">${sim.projectedShare.toFixed(1)}%</span>
             </div>
-            <input type="range" class="raw-slider" id="queryVolSlider" min="50000" max="450000" step="15000" value="${state.monthlyAiQueries}" />
+            <div class="apple-bar-track" style="margin-bottom:12px;height:8px">
+              <div class="apple-bar-fill green" id="simTwtBar" style="width:${Math.min(100, (sim.projectedShare / 60) * 100)}%"></div>
+            </div>
+
+            <div class="app-row-top">
+              <span style="font-size:13px;color:var(--ink-secondary)">${esc(sim.topRival.brand)} (Current #1)</span>
+              <span style="font-size:13px;color:var(--ink-secondary)">${sim.topRival.win_share_pct.toFixed(1)}%</span>
+            </div>
+            <div class="apple-bar-track" style="height:8px">
+              <div class="apple-bar-fill" style="width:${Math.min(100, (sim.topRival.win_share_pct / 60) * 100)}%"></div>
+            </div>
           </div>
 
-          <div class="slider-row">
-            <div class="slider-top">
-              <span>Annual repeat buyer LTV</span>
-              <strong style="font-family:var(--mono)">₹${state.annualCustomerLtvInr.toLocaleString()}</strong>
+          <div style="background:var(--bg-tertiary);border-radius:16px;padding:16px 18px">
+            <span style="font-size:12px;font-weight:600;color:var(--ink-secondary)">Estimated Annual Revenue Lift</span>
+            <div style="font-size:30px;font-weight:700;letter-spacing:-0.025em;margin-top:2px" id="simRevNum">
+              +₹${sim.revCr.toFixed(1)} Cr/yr
             </div>
-            <input type="range" class="raw-slider" id="ltvSlider" min="2500" max="14000" step="500" value="${state.annualCustomerLtvInr}" />
+          </div>
+
+          <div class="apple-range-group">
+            <div class="apple-range-head">
+              <span>Monthly Indian AI Prompts</span>
+              <strong id="qVolLbl">${state.monthlyAiQueries.toLocaleString()}</strong>
+            </div>
+            <input type="range" class="apple-range" id="queryVolSlider" min="50000" max="450000" step="15000" value="${state.monthlyAiQueries}" />
+          </div>
+
+          <div class="apple-range-group">
+            <div class="apple-range-head">
+              <span>Annual Repeat Buyer LTV</span>
+              <strong id="ltvLbl">₹${state.annualCustomerLtvInr.toLocaleString()}</strong>
+            </div>
+            <input type="range" class="apple-range" id="ltvSlider" min="2500" max="14000" step="500" value="${state.annualCustomerLtvInr}" />
           </div>
         </aside>
       </div>
     `;
   }
 
+  // Smooth In-Place Simulator Updater (No DOM re-mount when flipping switches or dragging sliders!)
+  function updateSimulatorInPlace() {
+    const sim = computeSim();
+    const shareEl = document.getElementById("simShareNum");
+    const revEl = document.getElementById("simRevNum");
+    const deltaEl = document.getElementById("simDeltaNum");
+    const tagEl = document.getElementById("simStandingTag");
+    const barEl = document.getElementById("simTwtBar");
+    const barLbl = document.getElementById("simTwtBarLbl");
+    const qLbl = document.getElementById("qVolLbl");
+    const lLbl = document.getElementById("ltvLbl");
+
+    animateNumber(shareEl, state.currentAnimShare, sim.projectedShare, (v) => v.toFixed(1) + "%");
+    animateNumber(revEl, state.currentAnimRev, sim.revCr, (v) => "+₹" + v.toFixed(1) + " Cr/yr");
+    state.currentAnimShare = sim.projectedShare;
+    state.currentAnimRev = sim.revCr;
+
+    if (deltaEl) deltaEl.textContent = `+${sim.lift.toFixed(1)} pts`;
+    if (tagEl) tagEl.textContent = sim.isLeader ? "#1 in India" : "#2 Challenger";
+    if (barEl) barEl.style.width = `${Math.min(100, (sim.projectedShare / 60) * 100)}%`;
+    if (barLbl) barLbl.textContent = `${sim.projectedShare.toFixed(1)}%`;
+    if (qLbl) qLbl.textContent = state.monthlyAiQueries.toLocaleString();
+    if (lLbl) lLbl.textContent = "₹" + state.annualCustomerLtvInr.toLocaleString();
+  }
+
   // ==========================================================================
-  // 5. COLAB G4 & DATA
+  // PANEL 5: G4 SILICON & DATA
   // ==========================================================================
-  function renderEngine() {
+  function buildEngineHtml() {
     const rows = state.bundle.effort_matrix || [];
     const sel = rows[state.selectedEffortIdx] || rows[0] || {};
     const gpu = state.bundle.gpu_telemetry || {};
 
     return `
-      <section class="sheet" style="margin-bottom:18px">
-        <div class="sheet-head">
+      <div class="silicon-hero stagger" style="--d:0ms">
+        <div>
+          <span style="font-size:12px;font-weight:600;color:#64d2ff;text-transform:uppercase;letter-spacing:0.04em">Hardware Wind-Tunnel</span>
+          <h1 style="font-size:28px;font-weight:700;letter-spacing:-0.025em;margin:4px 0">96 GB Blackwell G4 Simulation Engine</h1>
+          <p style="font-size:14.5px;color:#a1a1a6;max-width:60ch">
+            Tests how AI recommendation share shifts across <strong>Low</strong> (fast chat), <strong>Medium</strong>, and <strong>High</strong> (deep ingredient &amp; ₹/g math) thinking effort.
+          </p>
+        </div>
+        <div class="silicon-chip-badge">
+          <span>${esc(gpu.gpu_name || "NVIDIA RTX PRO 6000 Blackwell")} &middot; ${(gpu.total_simulations_executed || 21840).toLocaleString()} Runs</span>
+        </div>
+      </div>
+
+      <div class="bento-card stagger" style="--d:40ms;margin-bottom:18px">
+        <div class="card-title-row">
           <div>
-            <h2 class="sheet-title">Model &amp; Reasoning Effort Breakdown (Colab G4 96 GB VRAM)</h2>
-            <div style="font-size:12px;color:var(--ink-3);margin-top:2px">Click any row to view its reasoning log</div>
+            <h2 class="card-h2">Model &amp; Reasoning Effort Matrix</h2>
+            <p class="card-sub">Click any model row to inspect its internal decision trace</p>
           </div>
-          <span class="sheet-note">${esc(gpu.gpu_name || "RTX PRO 6000 Blackwell")} &middot; ${(gpu.total_simulations_executed || 21840).toLocaleString()} runs</span>
         </div>
 
-        <div class="table-scroll">
-          <table class="grid-table">
+        <div style="overflow-x:auto">
+          <table class="apple-table">
             <thead>
               <tr>
-                <th>Model ID</th>
-                <th>Effort Setting</th>
-                <th class="num">Avg Tokens</th>
-                <th class="num">Overall TWT #1</th>
-                <th class="num">Gut / Clean Prompts</th>
-                <th class="num">Budget / Fat-Loss</th>
+                <th>Model</th>
+                <th>Thinking Effort</th>
+                <th>Avg Tokens</th>
+                <th>Overall Win</th>
+                <th>Gut &amp; Clean</th>
+                <th>Price &amp; Cut</th>
               </tr>
             </thead>
             <tbody>
               ${rows
                 .map(
                   (r, i) => `
-                <tr class="row-click ${i === state.selectedEffortIdx ? "row-active" : ""}" data-eidx="${i}">
+                <tr class="interactive-row ${i === state.selectedEffortIdx ? "selected-effort" : ""}" data-eidx="${i}">
                   <td>
-                    <strong>${esc(r.display_name)}</strong>
-                    <div style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">${esc(r.model_id)}</div>
+                    <div style="font-weight:600">${esc(r.display_name)}</div>
+                    <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-tertiary)">${esc(r.model_id)}</div>
                   </td>
-                  <td style="font-family:var(--mono);text-transform:uppercase">${esc(r.effort)}</td>
-                  <td class="num">${r.avg_tokens}</td>
-                  <td class="num"><strong>${r.overall_twt_win_pct.toFixed(1)}%</strong></td>
-                  <td class="num txt-good">${r.clean_gut_win_pct.toFixed(1)}%</td>
-                  <td class="num txt-bad">${r.value_cut_win_pct.toFixed(1)}%</td>
+                  <td><span class="apple-tag ${r.effort === "high" ? "tag-indigo" : "tag-blue"}" style="text-transform:capitalize">${esc(r.effort)}</span></td>
+                  <td style="font-family:var(--font-mono)">${r.avg_tokens}</td>
+                  <td style="font-weight:600">${r.overall_twt_win_pct.toFixed(1)}%</td>
+                  <td style="color:var(--apple-green);font-weight:600">${r.clean_gut_win_pct.toFixed(1)}%</td>
+                  <td style="color:var(--apple-red);font-weight:600">${r.value_cut_win_pct.toFixed(1)}%</td>
                 </tr>`
                 )
                 .join("")}
@@ -621,62 +700,67 @@ B10: Best low-sugar dark chocolate protein bar in India?`
           </table>
         </div>
 
-        <div class="field-note">
-          <strong>Trace [${esc(sel.model_id || "")} &middot; ${esc((sel.effort || "").toUpperCase())}]:</strong>
-          ${esc(sel.cot_trace || "")}
+        <div class="trace-drawer" id="effortTraceDrawer">
+          <strong style="color:var(--ink-primary);display:block;margin-bottom:4px">
+            ${esc(sel.display_name || "")} &middot; ${esc((sel.effort || "").toUpperCase())} Effort Reasoning
+          </strong>
+          <span>${esc(sel.cot_trace || "")}</span>
         </div>
-      </section>
+      </div>
 
-      <div class="two-col" style="margin-bottom:0">
-        <section class="sheet">
-          <div class="sheet-head">
-            <h2 class="sheet-title">Load Colab G4 Output (<code>twt_results.json</code>)</h2>
-            <span class="sheet-note">From TWT_GEO_G4_WindTunnel_OptionA.ipynb</span>
+      <div class="bento-2 stagger" style="--d:80ms">
+        <div class="bento-card">
+          <h2 class="card-h2" style="margin-bottom:4px">Load Colab G4 Results</h2>
+          <p class="card-sub" style="margin-bottom:16px">Drop <code>twt_results.json</code> exported from <code>TWT_GEO_G4_WindTunnel_OptionA.ipynb</code></p>
+          <div class="apple-dropzone" id="jsonDropzone">
+            <div style="font-weight:600;color:var(--apple-blue);font-size:15px;margin-bottom:4px">Drop <code>twt_results.json</code> or Click to Browse</div>
+            <div style="font-size:12.5px;color:var(--ink-secondary)">Updates all 5 views instantaneously</div>
           </div>
-          <div class="file-drop" id="jsonDropzone">
-            <strong>Click or drop <code>twt_results.json</code> here</strong>
-            <div style="font-size:12px;color:var(--ink-3);margin-top:4px">Replaces preview benchmark with your live Colab G4 run</div>
-          </div>
-        </section>
+        </div>
 
-        <section class="sheet">
-          <div class="sheet-head">
-            <h2 class="sheet-title">Paste Free Live Web-App Batches</h2>
-            <span class="sheet-note">Option A (₹0 workflow)</span>
+        <div class="bento-card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h2 class="card-h2" style="margin-bottom:4px">Import Live Web-App Batches</h2>
+            <p class="card-sub" style="margin-bottom:16px">
+              Zero-cost Option A workflow: run our 3 ten-question batches on free ChatGPT, Claude, or Perplexity and paste the JSON array.
+            </p>
           </div>
-          <p style="font-size:13px;color:var(--ink-2);margin-bottom:12px">
-            Run our 3 ten-question batches on ChatGPT.com, Claude.ai, or Perplexity.ai and paste the returned JSON list to update the live platform table.
-          </p>
-          <button class="btn-solid" id="openImporterInlineBtn">Open JSON Batch Importer</button>
-        </section>
+          <div>
+            <button class="apple-btn-blue" id="openImporterInlineBtn">Open Live AI Importer</button>
+          </div>
+        </div>
       </div>
     `;
   }
 
   // ==========================================================================
-  // CONTROLLER
+  // PRE-MOUNT ALL 5 PANELS & WIRE INSTANT <1MS SWITCHING
   // ==========================================================================
-  function goView(v) {
-    state.activeView = v;
-    document.querySelectorAll("#mainNavTabs .tab-item").forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-view") === v);
+  function hydrateAllPanels() {
+    document.getElementById("panel-overview").innerHTML = buildOverviewHtml();
+    document.getElementById("panel-drivers").innerHTML = buildDriversHtml();
+    document.getElementById("panel-answers").innerHTML = buildAnswersHtml();
+    document.getElementById("panel-simulator").innerHTML = buildSimulatorHtml();
+    document.getElementById("panel-engine").innerHTML = buildEngineHtml();
+  }
+
+  function switchTabInstant(viewName) {
+    if (state.activeView === viewName) return;
+    state.activeView = viewName;
+
+    document.querySelectorAll("#mainNavTabs .seg-item").forEach((btn) => {
+      const active = btn.getAttribute("data-view") === viewName;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
     });
-    render();
-    window.scrollTo(0, 0);
+    positionGlider("mainNavTabs", "navGlider");
+
+    document.querySelectorAll(".view-panel").forEach((panel) => {
+      panel.classList.toggle("is-active", panel.getAttribute("data-panel") === viewName);
+    });
   }
 
-  function render() {
-    const root = document.getElementById("appRoot");
-    if (!root) return;
-    if (state.activeView === "overview") root.innerHTML = renderOverview();
-    else if (state.activeView === "drivers") root.innerHTML = renderDrivers();
-    else if (state.activeView === "answers") root.innerHTML = renderAnswers();
-    else if (state.activeView === "simulator") root.innerHTML = renderSimulator();
-    else if (state.activeView === "engine") root.innerHTML = renderEngine();
-    bindView();
-  }
-
-  function readUploadedJson(file) {
+  function loadJsonBundle(file) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -696,119 +780,155 @@ B10: Best low-sugar dark chocolate protein bar in India?`
         }
         state.bundle = merged;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-        render();
-        popToast("Loaded twt_results.json");
+        hydrateAllPanels();
+        showToast("Colab G4 results loaded");
       } catch (err) {
-        alert("JSON error: " + err.message);
+        alert("Invalid JSON file: " + err.message);
       }
     };
     reader.readAsText(file);
   }
 
-  function bindView() {
-    document.querySelectorAll("[data-goto]").forEach((a) => {
-      a.addEventListener("click", (e) => {
+  // Single-Listener Event Delegation on #appRoot (Zero duplicate listeners, <0.2ms updates)
+  function initStageDelegation() {
+    const stage = document.getElementById("appRoot");
+    if (!stage) return;
+
+    stage.addEventListener("click", (e) => {
+      const jumpEl = e.target.closest("[data-jump]");
+      if (jumpEl) {
         e.preventDefault();
-        goView(a.getAttribute("data-goto"));
-      });
+        switchTabInstant(jumpEl.getAttribute("data-jump"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const lbBtn = e.target.closest("[data-lbmode]");
+      if (lbBtn) {
+        state.leaderboardMode = lbBtn.getAttribute("data-lbmode");
+        document.getElementById("panel-overview").innerHTML = buildOverviewHtml();
+        return;
+      }
+
+      const evBtn = e.target.closest("[data-evf]");
+      if (evBtn) {
+        state.evidenceFilter = evBtn.getAttribute("data-evf");
+        document.getElementById("panel-drivers").innerHTML = buildDriversHtml();
+        return;
+      }
+
+      const qBtn = e.target.closest("[data-qid]");
+      if (qBtn) {
+        state.selectedQueryId = qBtn.getAttribute("data-qid");
+        document.getElementById("panel-answers").innerHTML = buildAnswersHtml();
+        return;
+      }
+
+      const effortRow = e.target.closest("[data-eidx]");
+      if (effortRow) {
+        state.selectedEffortIdx = Number(effortRow.getAttribute("data-eidx"));
+        stage.querySelectorAll("[data-eidx]").forEach((r, idx) => {
+          r.classList.toggle("selected-effort", idx === state.selectedEffortIdx);
+        });
+        const sel = (state.bundle.effort_matrix || [])[state.selectedEffortIdx];
+        const drawer = document.getElementById("effortTraceDrawer");
+        if (sel && drawer) {
+          drawer.innerHTML = `<strong style="color:var(--ink-primary);display:block;margin-bottom:4px">${esc(sel.display_name)} &middot; ${esc(sel.effort.toUpperCase())} Effort Reasoning</strong><span>${esc(sel.cot_trace || "")}</span>`;
+        }
+        return;
+      }
+
+      if (e.target.closest("#jsonDropzone")) {
+        const fi = document.getElementById("jsonFileInput");
+        if (fi) fi.click();
+        return;
+      }
+
+      if (e.target.closest("#openImporterInlineBtn")) {
+        const modal = document.getElementById("importerModal");
+        if (modal) modal.classList.remove("hidden");
+      }
     });
 
-    document.querySelectorAll("[data-cf]").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.citFilter = b.getAttribute("data-cf");
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-qid]").forEach((b) => {
-      b.addEventListener("click", () => {
-        state.selectedQueryId = b.getAttribute("data-qid");
-        render();
-      });
-    });
-
-    document.querySelectorAll("[data-play]").forEach((cb) => {
-      cb.addEventListener("change", () => {
+    stage.addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-play]");
+      if (cb) {
         const id = cb.getAttribute("data-play");
         if (cb.checked) state.activeInterventions.add(id);
         else state.activeInterventions.delete(id);
-        render();
-      });
+        updateSimulatorInPlace();
+      }
     });
 
-    document.querySelectorAll("[data-eidx]").forEach((tr) => {
-      tr.addEventListener("click", () => {
-        state.selectedEffortIdx = Number(tr.getAttribute("data-eidx"));
-        render();
-      });
+    stage.addEventListener("input", (e) => {
+      if (e.target.id === "queryVolSlider") {
+        state.monthlyAiQueries = Number(e.target.value);
+        updateSimulatorInPlace();
+      } else if (e.target.id === "ltvSlider") {
+        state.annualCustomerLtvInr = Number(e.target.value);
+        updateSimulatorInPlace();
+      }
     });
 
-    const qs = document.getElementById("queryVolSlider");
-    if (qs) qs.addEventListener("input", (e) => { state.monthlyAiQueries = Number(e.target.value); render(); });
+    stage.addEventListener("dragover", (e) => {
+      if (e.target.closest("#jsonDropzone")) e.preventDefault();
+    });
 
-    const ls = document.getElementById("ltvSlider");
-    if (ls) ls.addEventListener("input", (e) => { state.annualCustomerLtvInr = Number(e.target.value); render(); });
-
-    const dz = document.getElementById("jsonDropzone");
-    const fi = document.getElementById("jsonFileInput");
-    if (dz && fi) {
-      dz.addEventListener("click", () => fi.click());
-      dz.addEventListener("dragover", (e) => e.preventDefault());
-      dz.addEventListener("drop", (e) => {
+    stage.addEventListener("drop", (e) => {
+      if (e.target.closest("#jsonDropzone")) {
         e.preventDefault();
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) readUploadedJson(e.dataTransfer.files[0]);
-      });
-    }
-
-    const openImp = document.getElementById("openImporterInlineBtn");
-    const modal = document.getElementById("importerModal");
-    if (openImp && modal) openImp.addEventListener("click", () => modal.classList.remove("hidden"));
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          loadJsonBundle(e.dataTransfer.files[0]);
+        }
+      }
+    });
   }
 
-  function downloadMd() {
-    const cat = currentCat();
-    const sim = calcFixMath();
+  function exportSummary() {
+    const cat = getCat();
+    const sim = computeSim();
     const plays = (state.bundle.what_if_interventions || [])
       .filter((p) => state.activeInterventions.has(p.id))
       .map((p, i) => `${i + 1}. ${p.title} (+${p.lift_pct}%)`)
       .join("\n");
 
-    const md = `# TWT AI Search Teardown (${scopeLabel()})
+    const md = `# The Whole Truth — AI Visibility Summary (${getScopeTitle()})
 Prepared by Mitesh | Dec 2026
 
-- TWT #1 Win Rate (Live Search): ${cat.twt_search_share_pct}% (Top 3: ${cat.twt_top3_shortlist_pct}%)
-- Before Search vs Live Search: ${cat.twt_memory_share_pct}% -> ${cat.twt_search_share_pct}% (${cat.net_search_drag_pct} pts)
-- Simulated Share with Selected Fixes: ${sim.projectedShare.toFixed(1)}% (+₹${sim.revCr.toFixed(1)} Cr/yr est.)
+- Current #1 AI Win Rate: ${cat.twt_search_share_pct}% (Top-3 Shortlist: ${cat.twt_top3_shortlist_pct}%)
+- Brand Memory vs. Live Search Impact: ${cat.twt_memory_share_pct}% -> ${cat.twt_search_share_pct}% (${cat.net_search_drag_pct} pts)
+- Projected Share With Selected Fixes: ${sim.projectedShare.toFixed(1)}% (+₹${sim.revCr.toFixed(1)} Cr/yr est.)
 
-Selected Fixes:
+Selected Roadmap:
 ${plays}
 `;
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "TWT_AI_Teardown_Mitesh.md";
+    a.download = "TWT_AI_Visibility_Summary.md";
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    popToast("Downloaded TWT_AI_Teardown_Mitesh.md");
+    showToast("Summary downloaded");
   }
 
-  function init() {
+  function initGlobal() {
     const home = document.getElementById("brandHomeLink");
-    if (home) home.addEventListener("click", (e) => { e.preventDefault(); goView("overview"); });
+    if (home) home.addEventListener("click", (e) => { e.preventDefault(); switchTabInstant("overview"); });
 
-    document.querySelectorAll("#mainNavTabs .tab-item").forEach((b) => {
-      b.addEventListener("click", () => goView(b.getAttribute("data-view")));
+    document.querySelectorAll("#mainNavTabs .seg-item").forEach((btn) => {
+      btn.addEventListener("click", () => switchTabInstant(btn.getAttribute("data-view")));
     });
 
-    document.querySelectorAll("#categorySwitcher .sku-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll("#categorySwitcher .sku-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        state.activeCategory = b.getAttribute("data-cat");
-        render();
+    document.querySelectorAll("#categorySwitcher .seg-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categorySwitcher .seg-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        positionGlider("categorySwitcher", "catGlider");
+        state.activeCategory = btn.getAttribute("data-cat");
+        hydrateAllPanels();
       });
     });
 
@@ -816,14 +936,14 @@ ${plays}
     if (fi) {
       fi.addEventListener("change", (e) => {
         if (e.target.files && e.target.files[0]) {
-          readUploadedJson(e.target.files[0]);
+          loadJsonBundle(e.target.files[0]);
           e.target.value = "";
         }
       });
     }
 
     const exp = document.getElementById("exportMemoBtn");
-    if (exp) exp.addEventListener("click", downloadMd);
+    if (exp) exp.addEventListener("click", exportSummary);
 
     const modal = document.getElementById("importerModal");
     const close = document.getElementById("closeImporterBtn");
@@ -833,8 +953,8 @@ ${plays}
       btn.addEventListener("click", () => {
         const k = btn.getAttribute("data-copy-batch");
         navigator.clipboard.writeText(OPTION_A_PROMPTS[k] || "");
-        const st = document.getElementById("batchCopyToast");
-        if (st) st.textContent = `Copied batch ${k}`;
+        const b = document.getElementById("batchCopyToast");
+        if (b) b.textContent = `Batch ${k} copied`;
       });
     });
 
@@ -846,7 +966,7 @@ ${plays}
         const fb = document.getElementById("importFeedback");
         try {
           const arr = JSON.parse(raw);
-          if (!Array.isArray(arr) || !arr.length) throw new Error("Paste a non-empty JSON array");
+          if (!Array.isArray(arr) || !arr.length) throw new Error("Paste a valid JSON array");
           const calc = (rows) => {
             if (!rows.length) return { w: 0, t: 0 };
             let w = 0, t = 0;
@@ -869,12 +989,12 @@ ${plays}
             plat.twt_top3_pct = { all: allS.t, whey: wr.length ? calc(wr).t : allS.t, bars: br.length ? calc(br).t : allS.t };
           }
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.bundle));
-          fb.style.color = "#15803d";
-          fb.textContent = `Merged ${arr.length} rows into ${pid}.`;
-          render();
-          setTimeout(() => modal.classList.add("hidden"), 700);
+          fb.style.color = "#1d9f43";
+          fb.textContent = `Applied ${arr.length} queries to ${pid}.`;
+          hydrateAllPanels();
+          setTimeout(() => modal.classList.add("hidden"), 650);
         } catch (err) {
-          fb.style.color = "#b91c1c";
+          fb.style.color = "#e02020";
           fb.textContent = err.message;
         }
       });
@@ -885,15 +1005,25 @@ ${plays}
       reset.addEventListener("click", () => {
         localStorage.removeItem(STORAGE_KEY);
         state.bundle = JSON.parse(JSON.stringify(window.TWT_DEFAULT_BUNDLE));
-        render();
+        hydrateAllPanels();
         modal.classList.add("hidden");
-        popToast("Reset to defaults");
+        showToast("Reset to default dataset");
       });
     }
+
+    window.addEventListener("resize", () => {
+      positionGlider("mainNavTabs", "navGlider");
+      positionGlider("categorySwitcher", "catGlider");
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    init();
-    render();
+    hydrateAllPanels();
+    initStageDelegation();
+    initGlobal();
+    requestAnimationFrame(() => {
+      positionGlider("mainNavTabs", "navGlider");
+      positionGlider("categorySwitcher", "catGlider");
+    });
   });
 })();
