@@ -624,10 +624,10 @@ if RUN_PROFILE == "FULL_G4_96GB" and GPU_TELEMETRY["vram_gb"] >= 75:
         },
         {
             "key": "llama4_scout",
-            "hf_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
-            "display_name": "Meta Llama 4 Scout (17B×16E)",
+            "hf_id": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+            "display_name": "Meta Llama 4 Scout (109B W4A16)",
             "ecosystem": "Meta AI (WhatsApp / IG)",
-            "params_label": "109B Total MoE",
+            "params_label": "109B MoE • ~55 GB VRAM (4-bit)",
             "efforts": ["medium"],
             "max_len": 12288,
         },
@@ -642,10 +642,10 @@ if RUN_PROFILE == "FULL_G4_96GB" and GPU_TELEMETRY["vram_gb"] >= 75:
         },
         {
             "key": "gemma3_27b",
-            "hf_id": "google/gemma-3-27b-it",
-            "display_name": "Google Gemma 3 27B-IT",
+            "hf_id": "RedHatAI/gemma-3-27b-it-FP8-dynamic",
+            "display_name": "Google Gemma 3 27B-IT (FP8)",
             "ecosystem": "Google DeepMind",
-            "params_label": "27B Dense",
+            "params_label": "27B Dense • ~28 GB VRAM",
             "efforts": ["medium"],
             "max_len": 8192,
         },
@@ -717,13 +717,20 @@ for m_cfg in G4_MODEL_SUITE:
 
     print(f"\\n>>> Loading {m_cfg['display_name']} ({m_cfg['hf_id']}) on {GPU_TELEMETRY['gpu_name']}...")
     t0 = time.time()
-    llm = LLM(
-        model=m_cfg["hf_id"],
-        trust_remote_code=True,
-        gpu_memory_utilization=0.90,
-        max_model_len=m_cfg["max_len"],
-        enable_prefix_caching=True,
-    )
+    try:
+        llm = LLM(
+            model=m_cfg["hf_id"],
+            trust_remote_code=True,
+            gpu_memory_utilization=0.90,
+            max_model_len=m_cfg["max_len"],
+            enable_prefix_caching=True,
+        )
+    except Exception as load_err:
+        print(f"  [SKIPPED] Could not load {m_cfg['hf_id']} (check license approval / VRAM): {load_err}")
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        continue
 
     for effort in m_cfg["efforts"]:
         max_toks = 260 if effort == "low" else (480 if effort == "medium" else 900)
