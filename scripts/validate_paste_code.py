@@ -741,3 +741,30 @@ files.download(str(out_file))
 
 ast.parse(GOLD_CELL_2)
 print("GOLD_CELL_2 AST PARSE PASSED 100%!")
+
+import json
+from pathlib import Path
+
+nb_out = Path(r"C:\Users\Mitesh\.gemini\antigravity\scratch\twt-geo-intelligence\colab\TWT_GEO_G4_WindTunnel_OptionA.ipynb")
+c1 = [
+    "!pip install -q --upgrade pip uv\n",
+    "!uv pip install --system -q vllm google-genai pydantic requests beautifulsoup4 trafilatura youtube-transcript-api\n",
+    'print("Packages installed! Now run Cell 2.")',
+]
+c2_lines = [line + "\n" for line in GOLD_CELL_2.strip().split("\n")]
+c2_lines[-1] = c2_lines[-1].rstrip("\n")
+nb = {
+    "nbformat": 4,
+    "nbformat_minor": 5,
+    "metadata": {
+        "colab": {"provenance": [], "gpuType": "G4"},
+        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+        "accelerator": "GPU",
+    },
+    "cells": [
+        {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": c1},
+        {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": c2_lines},
+    ],
+}
+nb_out.write_text(json.dumps(nb, indent=2, ensure_ascii=False), encoding="utf-8")
+print("Wrote Gold-Master 2-cell notebook ->", nb_out)
