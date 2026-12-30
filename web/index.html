@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Whole Truth — AI Visibility Intelligence</title>
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <!-- APPLE FROSTED-GLASS GLOBAL NAVIGATION -->
@@ -60,7 +60,7 @@
   <footer class="apple-footer">
     <div class="apple-footer-inner">
       <span>Outside-in AI Search Audit prepared for <strong>The Whole Truth Foods</strong> by Mitesh &middot; Dec 2026</span>
-      <span>Powered by Google Colab NVIDIA L4 Wind-Tunnel (4,440 Live Runs) &middot; <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">GitHub &nearr;</a></span>
+      <span>90 Live Consumer AI Searches (ChatGPT, Gemini, Claude) + 4,440 Colab NVIDIA L4 GPU Runs &middot; <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">GitHub &nearr;</a></span>
     </div>
   </footer>
 
@@ -77,7 +77,7 @@
 
       <div class="sheet-body">
         <p class="sheet-copy">
-          Copy a 10-question prompt batch below into <strong>ChatGPT</strong>, <strong>Claude</strong>, or <strong>Perplexity</strong> (with Web Search enabled), then paste the JSON array it returns.
+          Copy a 10-question prompt batch below into <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, or <strong>Claude</strong> (with Web Search enabled), then paste the JSON array it returns.
         </p>
 
         <div class="pill-actions">
@@ -89,10 +89,9 @@
 
         <label class="apple-label" for="importPlatformSelect">AI Assistant</label>
         <select id="importPlatformSelect" class="apple-input">
-          <option value="chatgpt">ChatGPT (Web Search)</option>
-          <option value="claude">Claude (Web Search)</option>
-          <option value="perplexity">Perplexity AI</option>
-          <option value="gemini">Google Gemini</option>
+          <option value="chatgpt">ChatGPT (Live Web Search)</option>
+          <option value="gemini">Google Gemini (Live Search)</option>
+          <option value="claude">Claude (Live Web Search)</option>
         </select>
 
         <label class="apple-label" for="importJsonTextarea">JSON Response Array</label>
@@ -110,7 +109,7 @@
   <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
   <div class="apple-toast hidden" id="globalToast"></div>
 
-  <script src="./data/twt_seed_bundle.js?v=10"></script>
-  <script src="./app.js?v=10"></script>
+  <script src="./data/twt_seed_bundle.js?v=12"></script>
+  <script src="./app.js?v=12"></script>
 </body>
 </html>

@@ -34,6 +34,13 @@ def test_web_bundle_and_dom_ids():
     assert "window.TWT_DEFAULT_BUNDLE" in seed_js, "Missing TWT_DEFAULT_BUNDLE global"
     assert '"LIVE_COLAB_G4_RUN"' in seed_js, "Expected LIVE_COLAB_G4_RUN mode active"
     assert '"BrandName"' not in seed_js and '"1 concise sentence"' not in seed_js, "Uncleaned truncation artifact found"
+    assert "benchmark_ready_for_live_paste" not in seed_js, "Placeholder status found in seed bundle"
+    assert '"id": "perplexity"' not in seed_js and "Perplexity" not in app_js, "Unaudited Perplexity placeholder found"
+    assert "21,840" not in app_js and "21,840" not in seed_js, "Stale simulation count found"
+    for qnum in range(1, 21):
+        assert f'"id": "W{qnum:02d}"' in seed_js, f"Missing query W{qnum:02d} in query_explorer"
+    for qnum in range(1, 11):
+        assert f'"id": "B{qnum:02d}"' in seed_js, f"Missing query B{qnum:02d} in query_explorer"
 
     combined_markup = html + "\n" + app_js
     referenced_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_js))
