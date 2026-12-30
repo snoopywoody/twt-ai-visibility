@@ -1,15 +1,81 @@
-// The Whole Truth: Apple iOS / Cupertino AI Search & GPU Lab
-// <1ms Pre-Mounted Views + Sliding Spring Gliders + Activity Rings + Zero Em/En Dashes
+// The Whole Truth: AI Shopping Audit
+// Apple iOS / Cupertino UI with Progressive Disclosure:
+// Tabs 1-5 written in 100% self-explanatory business language for founders & brand teams;
+// Tab 6 ("How We Tested") houses buyer personas, the automated Monday tracker, and full GPU specs.
+// Zero em dashes or en dashes anywhere.
 
 (function () {
   const D = window.TWT_DATA;
   const DRIFT = window.TWT_DRIFT || { snapshots: [] };
   const APPS = ["chatgpt", "gemini", "claude"];
   const APP_META = {
-    chatgpt: { name: "ChatGPT", code: "GPT", sq: "sq-chatgpt" },
-    gemini:  { name: "Google Gemini", code: "GEM", sq: "sq-gemini" },
-    claude:  { name: "Claude", code: "CL", sq: "sq-claude" },
+    chatgpt: {
+      name: "ChatGPT",
+      code: "GPT",
+      sq: "sq-chatgpt",
+      plain_note: "Loves TWT's Oct 2026 lab test reports and clean bars; picks Nakpro on strict budget whey and MuscleBlaze on low-calorie bars.",
+    },
+    gemini: {
+      name: "Google Gemini",
+      code: "GEM",
+      sq: "sq-gemini",
+      plain_note: "Reads Reddit r/Fitness_India heavily. Crowns TWT on zero-sucralose, PCOS, and 50+ parent whey, but flags 2026 price hikes and 342 kcal bars.",
+    },
+    claude: {
+      name: "Claude",
+      code: "CL",
+      sq: "sq-claude",
+      plain_note: "Strictest on cost-per-gram and calories. Puts TWT in the top 3 on 23 of 30 searches, often at #2 behind cheaper Nakpro, Biozyme, or Phab.",
+    },
   };
+
+  const RIVAL_PLAIN_NOTES = {
+    "The Whole Truth": "Wins clean-ingredient, zero-maltitol, monk-fruit, PCOS, and 50+ parent searches.",
+    "Nakpro": "Takes #1 on budget whey (<₹2,200/kg) and lowest cost-per-gram searches (₹2.46 to ₹2.88/g).",
+    "MuscleBlaze": "Wins digestion searches via Biozyme enzyme marketing and 236 kcal cutting-bar searches.",
+    "RiteBite Max Protein": "Wins low-sugar (1.5g), airport/travel, and Zepto high-review-count bar searches.",
+    "Phab": "Wins 21g/243 kcal fat-loss bar, under-₹100 multipack, and 9-month shelf-life travel searches.",
+    "AS-IT-IS": "Wins daily unflavoured raw whey (₹2,899/kg) and beginner gym whey searches.",
+    "Isopure": "Steals lactose-intolerance searches simply because its tub prints 'Lactose-Free' on the front.",
+    "Avvatar": "Splits head-to-head Indian whey comparisons on domestic dairy sourcing and price.",
+    "Naturaltein": "Competes closely on stevia-sweetened clean-label value comparisons.",
+    "YogaBar": "Wins discounted quick-commerce (<₹100) and Gemini 243 kcal cutting-bar searches.",
+    "Amul": "Wins Gemini's raw whey and ₹2.80/g lactose-free sachet value comparisons.",
+  };
+
+  const PLAIN_FIXES = {
+    AB_3_LEAN_BAR: {
+      headline: "Launch or position a 'Lean-Cut 20g Isolate Bar' (~224 kcal) for fat-loss buyers",
+      sandbox_id: "B02",
+      why_losing: "Your 67g Double Cocoa 20g Pro bar has ~337 to 342 kcal from dates and cashews. When shoppers ask for a fat-loss or cutting bar, all three AI apps rank TWT last behind MuscleBlaze (236 kcal), Phab (243 kcal), and YogaBar (243 kcal).",
+      what_tested: "Adding a leaner 20g whey isolate bar (~224 kcal, 4.8g fat, zero maltitol) alongside your energy-dense whole-food nut bars.",
+    },
+    AB_2_REFILL: {
+      headline: "Add a 2.5 kg Value Refill Pouch (~₹2.98/g protein) and a ₹349 5-Sachet Starter Pack",
+      sandbox_id: "W12",
+      why_losing: "TWT won 0 of 18 budget, student, and beginner whey searches because AI compares your ₹3,428+ 1 kg tub (₹4.29+/g protein) against ₹1,300 to ₹1,999 Nakpro and Amul packs (₹2.46 to ₹2.88/g).",
+      what_tested: "Offering a bulk 2.5 kg refill pouch that brings verified protein cost down near ₹2.98/g, plus a ₹349 5-sachet trial pack for first-time gym buyers.",
+    },
+    AB_4_EUROFINS: {
+      headline: "Put batch lab test numbers and cost-per-gram comparisons directly on every product page",
+      sandbox_id: "W14",
+      why_losing: "TWT's lab reports sit inside a separate Notion link that Claude and Gemini often miss. Whenever ChatGPT found your Oct 2026 Trustified test (27.8g protein measured vs. 26.7g claimed), it crowned TWT #1 over Optimum Nutrition and MuscleBlaze.",
+      what_tested: "Printing the Oct 2026 lab test result (27.8g vs. 26.7g) and a clear ₹/gram comparison right on the product page in plain text.",
+    },
+    AB_5_QC_FRESH: {
+      headline: "Add a Blinkit/Zepto fresh-batch guarantee, 9-month travel wrapper, and sub-₹100 multipack bar",
+      sandbox_id: null,
+      why_losing: "Reddit posts warn buyers to check expiry dates on discounted Zepto TWT tubs, and travel bar searches pick Phab or Max Protein for their 9-month shelf life (vs. TWT's 6 months).",
+      what_tested: "Stating a guaranteed fresh-expiry QR seal on quick-commerce listings, 9-month crush-proof travel packaging, and an ₹89/bar multipack option.",
+    },
+    AB_1_LACTOSE: {
+      headline: "Print 'Certified Lactose-Free (<0.05g)' on the front of 30g Pure Whey Isolate",
+      sandbox_id: "W06",
+      why_losing: "Fastest quick win in the audit: on sensitive-stomach and lactose-intolerance searches (W01 & W06), TWT made the Top 3 every single time (6 of 6) yet won #1 zero times, solely because Isopure prints 'Lactose-Free' on the front of the tub.",
+      what_tested: "Lab-certifying <0.05g lactose per scoop on 30g Pure Isolate and stating it clearly in the product title alongside bromelain enzyme digestion support.",
+    },
+  };
+
   const TWT = "The Whole Truth";
   const AB_STORAGE_KEY = "TWT_AB_COUNTERFACTUALS_V1";
   const KEY_STORAGE = "TWT_SANDBOX_GEMINI_KEY";
@@ -28,7 +94,7 @@
   const state = {
     view: "summary",
     cat: "all",
-    qid: "W01",
+    qid: "W06",
     qfilter: "all",
     qsearch: "",
     selectedTraceIdx: 3,
@@ -77,11 +143,10 @@
     return { n, f, t };
   }
 
-  // iOS Health / Activity circular progress ring SVG
   function renderRing(percent, strokeColor) {
     const r = 15.5;
     const c = 2 * Math.PI * r;
-    const clamped = Math.max(3, Math.min(100, Number(percent || 0)));
+    const clamped = Math.max(4, Math.min(100, Number(percent || 0)));
     const offset = c * (1 - clamped / 100);
     return `
       <svg class="kpi-ring" viewBox="0 0 38 38" aria-hidden="true">
@@ -111,14 +176,7 @@
   }
 
   const scopeLabel = () =>
-    state.cat === "whey" ? "100% Clean Whey (20 Questions)" : state.cat === "bars" ? "Protein Bars (10 Questions)" : "Whey & Protein Bars (30 Questions)";
-
-  function modelSquircle(name) {
-    const low = String(name || "").toLowerCase();
-    if (low.includes("qwen")) return { code: "Q3", cls: "sq-qwen" };
-    if (low.includes("gpt-oss")) return { code: "OA", cls: "sq-openai" };
-    return { code: "G3", cls: "sq-gemma" };
-  }
+    state.cat === "whey" ? "Whey Protein (20 Questions)" : state.cat === "bars" ? "Protein Bars (10 Questions)" : "Whey & Protein Bars (30 Questions)";
 
   function domainSquircle(d) {
     const low = String(d || "").toLowerCase();
@@ -130,18 +188,23 @@
   }
 
   // ==========================================================================
-  // VIEW 1: SUMMARY (iOS HEALTH RINGS + DUAL-LAYER BENTO + A100 COUNTERFACTUALS)
+  // TAB 1: OVERVIEW (100% PLAIN EXECUTIVE LANGUAGE, ZERO TECH JARGON)
   // ==========================================================================
   function viewSummary() {
     const c = D.categories[state.cat];
     const qs = scoped();
-    const l4 = D.l4;
-    const qwenOff = l4.models[0].first[state.cat];
-    const qwenOn = l4.models[3].first[state.cat];
     const ab = state.abData;
 
+    const clean = tally(["B01", "B03", "B06", "B08"]);
+    const care = tally(["W07", "W17", "W20"]);
+    const value = tally(["W05", "W08", "W11", "W12", "W13", "W15"]);
+    const cut = tally(["B02", "B04", "B07", "B10"]);
+    const gut = tally(["W01", "W06"]);
+    const lostBudgetAndCut = value.f + cut.f;
+    const totalBudgetAndCut = value.n + cut.n;
+
     const appRows = D.platforms.map((p) => {
-      const meta = APP_META[p.id] || { name: p.name, code: "AI", sq: "sq-gemini" };
+      const meta = APP_META[p.id] || { name: p.name, code: "AI", sq: "sq-gemini", plain_note: "" };
       const f = p.first[state.cat];
       const t = p.top3[state.cat];
       return `
@@ -150,62 +213,31 @@
           <div class="row-body">
             <div class="row-top">
               <span class="row-title">${esc(meta.name)}</span>
-              <span class="row-metric">${pct(f.pct)} <span style="font-weight:500;font-size:12px;color:var(--ink-3)">(${f.n}/${f.of} #1 &middot; ${t.n}/${t.of} Top 3)</span></span>
+              <span class="row-metric">${pct(f.pct)} #1 <span style="font-weight:500;font-size:12px;color:var(--ink-3)">(${f.n} of ${f.of} &middot; Top 3 in ${t.n}/${t.of})</span></span>
             </div>
-            <div class="row-sub">${esc(p.model)}</div>
             <div class="ios-track"><div class="ios-fill-bar" style="width:${Math.min(100, (f.pct / 60) * 100)}%"></div></div>
-          </div>
-        </div>`;
-    }).join("");
-
-    const gpuRows = l4.models.map((m, idx) => {
-      const sq = modelSquircle(m.name);
-      const val = m.first[state.cat];
-      const barCls = m.effort === "High" ? "orange" : "indigo";
-      return `
-        <div class="inset-row clickable" data-jump-trace="${idx}">
-          <span class="squircle ${sq.cls}">${sq.code}</span>
-          <div class="row-body">
-            <div class="row-top">
-              <span class="row-title">${esc(m.name)}</span>
-              <span class="row-metric">${pct(val)} <span style="font-weight:500;font-size:12px;color:var(--ink-3)">(${m.effort} &middot; ${m.tokens} tok)</span></span>
-            </div>
-            <div class="row-sub">${esc(m.hf)} &middot; ${m.runs.toLocaleString()} L4 runs</div>
-            <div class="ios-track"><div class="ios-fill-bar ${barCls}" style="width:${val}%"></div></div>
+            <div class="row-sub" style="margin-top:6px;color:var(--ink-2)">${esc(meta.plain_note)}</div>
           </div>
         </div>`;
     }).join("");
 
     const maxB = Math.max(...c.brands.map((b) => b.pct), 1);
-    const brandRows = c.brands.map((b, idx) => {
+    const brandRows = c.brands.slice(0, 7).map((b, idx) => {
       const isMe = b.brand === TWT;
+      const note = RIVAL_PLAIN_NOTES[b.brand] || "Recommended on specific price or macro comparisons.";
       return `
         <div class="inset-row ${isMe ? "is-focal" : ""}">
           <span style="width:24px;font-size:13px;font-weight:700;color:${isMe ? "var(--ios-blue)" : "var(--ink-3)"}">#${idx + 1}</span>
           <div class="row-body">
             <div class="row-top">
               <span class="row-title">${esc(b.brand)}</span>
-              <span class="row-metric">${pct(b.pct)} <span style="font-weight:500;font-size:12px;color:var(--ink-3)">(${b.n}/${b.of})</span></span>
+              <span class="row-metric">${pct(b.pct)} <span style="font-weight:500;font-size:12px;color:var(--ink-3)">(${b.n} of ${b.of})</span></span>
             </div>
             <div class="ios-track"><div class="ios-fill-bar ${isMe ? "green" : "gray"}" style="width:${(b.pct / maxB) * 100}%"></div></div>
+            <div class="row-sub" style="margin-top:4px">${esc(note)}</div>
           </div>
         </div>`;
     }).join("");
-
-    const abRows = ab && Array.isArray(ab.experiments) ? ab.experiments.map((ex) => {
-      const lift = (Number(ex.treatment_win_pct) - Number(ex.control_win_pct)).toFixed(1);
-      return `
-        <div class="inset-row clickable" data-jump="gpulab">
-          <div class="row-body">
-            <div class="row-top">
-              <span class="row-title" style="font-size:14px">${esc(ex.title)}</span>
-              <span class="ios-badge badge-green">+${lift} pts &middot; ${ex.flips_to_twt} flips</span>
-            </div>
-            <div class="row-sub">Before ${pct(ex.control_win_pct)} &rarr; After ${pct(ex.treatment_win_pct)} across ${esc((ex.queries || []).join(", "))} (${ex.paired_runs} A100 pairs)</div>
-            <div class="ios-track"><div class="ios-fill-bar green" style="width:${ex.treatment_win_pct}%"></div></div>
-          </div>
-        </div>`;
-    }).join("") : "";
 
     const wins = qs.filter((q) => firstCount(q) >= 2).sort((a, b) => firstCount(b) - firstCount(a));
     const misses = qs.filter((q) => firstCount(q) === 0).sort((a, b) => top3Count(b) - top3Count(a));
@@ -218,169 +250,136 @@
         ${dots(q)}
       </button>`;
 
-    const clean = tally(["B01", "B03", "B06", "B08"]);
-    const care = tally(["W07", "W17", "W20"]);
-    const value = tally(["W05", "W08", "W11", "W12", "W13", "W15"]);
-    const cut = tally(["B02", "B04", "B07", "B10"]);
-    const gut = tally(["W01", "W06"]);
-
     return `
       <div class="ios-hero stagger" style="--d:0ms">
         <div>
-          <div class="ios-eyebrow"><span class="live-dot"></span> Verified 3-Stage System &middot; ${esc(scopeLabel())}</div>
-          <h1 class="ios-h1">#1 in live AI search (${pct(c.first.pct)}), stress-tested across 4,944 GPU runs.</h1>
+          <div class="ios-eyebrow"><span class="live-dot"></span> Indian Supplement Shopping Audit &middot; ${esc(scopeLabel())}</div>
+          <h1 class="ios-h1">When Indian buyers ask AI what to buy, The Whole Truth comes #1 more than any other brand.</h1>
           <p class="ios-lede">
-            90 live answers from ChatGPT, Gemini and Claude measure what Indian shoppers see today. 4,440 NVIDIA L4 runs and 504 paired NVIDIA A100-80GB counterfactuals isolate why price and calorie math hurt TWT, and prove which 5 fixes flip 78 lost rankings to #1.
+            We asked ChatGPT, Google Gemini, and Claude 30 real buyer questions with live web search turned on (90 searches total). TWT leads the market on clean ingredients, loses every strict budget and fat-loss calorie comparison, and misses a very easy win on lactose-free whey.
           </p>
         </div>
-        <button class="ios-btn-secondary" data-jump="sandbox">Try Live Copy Sandbox &rsaquo;</button>
+        <button class="ios-btn-primary" data-jump="fixes">See the 5 Fixes to Ship &rsaquo;</button>
       </div>
 
-      <!-- 4-CARD iOS HEALTH ACTIVITY RING ROW -->
+      <!-- 4 SELF-EXPLANATORY iOS HEALTH RING CARDS -->
       <div class="bento-4">
         <div class="ios-card ios-card-tight stagger" style="--d:25ms">
           <div class="kpi-top">
-            <span class="kpi-label">Consumer AI #1 Share</span>
+            <span class="kpi-label">Picked #1 by AI</span>
             ${renderRing(c.first.pct, "#34c759")}
           </div>
-          <div class="kpi-value">${pct(c.first.pct)}<small>${c.first.n}/${c.first.of}</small></div>
-          <p class="kpi-foot">Ranked #1 overall across live ChatGPT, Gemini &amp; Claude web searches.</p>
+          <div class="kpi-value">${pct(c.first.pct)}<small>${c.first.n} of ${c.first.of}</small></div>
+          <p class="kpi-foot">#1 most recommended brand in India, ahead of Nakpro (14%) and MuscleBlaze (11%).</p>
         </div>
 
         <div class="ios-card ios-card-tight stagger" style="--d:50ms">
           <div class="kpi-top">
-            <span class="kpi-label">Top-3 Shortlist Rate</span>
+            <span class="kpi-label">In the Top 3 Shortlist</span>
             ${renderRing(c.top3.pct, "#007aff")}
           </div>
-          <div class="kpi-value">${pct(c.top3.pct)}<small>${c.top3.n}/${c.top3.of}</small></div>
-          <p class="kpi-foot">Shortlisted in the top 3 brands on over three-quarters of buyer queries.</p>
+          <div class="kpi-value">${pct(c.top3.pct)}<small>${c.top3.n} of ${c.top3.of}</small></div>
+          <p class="kpi-foot">AI trusts TWT on 3 out of 4 searches, often ranking it #2 when a rival is cheaper.</p>
         </div>
 
         <div class="ios-card ios-card-tight stagger" style="--d:75ms">
           <div class="kpi-top">
-            <span class="kpi-label">L4 Thinking Penalty</span>
-            ${renderRing(qwenOn, "#ff9500")}
+            <span class="kpi-label">Budget &amp; Fat-Loss Wins</span>
+            ${renderRing(4, "#ff3b30")}
           </div>
-          <div class="kpi-value">${pct(qwenOn)}<small>from ${pct(qwenOff)}</small></div>
-          <p class="kpi-foot">Qwen 3 14B drop once multi-step Rs/gram &amp; 342 kcal bar math runs.</p>
+          <div class="kpi-value">${lostBudgetAndCut} of ${totalBudgetAndCut}</div>
+          <p class="kpi-foot">Zero #1 wins when buyers ask for lowest cost per gram of protein or a low-calorie cutting bar.</p>
         </div>
 
-        <div class="ios-card ios-card-tight stagger" style="--d:100ms">
+        <div class="ios-card ios-card-tight stagger" style="--d:100ms;cursor:pointer" data-jump="fixes">
           <div class="kpi-top">
-            <span class="kpi-label">A100 Counterfactuals</span>
+            <span class="kpi-label">With 5 Tested Fixes</span>
             ${renderRing(ab ? ab.overall_treatment_win_pct : 81.3, "#5856d6")}
           </div>
-          <div class="kpi-value">${pct(ab ? ab.overall_treatment_win_pct : 81.3)}<small>from ${pct(ab ? ab.overall_control_win_pct : 51.2)}</small></div>
-          <p class="kpi-foot">${ab ? ab.overall_flips_to_twt : 78} lost rankings flipped to TWT across 504 paired A100-80GB runs.</p>
+          <div class="kpi-value">${Math.round(ab ? ab.overall_control_win_pct : 51)}% &rarr; ${Math.round(ab ? ab.overall_treatment_win_pct : 81)}%</div>
+          <p class="kpi-foot">We tested 5 label and pack changes before launch; ${ab ? ab.overall_flips_to_twt : 78} lost answers flipped to TWT.</p>
         </div>
       </div>
 
-      <!-- STAGE 1 vs STAGE 2 SIDE-BY-SIDE BENTO -->
+      <!-- 3 PLAIN-ENGLISH HEADLINE TAKEAWAYS RIGHT UP TOP -->
+      <div class="bento-3 stagger" style="--d:120ms">
+        <div class="ios-card ios-card-tight">
+          <span class="ios-badge badge-green" style="margin-bottom:10px">1. What TWT Owns Today</span>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px">Unbeatable on clean ingredients</h3>
+          <p style="font-size:13.8px;color:var(--ink-2)">AI picked TWT #1 on <strong>${clean.f} of ${clean.n}</strong> zero-maltitol &amp; palm-oil-free bar searches, and <strong>${care.f} of ${care.n}</strong> clean cocoa, PCOS, and 50+ parent whey searches.</p>
+        </div>
+        <div class="ios-card ios-card-tight">
+          <span class="ios-badge badge-orange" style="margin-bottom:10px">2. Why Rivals Beat You</span>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px">AI calculates ₹/gram &amp; bar calories</h3>
+          <p style="font-size:13.8px;color:var(--ink-2)">Quick AI answers love TWT (~91%), but when AI stops to do the math, ₹4.29+/g whey loses to ₹2.46/g Nakpro, and 342 kcal 20g bars lose to 236-243 kcal Phab &amp; MuscleBlaze.</p>
+        </div>
+        <div class="ios-card ios-card-tight" style="cursor:pointer" data-jump="fixes">
+          <span class="ios-badge badge-blue" style="margin-bottom:10px">3. Fastest 2-Week Quick Win</span>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px">Print "Lactose-Free" on Pure Isolate</h3>
+          <p style="font-size:13.8px;color:var(--ink-2)">On sensitive-stomach and lactose searches, TWT made the Top 3 <strong>${gut.t} of ${gut.n}</strong> times but won #1 <strong>zero times</strong> solely because Isopure prints "Lactose-Free" on the front label.</p>
+        </div>
+      </div>
+
+      <!-- AI APPS vs BRAND LEADERBOARD -->
       <div class="bento-2">
-        <div class="ios-card stagger" style="--d:120ms">
+        <div class="ios-card stagger" style="--d:145ms">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Consumer AI Assistants</h2>
-              <p class="card-sub">Stage 1: 90 live web-search audits (30 Dec 2026)</p>
+              <h2 class="card-title">How Each AI App Ranks TWT</h2>
+              <p class="card-sub">Every app was asked the exact same ${qs.length} shopping questions with live web search on</p>
             </div>
-            <span class="ios-badge badge-blue">30 queries each</span>
           </div>
           <div class="inset-list">${appRows}</div>
         </div>
 
-        <div class="ios-card stagger" style="--d:140ms">
+        <div class="ios-card stagger" style="--d:165ms">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Colab NVIDIA L4 Open Models</h2>
-              <p class="card-sub">Stage 2: 4,440 controlled vLLM prompts (tap row for trace)</p>
+              <h2 class="card-title">India Brand Leaderboard</h2>
+              <p class="card-sub">How often each brand was recommended #1, and where rivals win</p>
             </div>
-            <span class="ios-badge badge-indigo">22 GB VRAM</span>
-          </div>
-          <div class="inset-list">${gpuRows}</div>
-        </div>
-      </div>
-
-      <!-- LEADERBOARD + STAGE 3 A100 COUNTERFACTUALS -->
-      <div class="bento-2">
-        <div class="ios-card stagger" style="--d:160ms">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">Market Standing</h2>
-              <p class="card-sub">Share of #1 recommendations across the 90 consumer searches</p>
-            </div>
-            <span class="ios-badge badge-green">TWT #1</span>
+            <span class="ios-badge badge-green">TWT #1 Overall</span>
           </div>
           <div class="inset-list">${brandRows}</div>
         </div>
-
-        <div class="ios-card stagger" style="--d:180ms">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">A100-80GB Before-vs-After Fixes</h2>
-              <p class="card-sub">Stage 3: Paired SKU &amp; PDP upgrades tested on 21 lost/split queries</p>
-            </div>
-            <span class="ios-badge badge-green">78 Flips</span>
-          </div>
-          <div class="inset-list">${abRows}</div>
-        </div>
       </div>
 
-      <!-- QUESTION DOT MATRIX -->
-      <div class="ios-card stagger" style="--d:200ms;margin-bottom:18px">
+      <!-- QUESTION SCORECARD -->
+      <div class="ios-card stagger" style="--d:190ms;margin-bottom:0">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Where TWT Wins vs. Where It Loses</h2>
-            <p class="card-sub">Tap any question to inspect verbatim ChatGPT, Gemini, Claude &amp; Colab open-model answers.${splitN ? ` (${splitN} split 1 of 3.)` : ""}</p>
+            <h2 class="card-title">Questions TWT Wins vs. Questions Rivals Win</h2>
+            <p class="card-sub">Tap any question below to read the exact word-for-word answers shoppers see.${splitN ? ` (${splitN} other questions split 1 of 3.)` : ""}</p>
           </div>
           <div class="dot-legend">
-            <span><i class="ios-dot first"></i>#1 Pick</span>
-            <span><i class="ios-dot top3"></i>Top 3</span>
-            <span><i class="ios-dot"></i>Outside Top 3</span>
+            <span><i class="ios-dot first"></i>TWT #1</span>
+            <span><i class="ios-dot top3"></i>TWT #2 or #3</span>
+            <span><i class="ios-dot"></i>Not in Top 3</span>
             <span style="color:var(--ink-3)">(ChatGPT &middot; Gemini &middot; Claude)</span>
           </div>
         </div>
 
         <div class="bento-2" style="margin-bottom:0;gap:26px">
           <div>
-            <div style="font-size:13px;font-weight:700;color:var(--ios-green-ink);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.02em">Won #1 on 2 or 3 assistants (${wins.length})</div>
-            <div>${wins.map(renderQBtn).join("") || "<p class='card-sub'>None in this filter.</p>"}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--ios-green-ink);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.02em">TWT Picked #1 by 2 or 3 AI Apps (${wins.length})</div>
+            <div>${wins.map(renderQBtn).join("") || "<p class='card-sub'>None in this category.</p>"}</div>
           </div>
           <div>
-            <div style="font-size:13px;font-weight:700;color:var(--ios-red-ink);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.02em">0 of 3 #1 wins (${misses.length})</div>
-            <div>${misses.map(renderQBtn).join("") || "<p class='card-sub'>None in this filter.</p>"}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--ios-red-ink);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.02em">Rivals Picked #1 Every Time (${misses.length})</div>
+            <div>${misses.map(renderQBtn).join("") || "<p class='card-sub'>None in this category.</p>"}</div>
           </div>
-        </div>
-      </div>
-
-      <!-- 3 CRISP HUMAN TAKEAWAY TILES -->
-      <div class="bento-3 stagger" style="--d:220ms;margin-bottom:0">
-        <div class="ios-card ios-card-tight">
-          <span class="ios-badge badge-green" style="margin-bottom:10px">Moat &middot; +64.2 pts from RAG</span>
-          <h3 style="font-size:15.5px;font-weight:700;margin-bottom:6px">Web citations build TWT's rank</h3>
-          <p style="font-size:13.6px;color:var(--ink-2)">Cold Gemma 3 weights recall TWT on just 3.3% of prompts, jumping to 67.5% once Reddit and Trustified load. Live apps swept ${clean.f}/${clean.n} clean-bar and ${care.f}/${care.n} cocoa/PCOS/50+ whey prompts.</p>
-        </div>
-        <div class="ios-card ios-card-tight">
-          <span class="ios-badge badge-orange" style="margin-bottom:10px">Friction &middot; 0/30 Budget &amp; Cut</span>
-          <h3 style="font-size:15.5px;font-weight:700;margin-bottom:6px">Unit math penalizes price &amp; kcal</h3>
-          <p style="font-size:13.6px;color:var(--ink-2)">TWT went ${value.f}/${value.n} on budget whey (₹4.29-7.29/g vs. ₹2.46-2.88/g Nakpro/Amul) and ${cut.f}/${cut.n} on cutting bars (337-342 kcal vs. 236-243 kcal MuscleBlaze, Phab &amp; YogaBar).</p>
-        </div>
-        <div class="ios-card ios-card-tight">
-          <span class="ios-badge badge-blue" style="margin-bottom:10px">Quick Win &middot; W01 &amp; W06</span>
-          <h3 style="font-size:15.5px;font-weight:700;margin-bottom:6px">Missing "Lactose-Free" badge</h3>
-          <p style="font-size:13.6px;color:var(--ink-2)">Shortlisted ${gut.t}/${gut.n} times on gut and lactose queries with ${gut.f}/${gut.n} #1 wins because Isopure prints "Lactose-Free" on the front label. Adding NABL &lt;0.05g proof hit 97.2% on A100.</p>
         </div>
       </div>
     `;
   }
 
   // ==========================================================================
-  // VIEW 2: 30 QUESTIONS (iOS SPLIT SHEET + LIVE SPOTLIGHT SEARCH)
+  // TAB 2: BUYER QUESTIONS (WORD-FOR-WORD ANSWERS SHOPPERS SEE)
   // ==========================================================================
   function rankBadge(r) {
-    if (r === 1) return `<span class="ios-badge badge-green">Picked TWT #1</span>`;
-    if (r === 2 || r === 3) return `<span class="ios-badge badge-orange">TWT Rank #${r}</span>`;
-    if (r == null) return `<span class="ios-badge badge-red">Outside Top 3</span>`;
-    return `<span class="ios-badge badge-red">TWT Rank #${r}</span>`;
+    if (r === 1) return `<span class="ios-badge badge-green">Recommended TWT #1</span>`;
+    if (r === 2 || r === 3) return `<span class="ios-badge badge-orange">Ranked TWT #${r}</span>`;
+    return `<span class="ios-badge badge-red">TWT Not in Top 3</span>`;
   }
 
   function filteredQuestions() {
@@ -389,7 +388,6 @@
     return base.filter((q) => {
       if (state.qfilter === "won" && firstCount(q) === 0) return false;
       if (state.qfilter === "lost" && firstCount(q) > 0) return false;
-      if (state.qfilter === "colab" && !(q.open_models || []).length) return false;
       if (!term) return true;
       return (
         q.id.toLowerCase().includes(term) ||
@@ -406,7 +404,7 @@
     return list.map((x) => `
       <button class="q-side-btn ${activeQ && x.id === activeQ.id ? "is-on" : ""}" data-qid="${x.id}">
         <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-          <span class="qid-inline">${x.id}</span>${esc(x.label)}${(x.open_models || []).length ? " &bull;" : ""}
+          <span class="qid-inline">${x.id}</span>${esc(x.label)}
         </span>
         ${dots(x)}
       </button>`).join("");
@@ -414,12 +412,11 @@
 
   function buildQuestionDetailHtml(q) {
     if (!q) {
-      return `<div class="ios-card"><p class="card-sub">Select a question from the list.</p></div>`;
+      return `<div class="ios-card"><p class="card-sub">Select a question on the left.</p></div>`;
     }
 
     const appCards = APPS.map((a) => {
       const meta = APP_META[a];
-      const p = D.platforms.find((x) => x.id === a);
       const r = q.replies[a];
       const links = r.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="safari-chip" title="${esc(u)}">${esc(domain(u))} &nearr;</a>`).join("");
       return `
@@ -427,51 +424,42 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
             <div style="display:flex;align-items:center;gap:10px">
               <span class="squircle ${meta.sq}" style="width:32px;height:32px;border-radius:8px;font-size:10.5px">${meta.code}</span>
-              <div>
-                <div style="font-size:15px;font-weight:700">${esc(meta.name)}</div>
-                <div style="font-size:12px;color:var(--ink-3)">${esc(p.model)}</div>
-              </div>
+              <div style="font-size:15.5px;font-weight:700">${esc(meta.name)}</div>
             </div>
             ${rankBadge(r.twt_rank)}
           </div>
           <div class="meta-pills">
-            <span class="meta-kv"><strong>#1 Pick:</strong> ${esc(r.picked)}</span>
+            <span class="meta-kv"><strong>Winner:</strong> ${esc(r.picked)}</span>
             <span class="meta-kv"><strong>Top 3:</strong> ${esc(r.top3.join(", "))}</span>
-            <span class="meta-kv"><strong>TWT Verdict:</strong> ${esc(r.sentiment)}</span>
+            <span class="meta-kv"><strong>View on TWT:</strong> ${esc(r.sentiment)}</span>
           </div>
           <p style="font-size:14.4px;line-height:1.56;color:var(--ink-1)">${esc(r.reason)}</p>
           <div class="safari-links">${links}</div>
         </article>`;
     }).join("");
 
-    const openCards = (q.open_models || []).length ? `
-      <div style="margin-top:20px">
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-3);margin-bottom:6px">
-          Colab NVIDIA L4 Open-Weights Verbatim Replies on ${q.id}
-        </div>
-        ${q.open_models.map((om) => `
-          <article class="reply-card silicon-reply">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-              <div>
-                <strong style="font-size:14.5px;color:#ffffff">${esc(om.name)}</strong>
-                <span style="font-size:12px;color:#a1a1a6;margin-left:8px">${esc(om.model)}</span>
-              </div>
-              <span class="ios-badge" style="background:rgba(100,210,255,0.16);color:#64d2ff">NVIDIA L4 GPU</span>
+    const openDetails = (q.open_models || []).length ? `
+      <details class="ios-details">
+        <summary>Show extra open-source AI lab replies for ${q.id} (${q.open_models.length} models) &rsaquo;</summary>
+        <div style="margin-top:10px">
+          ${q.open_models.map((om) => `
+            <div style="padding:10px 0;border-top:0.5px solid var(--hairline)">
+              <strong style="font-size:13.5px">${esc(om.name)}:</strong>
+              <p style="font-size:13.5px;color:var(--ink-2);margin-top:3px">${esc(om.text)}</p>
             </div>
-            <p style="font-size:14px;line-height:1.55;color:#e5e5ea">${esc(om.text)}</p>
-          </article>
-        `).join("")}
-      </div>` : "";
+          `).join("")}
+        </div>
+      </details>` : "";
 
     return `
       <div class="ios-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-          <span class="ios-eyebrow" style="margin:0">${q.id} &middot; ${q.category === "whey" ? "Clean Whey" : "Protein Bars"}</span>
-          <span class="ios-badge badge-gray">Won ${firstCount(q)}/3 #1 &middot; ${top3Count(q)}/3 Top 3</span>
+          <span class="ios-eyebrow" style="margin:0">${q.id} &middot; ${q.category === "whey" ? "Whey Protein" : "Protein Bars"}</span>
+          <span class="ios-badge badge-gray">TWT #1 on ${firstCount(q)} of 3 apps &middot; Top 3 on ${top3Count(q)} of 3</span>
         </div>
         <h2 style="font-size:21px;font-weight:700;letter-spacing:-0.022em;line-height:1.28">“${esc(q.text)}”</h2>
         ${appCards}
-        ${openCards}
+        ${openDetails}
       </div>`;
   }
 
@@ -480,22 +468,21 @@
     const list = filteredQuestions();
     const activeQ = list.find((x) => x.id === state.qid) || list[0];
     const wonN = base.filter((x) => firstCount(x) > 0).length;
-    const colabN = base.filter((x) => (x.open_models || []).length > 0).length;
 
     return `
       <div class="ios-hero stagger" style="--d:0ms">
         <div>
-          <div class="ios-eyebrow">90 Verbatim Consumer Searches + Open-Model Traces</div>
-          <h1 class="ios-h1">Every buyer question, side by side.</h1>
+          <div class="ios-eyebrow">Word-for-Word Shopping Answers</div>
+          <h1 class="ios-h1">What buyers ask, and what AI tells them to buy.</h1>
+          <p class="ios-lede">Tap any question on the left to read what ChatGPT, Google Gemini, and Claude actually recommended, why they picked that brand, and which websites they cited.</p>
         </div>
       </div>
 
       <div class="ios-toolbar stagger" style="--d:30ms">
         <div class="filter-chips">
-          <button class="chip-btn ${state.qfilter === "all" ? "is-on" : ""}" data-qf="all">All (${base.length})</button>
-          <button class="chip-btn ${state.qfilter === "won" ? "is-on" : ""}" data-qf="won">Won #1 (${wonN})</button>
-          <button class="chip-btn ${state.qfilter === "lost" ? "is-on" : ""}" data-qf="lost">0/3 Wins (${base.length - wonN})</button>
-          <button class="chip-btn ${state.qfilter === "colab" ? "is-on" : ""}" data-qf="colab">With Colab L4 Replies (${colabN})</button>
+          <button class="chip-btn ${state.qfilter === "all" ? "is-on" : ""}" data-qf="all">All ${base.length}</button>
+          <button class="chip-btn ${state.qfilter === "won" ? "is-on" : ""}" data-qf="won">TWT Picked #1 (${wonN})</button>
+          <button class="chip-btn ${state.qfilter === "lost" ? "is-on" : ""}" data-qf="lost">Rivals Picked #1 (${base.length - wonN})</button>
         </div>
 
         <div class="ios-search-wrap">
@@ -503,7 +490,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <path d="M21 21l-4.3-4.3"></path>
           </svg>
-          <input id="questionSearchInput" type="search" class="ios-search" placeholder="Search lactose, PCOS, price, bar..." value="${esc(state.qsearch)}" />
+          <input id="questionSearchInput" type="search" class="ios-search" placeholder="Search bloating, lactose, PCOS, budget, fat loss..." value="${esc(state.qsearch)}" />
         </div>
       </div>
 
@@ -515,155 +502,90 @@
   }
 
   // ==========================================================================
-  // VIEW 3: GPU LAB & 8 PERSONAS (APPLE SILICON PRO THEME + A100 DIFFS)
+  // TAB 3: 5 FIXES TO SHIP (DEDICATED ACTION PLAN FOR TWT PRODUCT & GROWTH TEAM)
   // ==========================================================================
-  function viewGpuLab() {
-    const l4 = D.l4;
-    const cat = state.cat;
-    const sel = l4.models[state.selectedTraceIdx] || l4.models[0];
+  function viewFixes() {
     const ab = state.abData;
+    const exps = (ab && ab.experiments) || [];
 
-    const modelRows = l4.models.map((m, i) => `
-      <tr class="${i === state.selectedTraceIdx ? "is-selected" : ""}" data-trace="${i}" style="cursor:pointer;${i === state.selectedTraceIdx ? "background:var(--ios-blue-soft)" : ""}">
-        <td style="padding-left:8px;border-radius:10px 0 0 10px">
-          <div style="font-weight:600">${esc(m.name)}</div>
-          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3)">${esc(m.hf)}</div>
-        </td>
-        <td><span class="ios-badge ${m.effort === "High" ? "badge-orange" : "badge-indigo"}">${esc(m.effort)}</span></td>
-        <td class="num" style="font-family:var(--font-mono)">${m.tokens}</td>
-        <td class="num">${m.runs.toLocaleString()}</td>
-        <td class="num"><strong>${pct(m.first[cat])}</strong></td>
-        <td class="num" style="color:var(--ios-green-ink);font-weight:600">${pct(m.clean_gut_pct)}</td>
-        <td class="num" style="color:var(--ios-red-ink);font-weight:600;padding-right:8px;border-radius:0 10px 10px 0">${pct(m.value_cut_pct)}</td>
-      </tr>`).join("");
-
-    const personaCards = (l4.personas || []).map((p) => {
-      const barCls = p.valid_win_pct >= 70 ? "green" : p.valid_win_pct >= 60 ? "" : "orange";
-      return `
-        <div class="persona-tile">
-          <div class="row-top">
-            <span style="font-size:14.5px;font-weight:700">${esc(p.name)}</span>
-            <span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">${pct(p.valid_win_pct)}</span>
-          </div>
-          <div style="font-size:12px;color:var(--ink-3);margin-top:2px">${esc(p.budget)} &middot; Top 3: ${pct(p.valid_top3_pct)} &middot; Rival: <strong>${esc(p.top_rival)}</strong></div>
-          <div class="ios-track"><div class="ios-fill-bar ${barCls}" style="width:${p.valid_win_pct}%"></div></div>
-          <div style="font-size:12.5px;color:var(--ink-2);margin-top:7px">Caveat cited: ${esc(p.objection)}</div>
-        </div>`;
-    }).join("");
-
-    const abHtml = ab && Array.isArray(ab.experiments) ? ab.experiments.map((ex) => {
+    const cards = exps.map((ex, idx) => {
+      const meta = PLAIN_FIXES[ex.id] || {
+        headline: ex.title,
+        sandbox_id: "W06",
+        why_losing: "Rivals currently outrank TWT on these buyer comparisons.",
+        what_tested: ex.title,
+      };
       const lift = (Number(ex.treatment_win_pct) - Number(ex.control_win_pct)).toFixed(1);
       const sd = ex.sample_diff;
+      const qLabels = (ex.queries || []).map((qid) => {
+        const qObj = byId(qid);
+        return qObj ? `${qid} (${qObj.label})` : qid;
+      }).join(", ");
+
       return `
-        <div class="ab-diff-box">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-            <div>
-              <div style="font-size:15px;font-weight:700">${esc(ex.title)}</div>
-              <div style="font-size:12.5px;color:var(--ink-3);margin-top:2px">Queries: ${esc((ex.queries || []).join(", "))} &middot; ${ex.paired_runs} paired A100 runs &middot; Before ${pct(ex.control_win_pct)} &rarr; After <strong>${pct(ex.treatment_win_pct)}</strong></div>
+        <article class="fix-card stagger" style="--d:${Math.min(idx * 35, 160)}ms">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:12px">
+            <div style="display:flex;align-items:flex-start;gap:12px;max-width:46em">
+              <span class="fix-step-num">${idx + 1}</span>
+              <div>
+                <h2 style="font-size:18.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.3">${esc(meta.headline)}</h2>
+                <div style="font-size:12.8px;color:var(--ink-3);margin-top:3px">Fixes lost/contested searches: ${esc(qLabels)}</div>
+              </div>
             </div>
-            <span class="ios-badge badge-green">+${lift} pts &middot; ${ex.flips_to_twt} Rival &rarr; TWT flips</span>
+            <span class="ios-badge badge-green" style="font-size:13px;padding:5px 12px">
+              Win rate: ${Math.round(ex.control_win_pct)}% &rarr; ${Math.round(ex.treatment_win_pct)}% (+${lift} pts &middot; ${ex.flips_to_twt} answers flipped to TWT)
+            </span>
           </div>
+
+          <div class="bento-2" style="margin-bottom:12px;gap:12px">
+            <div style="background:var(--ios-fill-soft);border-radius:14px;padding:13px 15px">
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px">Why TWT loses today</div>
+              <p style="font-size:13.8px;color:var(--ink-2)">${esc(meta.why_losing)}</p>
+            </div>
+            <div style="background:var(--ios-fill-soft);border-radius:14px;padding:13px 15px">
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ios-blue);margin-bottom:4px">What we tested before launch</div>
+              <p style="font-size:13.8px;color:var(--ink-1)">${esc(meta.what_tested)}</p>
+            </div>
+          </div>
+
           ${sd ? `
-            <div class="diff-split">
-              <div class="diff-pane">
-                <div style="font-size:11.5px;font-weight:700;color:var(--ios-red-ink);text-transform:uppercase;margin-bottom:4px">Before on ${esc(sd.query_id)} (${esc(sd.model)} picked ${esc(sd.before_pick)})</div>
-                <p style="color:var(--ink-2)">${esc(sd.before_reason)}</p>
+            <div class="diff-split" style="margin-top:10px">
+              <div class="diff-pane" style="background:#fff9f8;border-color:rgba(255,59,48,0.2)">
+                <div style="font-size:11.5px;font-weight:700;color:var(--ios-red-ink);text-transform:uppercase;margin-bottom:4px">What AI picked BEFORE (Current page &rarr; ${esc(sd.before_pick)} #1)</div>
+                <p style="font-size:13.4px;color:var(--ink-2)">“${esc(sd.before_reason)}”</p>
               </div>
               <div class="diff-pane after">
-                <div style="font-size:11.5px;font-weight:700;color:var(--ios-green-ink);text-transform:uppercase;margin-bottom:4px">After on ${esc(sd.query_id)} (Flipped to ${esc(sd.after_pick)})</div>
-                <p style="color:var(--ink-1)">${esc(sd.after_reason)}</p>
+                <div style="font-size:11.5px;font-weight:700;color:var(--ios-green-ink);text-transform:uppercase;margin-bottom:4px">What AI picked AFTER (Updated page &rarr; ${esc(sd.after_pick)} #1)</div>
+                <p style="font-size:13.4px;color:var(--ink-1)">“${esc(sd.after_reason)}”</p>
               </div>
             </div>
           ` : ""}
-        </div>`;
-    }).join("") : "";
+
+          ${meta.sandbox_id ? `
+            <div style="margin-top:12px;display:flex;justify-content:flex-end">
+              <button class="ios-link-btn" data-try-sandbox="${meta.sandbox_id}">Try editing this product page yourself &rsaquo;</button>
+            </div>
+          ` : ""}
+        </article>`;
+    }).join("");
 
     return `
-      <!-- APPLE SILICON TITANIUM PRO BANNER -->
-      <div class="silicon-banner stagger" style="--d:0ms">
-        <div style="max-width:560px">
-          <div class="silicon-kicker">Controlled vLLM Hardware Telemetry</div>
-          <h1 style="font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-0.03em;line-height:1.14">4,944 GPU simulations across NVIDIA L4 &amp; A100-80GB.</h1>
-          <p style="font-size:14.2px;color:#a1a1a6;margin-top:8px">
-            Closed consumer apps mix search retrieval and reasoning together. Freezing the retrieved web snippets inside vLLM lets us toggle parametric memory, reasoning tokens, buyer personas, and single product-page edits one variable at a time.
+      <div class="ios-hero stagger" style="--d:0ms">
+        <div>
+          <div class="ios-eyebrow">Pre-Tested Product &amp; Packaging Roadmap</div>
+          <h1 class="ios-h1">5 fixes tested before you spend a rupee launching them.</h1>
+          <p class="ios-lede">
+            Instead of guessing what might help, we took the 21 shopping questions TWT currently loses or splits, updated TWT's product page one change at a time, and tested it head-to-head against real competitor pages across 504 AI simulations. Win rate on those 21 questions jumped from <strong>51% to 81%</strong> (78 lost answers flipped to TWT).
           </p>
         </div>
-        <div class="silicon-chips">
-          <div class="silicon-chip">
-            <span style="color:#64d2ff">Diagnostic Lab</span>
-            <strong>NVIDIA L4 (22 GB)</strong>
-            <span style="color:#a1a1a6">4,440 prompts &middot; 8 personas</span>
-          </div>
-          <div class="silicon-chip">
-            <span style="color:#30d158">A/B Wind-Tunnel</span>
-            <strong>A100-SXM4 (80 GB)</strong>
-            <span style="color:#a1a1a6">504 paired runs &middot; 78 flips</span>
-          </div>
-        </div>
       </div>
 
-      <!-- MODEL & EFFORT MATRIX -->
-      <div class="ios-card stagger" style="--d:40ms;margin-bottom:18px">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">1. Reasoning Effort &amp; Model Matrix (NVIDIA L4)</h2>
-            <p class="card-sub">Tap any model row to view its verbatim output. ${esc(l4.note)}</p>
-          </div>
-          <span class="ios-badge badge-orange">3.3% Cold &rarr; 67.5% RAG</span>
-        </div>
-
-        <div class="ios-table-wrap">
-          <table class="ios-table">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Effort</th>
-                <th class="num">Avg Tokens</th>
-                <th class="num">Valid Runs</th>
-                <th class="num">TWT #1 (${cat})</th>
-                <th class="num">Clean &amp; Gut</th>
-                <th class="num">Budget &amp; Cut</th>
-              </tr>
-            </thead>
-            <tbody>${modelRows}</tbody>
-          </table>
-        </div>
-
-        <div style="background:var(--ios-fill-soft);border-radius:14px;padding:13px 16px;margin-top:14px">
-          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ios-blue);font-weight:600">
-            Selected verbatim rationale &middot; ${esc(sel.name)} (${sel.tokens} avg tokens)
-          </div>
-          <p style="font-size:14px;margin-top:4px;color:var(--ink-1)">“${esc(sel.sample_trace)}”</p>
-        </div>
-      </div>
-
-      <!-- 8 BUYER PERSONAS BENTO -->
-      <div class="ios-card stagger" style="--d:80ms;margin-bottom:18px">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">2. Stress-Test Across 8 Indian Buyer Personas</h2>
-            <p class="card-sub">1,920 non-truncated persona evaluations on NVIDIA L4. Shaker foaming from zero soy lecithin is the #1 caveat even when TWT wins.</p>
-          </div>
-        </div>
-        <div class="persona-grid">${personaCards}</div>
-      </div>
-
-      <!-- A100 PAIRED BEFORE/AFTER COUNTERFACTUALS -->
-      <div class="ios-card stagger" style="--d:120ms">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">3. Paired Before-vs-After Product Page Counterfactuals (A100-80GB)</h2>
-            <p class="card-sub">504 paired prompts across Qwen 3 14B, Gemma 3 12B &amp; gpt-oss-20b against real scraped competitor pages (51.2% &rarr; 81.3% overall).</p>
-          </div>
-          <button class="ios-btn-secondary" id="loadAbJsonBtn">Load Custom A/B JSON</button>
-        </div>
-        ${abHtml}
-      </div>
+      ${cards}
     `;
   }
 
   // ==========================================================================
-  // VIEW 4: SOURCES (SAFARI CITATION ANALYTICS + L4 LEAVE-ONE-OUT ABLATION)
+  // TAB 4: WHAT AI READS (WEBSITES, REDDIT THREADS & TOPIC IMPACT)
   // ==========================================================================
   function viewSources() {
     const qs = scoped();
@@ -694,7 +616,7 @@
           <div class="row-body">
             <div class="row-top">
               <span class="row-title">${esc(d)}</span>
-              <span class="row-metric">${n} links <span style="font-weight:500;font-size:12px;color:var(--ink-3)">(${domAnswers[d]}/${answers} answers)</span></span>
+              <span class="row-metric">${n} citations <span style="font-weight:500;font-size:12px;color:var(--ink-3)">(in ${domAnswers[d]} of ${answers} answers)</span></span>
             </div>
             <div class="ios-track"><div class="ios-fill-bar ${isTwt ? "green" : ""}" style="width:${(n / maxD) * 100}%"></div></div>
           </div>
@@ -707,7 +629,7 @@
         <div class="row-body">
           <div class="row-top">
             <a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="font-size:13.6px;font-weight:500;word-break:break-all">${esc(shortUrl(u))} &nearr;</a>
-            <span class="ios-badge badge-blue">${n}x</span>
+            <span class="ios-badge badge-blue">Cited ${n}x</span>
           </div>
         </div>
       </div>`).join("");
@@ -719,7 +641,7 @@
         <div class="persona-tile">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px">
             <strong style="font-size:14.2px">${esc(x.snippet)}</strong>
-            <span class="ios-badge ${pos ? "badge-green" : "badge-red"}">${pos ? "+" : ""}${x.effect.toFixed(1)} pts</span>
+            <span class="ios-badge ${pos ? "badge-green" : "badge-red"}">${pos ? "Helps +" : "Hurts "}${x.effect.toFixed(1)} pts</span>
           </div>
           <p style="font-size:13px;color:var(--ink-2)">“${esc(x.quote)}”</p>
         </div>`;
@@ -728,9 +650,9 @@
     return `
       <div class="ios-hero stagger" style="--d:0ms">
         <div>
-          <div class="ios-eyebrow">${totalCites} Live Web Citations + 1,260 Leave-One-Out GPU Runs</div>
-          <h1 class="ios-h1">The exact links shaping AI answers.</h1>
-          <p class="ios-lede">Reddit r/Fitness_India threads, TWT's own product pages, Zepto listings and Trustified lab reports dominate what ChatGPT, Gemini and Claude read before ranking Indian supplements.</p>
+          <div class="ios-eyebrow">${totalCites} Cited Web Links Analyzed</div>
+          <h1 class="ios-h1">Which websites and Reddit threads shape TWT's reputation.</h1>
+          <p class="ios-lede">Before recommending a protein powder or bar, AI apps read Reddit r/Fitness_India threads, your own website, Zepto listings, and Trustified lab reports. A single community tier-list post on Reddit was cited 11 times across 90 searches.</p>
         </div>
       </div>
 
@@ -738,8 +660,8 @@
         <div class="ios-card stagger" style="--d:35ms">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Top Cited Domains</h2>
-              <p class="card-sub">Across ${answers} live consumer AI answers</p>
+              <h2 class="card-title">Websites AI Trusts Most</h2>
+              <p class="card-sub">Counted across ${answers} live ChatGPT, Gemini &amp; Claude answers</p>
             </div>
           </div>
           <div class="inset-list">${domRows}</div>
@@ -748,8 +670,8 @@
         <div class="ios-card stagger" style="--d:70ms">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Most-Cited Exact Pages</h2>
-              <p class="card-sub">A single r/Fitness_India tier list was cited 11 times</p>
+              <h2 class="card-title">Top 10 Exact Pages AI Reads</h2>
+              <p class="card-sub">Tap any link to open the exact thread or product listing</p>
             </div>
           </div>
           <div class="inset-list">${urlRows}</div>
@@ -759,8 +681,8 @@
       <div class="ios-card stagger" style="--d:105ms">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Causal Leave-One-Out Snippet Ablation (NVIDIA L4, Gemma 3 12B)</h2>
-            <p class="card-sub">${esc(D.l4.ablation_note)}</p>
+            <h2 class="card-title">Which Online Conversations Help or Hurt TWT Most</h2>
+            <p class="card-sub">We tested removing one topic at a time across 1,260 simulations to see how much each online conversation boosts or drags down TWT's #1 share.</p>
           </div>
         </div>
         <div class="persona-grid">${abCards}</div>
@@ -769,7 +691,7 @@
   }
 
   // ==========================================================================
-  // VIEW 5: LIVE COPY SANDBOX (INSTANT A100 BENCHMARK + LIVE GEMINI JUDGE)
+  // TAB 5: TEST COPY (FRIENDLY PRODUCT PAGE EDITOR)
   // ==========================================================================
   async function callGeminiJudge(apiKey, query, competitorContext, twtCopy) {
     const prompt = [
@@ -799,7 +721,7 @@
     });
     if (!resp.ok) {
       const errTxt = await resp.text();
-      throw new Error("Gemini API HTTP " + resp.status + ": " + errTxt.slice(0, 180));
+      throw new Error("Gemini API error (" + resp.status + "): " + errTxt.slice(0, 160));
     }
     const data = await resp.json();
     const txt = (((data.candidates || [])[0] || {}).content || {}).parts?.[0]?.text || "{}";
@@ -820,7 +742,7 @@
     const treatBox = document.getElementById("sandboxTreatmentBox");
     const apiKey = (keyInput ? keyInput.value : sessionStorage.getItem(KEY_STORAGE) || "").trim();
     if (!apiKey) {
-      state.sandboxError = "Paste your free Google AI Studio GEMINI_API_KEY to run a live custom test (kept only in this tab's sessionStorage).";
+      state.sandboxError = "To test custom wording live, paste a free Google Gemini API key from aistudio.google.com/apikey in Step 2.";
       render("sandbox");
       return;
     }
@@ -861,14 +783,15 @@
     const res = state.sandboxResult;
     const abMap = { W06: "AB_1_LACTOSE", W01: "AB_1_LACTOSE", W12: "AB_2_REFILL", B02: "AB_3_LEAN_BAR", W14: "AB_4_EUROFINS" };
     const preAb = ((state.abData && state.abData.experiments) || []).find((x) => x.id === abMap[sc.id]);
+    const plainMeta = preAb ? PLAIN_FIXES[preAb.id] : null;
     const preLift = preAb ? (Number(preAb.treatment_win_pct) - Number(preAb.control_win_pct)).toFixed(1) : null;
 
     return `
       <div class="ios-hero stagger" style="--d:0ms">
         <div>
-          <div class="ios-eyebrow">Pre-Launch Product Page &amp; SKU Simulator</div>
-          <h1 class="ios-h1">Edit TWT's product copy. Watch the AI rank flip.</h1>
-          <p class="ios-lede">Each scenario displays its verified NVIDIA A100-80GB paired benchmark immediately. Edit the Treatment copy and paste a free Google AI Studio key to run 3x live paired <code>gemini-2.5-flash</code> evaluations in your browser.</p>
+          <div class="ios-eyebrow">Interactive Product Page Tester</div>
+          <h1 class="ios-h1">Test new product wording before updating your website.</h1>
+          <p class="ios-lede">Pick any lost shopping question below. The green card shows how our pre-tested fix performed right away. Want to test your own price point or label claim live? Edit the draft box on the right and click Run Live Test.</p>
         </div>
       </div>
 
@@ -876,20 +799,20 @@
         <div class="ios-card stagger" style="--d:30ms;margin-bottom:18px;border-left:4px solid var(--ios-green)">
           <div class="card-head" style="margin-bottom:8px">
             <div>
-              <span class="ios-eyebrow" style="color:var(--ios-green-ink);margin-bottom:2px">Verified NVIDIA A100-80GB Benchmark (${esc(preAb.id)})</span>
-              <h2 class="card-title">${esc(preAb.title)}</h2>
+              <span class="ios-eyebrow" style="color:var(--ios-green-ink);margin-bottom:2px">Pre-Tested Result (No Key Needed)</span>
+              <h2 class="card-title">${esc(plainMeta ? plainMeta.headline : preAb.title)}</h2>
             </div>
-            <span class="ios-badge badge-green">Before ${pct(preAb.control_win_pct)} &rarr; After ${pct(preAb.treatment_win_pct)} (+${preLift} pts, ${preAb.flips_to_twt} flips)</span>
+            <span class="ios-badge badge-green">Win rate: ${Math.round(preAb.control_win_pct)}% &rarr; ${Math.round(preAb.treatment_win_pct)}% (+${preLift} pts &middot; ${preAb.flips_to_twt} flips)</span>
           </div>
           ${preAb.sample_diff ? `
             <div class="diff-split">
               <div class="diff-pane" style="background:var(--ios-fill-soft)">
-                <strong style="color:var(--ios-red-ink);font-size:12px">BEFORE (${esc(preAb.sample_diff.model)} picked ${esc(preAb.sample_diff.before_pick)}):</strong>
-                <p style="margin-top:4px;color:var(--ink-2)">${esc(preAb.sample_diff.before_reason)}</p>
+                <strong style="color:var(--ios-red-ink);font-size:12px">BEFORE (AI picked ${esc(preAb.sample_diff.before_pick)} #1):</strong>
+                <p style="margin-top:4px;color:var(--ink-2)">“${esc(preAb.sample_diff.before_reason)}”</p>
               </div>
               <div class="diff-pane after">
-                <strong style="color:var(--ios-green-ink);font-size:12px">AFTER (Flipped to ${esc(preAb.sample_diff.after_pick)}):</strong>
-                <p style="margin-top:4px">${esc(preAb.sample_diff.after_reason)}</p>
+                <strong style="color:var(--ios-green-ink);font-size:12px">AFTER (AI flipped to ${esc(preAb.sample_diff.after_pick)} #1):</strong>
+                <p style="margin-top:4px">“${esc(preAb.sample_diff.after_reason)}”</p>
               </div>
             </div>
           ` : ""}
@@ -899,32 +822,35 @@
       <div class="ios-card stagger" style="--d:60ms">
         <div class="bento-2" style="margin-bottom:14px">
           <div>
-            <label class="ios-label" for="sandboxScenarioSelect">1. Lost or Contested Audit Question</label>
+            <label class="ios-label" for="sandboxScenarioSelect">1. Choose a Shopping Question</label>
             <select id="sandboxScenarioSelect" class="ios-select">
               ${scenarios.map((s) => `<option value="${esc(s.id)}" ${s.id === sc.id ? "selected" : ""}>${esc(s.title)}</option>`).join("")}
             </select>
           </div>
           <div>
-            <label class="ios-label" for="sandboxApiKey">2. Optional Live Gemini API Key (sessionStorage only)</label>
-            <input id="sandboxApiKey" type="password" class="ios-input" placeholder="AIzaSy... (free key from aistudio.google.com)" value="${esc(savedKey)}" />
+            <label class="ios-label" for="sandboxApiKey">2. Free Gemini Key (only needed to run your own custom edits)</label>
+            <input id="sandboxApiKey" type="password" class="ios-input" placeholder="Paste key from aistudio.google.com/apikey" value="${esc(savedKey)}" />
           </div>
         </div>
 
         <div style="background:var(--ios-fill-soft);border-radius:14px;padding:13px 15px;margin-bottom:14px">
           <div style="font-size:15px;font-weight:700">“${esc(sc.query)}”</div>
           <div style="font-size:13px;color:var(--ink-2);margin-top:3px">${esc(sc.audit_outcome)}</div>
-          <pre style="white-space:pre-wrap;font-family:var(--font-sf);font-size:12.8px;color:var(--ink-2);margin-top:9px;padding-top:9px;border-top:0.5px solid var(--hairline)">${esc(sc.competitor_context)}</pre>
+          <details style="margin-top:8px">
+            <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ios-blue)">View competitor specs AI compares against &rsaquo;</summary>
+            <pre style="white-space:pre-wrap;font-family:var(--font-sf);font-size:12.8px;color:var(--ink-2);margin-top:8px">${esc(sc.competitor_context)}</pre>
+          </details>
         </div>
 
         <div class="bento-2" style="margin-bottom:16px">
           <div>
-            <label class="ios-label">Control (Current TWT Product Page)</label>
+            <label class="ios-label">Current TWT Product Page</label>
             <textarea class="ios-textarea" readonly style="color:var(--ink-2)">${esc(sc.current_twt_copy)}</textarea>
           </div>
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
-              <label class="ios-label" for="sandboxTreatmentBox" style="margin:0">Treatment (Editable TWT Product Page / SKU)</label>
-              <button class="ios-link-btn" id="resetCandidateBtn">Load suggested fix</button>
+              <label class="ios-label" for="sandboxTreatmentBox" style="margin:0">Your New Product Page Draft (Editable)</label>
+              <button class="ios-link-btn" id="resetCandidateBtn">Reset to recommended draft</button>
             </div>
             <textarea id="sandboxTreatmentBox" class="ios-textarea" style="background:#ffffff">${esc(state.sandboxTreatment)}</textarea>
           </div>
@@ -932,9 +858,9 @@
 
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <button class="ios-btn-primary" id="runSandboxBtn" ${state.sandboxRunning ? "disabled" : ""}>
-            ${state.sandboxRunning ? "Running 6 paired Gemini evaluations..." : "Run Live Paired A/B Judge (3x Control vs. 3x Treatment)"}
+            ${state.sandboxRunning ? "Testing Current vs. New Draft (3x each)..." : "Run Live Before vs. After Test"}
           </button>
-          <span style="font-size:12.5px;color:var(--ink-3)">Calls generativelanguage.googleapis.com directly from your browser.</span>
+          <span style="font-size:12.5px;color:var(--ink-3)">Runs 3 checks on Current Page vs. 3 checks on Your Draft right in your browser.</span>
         </div>
 
         ${state.sandboxError ? `<p style="margin-top:12px;color:var(--ios-red-ink);font-size:13.5px;font-weight:600">${esc(state.sandboxError)}</p>` : ""}
@@ -944,16 +870,16 @@
         <div class="bento-2 stagger" style="--d:20ms;margin-top:18px;margin-bottom:0">
           <div class="ios-card">
             <div class="card-head" style="margin-bottom:8px">
-              <h3 class="card-title">Live Control Result</h3>
-              <span class="ios-badge ${res.control_wins >= 2 ? "badge-green" : res.control_wins === 1 ? "badge-orange" : "badge-red"}">TWT won ${res.control_wins}/3</span>
+              <h3 class="card-title">Current Product Page</h3>
+              <span class="ios-badge ${res.control_wins >= 2 ? "badge-green" : res.control_wins === 1 ? "badge-orange" : "badge-red"}">TWT won ${res.control_wins} of 3</span>
             </div>
             <p style="font-size:13px;color:var(--ink-2)"><strong>#1 Pick:</strong> ${esc(res.control_sample.rank_1_brand)} &middot; <strong>Top 3:</strong> ${esc((res.control_sample.top_3_brands || []).join(", "))}</p>
             <p style="font-size:14px;margin-top:8px">${esc(res.control_sample.reason)}</p>
           </div>
           <div class="ios-card" style="border:1.5px solid var(--ios-green)">
             <div class="card-head" style="margin-bottom:8px">
-              <h3 class="card-title">Live Treatment Result</h3>
-              <span class="ios-badge ${res.treat_wins >= 2 ? "badge-green" : res.treat_wins === 1 ? "badge-orange" : "badge-red"}">TWT won ${res.treat_wins}/3</span>
+              <h3 class="card-title">Your New Product Page Draft</h3>
+              <span class="ios-badge ${res.treat_wins >= 2 ? "badge-green" : res.treat_wins === 1 ? "badge-orange" : "badge-red"}">TWT won ${res.treat_wins} of 3</span>
             </div>
             <p style="font-size:13px;color:var(--ink-2)"><strong>#1 Pick:</strong> ${esc(res.treat_sample.rank_1_brand)} &middot; <strong>Top 3:</strong> ${esc((res.treat_sample.top_3_brands || []).join(", "))}</p>
             <p style="font-size:14px;margin-top:8px">${esc(res.treat_sample.reason)}</p>
@@ -964,11 +890,11 @@
   }
 
   // ==========================================================================
-  // VIEW 6: WEEKLY DRIFT (APPLE STOCKS AREA SVG CHART + 30-WIDGET MATRIX)
+  // TAB 6: HOW WE TESTED (8 BUYER PROFILES + WEEKLY AUTO-TRACKER + GPU LAB SPECS)
   // ==========================================================================
   function renderStocksChart(snaps) {
     if (!snaps || snaps.length < 2) return "";
-    const W = 800, H = 200, padL = 44, padR = 26, padT = 18, padB = 34;
+    const W = 800, H = 190, padL = 44, padR = 26, padT = 18, padB = 34;
     const xAt = (i) => padL + (i / (snaps.length - 1)) * (W - padL - padR);
     const yAt = (p) => padT + (1 - Math.max(0, Math.min(100, p)) / 100) * (H - padT - padB);
     const linePts = snaps.map((s, i) => `${xAt(i).toFixed(1)},${yAt(s.first_all.pct).toFixed(1)}`).join(" ");
@@ -976,9 +902,9 @@
     const areaPts = `${xAt(0).toFixed(1)},${yAt(0).toFixed(1)} ${linePts} ${xAt(snaps.length - 1).toFixed(1)},${yAt(0).toFixed(1)}`;
 
     return `
-      <div style="background:var(--ios-fill-soft);border-radius:18px;padding:16px 18px;margin-bottom:18px">
+      <div style="background:var(--ios-fill-soft);border-radius:18px;padding:16px 18px;margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
-          <strong style="font-size:14px">Weekly Share Trajectory</strong>
+          <strong style="font-size:14px">Weekly Ranking Trend</strong>
           <span style="font-size:12.5px;color:var(--ink-2)"><strong style="color:var(--ios-green-ink)">Green: #1 Share</strong> &middot; <strong style="color:var(--ios-blue)">Blue: Top-3 Rate</strong></span>
         </div>
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
@@ -1001,17 +927,34 @@
       </div>`;
   }
 
-  function viewDrift() {
+  function viewMethod() {
+    const l4 = D.l4;
+    const cat = state.cat;
+    const sel = l4.models[state.selectedTraceIdx] || l4.models[0];
     const snaps = DRIFT.snapshots || [];
     const latest = snaps[snaps.length - 1];
     const prev = snaps.length > 1 ? snaps[snaps.length - 2] : null;
     const qs = scoped();
 
+    const personaCards = (l4.personas || []).map((p) => {
+      const barCls = p.valid_win_pct >= 70 ? "green" : p.valid_win_pct >= 60 ? "" : "orange";
+      return `
+        <div class="persona-tile">
+          <div class="row-top">
+            <span style="font-size:14.5px;font-weight:700">${esc(p.name)}</span>
+            <span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">${pct(p.valid_win_pct)}</span>
+          </div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px">Budget: ${esc(p.budget)} &middot; Main rival: <strong>${esc(p.top_rival)}</strong></div>
+          <div class="ios-track"><div class="ios-fill-bar ${barCls}" style="width:${p.valid_win_pct}%"></div></div>
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:7px">Common hesitation: ${esc(p.objection)}</div>
+        </div>`;
+    }).join("");
+
     const snapRows = snaps.map((s) => `
       <tr>
         <td><strong>${esc(s.label || s.date)}</strong></td>
         <td style="color:var(--ink-2)">${esc(s.engine)}</td>
-        <td class="num">${s.total_calls} (${s.repeats_per_query}x)</td>
+        <td class="num">${s.total_calls}</td>
         <td class="num"><strong>${pct(s.first_all.pct)}</strong> (${s.first_all.n}/${s.first_all.of})</td>
         <td class="num">${pct(s.top3_all.pct)}</td>
         <td class="num">${pct(s.first_whey.pct)}</td>
@@ -1036,31 +979,57 @@
         </div>`;
     }).join("") : "";
 
+    const modelRows = l4.models.map((m, i) => `
+      <tr class="${i === state.selectedTraceIdx ? "is-selected" : ""}" data-trace="${i}" style="cursor:pointer;${i === state.selectedTraceIdx ? "background:var(--ios-blue-soft)" : ""}">
+        <td style="padding-left:8px;border-radius:10px 0 0 10px">
+          <div style="font-weight:600">${esc(m.name)}</div>
+          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3)">${esc(m.hf)}</div>
+        </td>
+        <td><span class="ios-badge ${m.effort === "High" ? "badge-orange" : "badge-indigo"}">${esc(m.effort)}</span></td>
+        <td class="num" style="font-family:var(--font-mono)">${m.tokens}</td>
+        <td class="num">${m.runs.toLocaleString()}</td>
+        <td class="num"><strong>${pct(m.first[cat])}</strong></td>
+        <td class="num" style="color:var(--ios-green-ink);font-weight:600">${pct(m.clean_gut_pct)}</td>
+        <td class="num" style="color:var(--ios-red-ink);font-weight:600;padding-right:8px;border-radius:0 10px 10px 0">${pct(m.value_cut_pct)}</td>
+      </tr>`).join("");
+
     return `
       <div class="ios-hero stagger" style="--d:0ms">
         <div>
-          <div class="ios-eyebrow"><span class="live-dot"></span> GitHub Actions Cron &middot; Mondays 09:00 IST</div>
-          <h1 class="ios-h1">Automated weekly AI share drift.</h1>
-          <p class="ios-lede">Re-audits all 30 Indian buyer prompts every Monday via <code>.github/workflows/weekly_gemini_drift.yml</code> using Google-Search-grounded Gemini calls and commits dated rank snapshots here automatically.</p>
+          <div class="ios-eyebrow">Methodology, Buyer Profiles &amp; Weekly Auto-Tracker</div>
+          <h1 class="ios-h1">How this audit was built, and how it updates every week.</h1>
+          <p class="ios-lede">We combined 90 real searches across ChatGPT, Google Gemini, and Claude with 4,944 controlled GPU simulations so every recommendation in this report is backed by measured evidence rather than guesswork.</p>
         </div>
       </div>
 
-      <div class="ios-card stagger" style="--d:40ms;margin-bottom:18px">
+      <!-- 1. 8 BUYER PROFILES (PLAIN BUSINESS LANGUAGE) -->
+      <div class="ios-card stagger" style="--d:35ms;margin-bottom:18px">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Recorded Snapshots</h2>
-            <p class="card-sub">Append-only live runs with zero synthetic backfill</p>
+            <h2 class="card-title">1. How 8 Types of Indian Buyers React to TWT</h2>
+            <p class="card-sub">Tested across 1,920 simulated shopping decisions. Even when TWT wins, natural shaker foaming (from avoiding soy lecithin) is the #1 minor hesitation mentioned.</p>
           </div>
-          <span class="ios-badge badge-green">${snaps.length} Snapshot${snaps.length === 1 ? "" : "s"}</span>
+        </div>
+        <div class="persona-grid">${personaCards}</div>
+      </div>
+
+      <!-- 2. AUTOMATED WEEKLY MONDAY TRACKER -->
+      <div class="ios-card stagger" style="--d:70ms;margin-bottom:18px">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">2. Automated Weekly Ranking Tracker (Mondays 9:00 AM IST)</h2>
+            <p class="card-sub">AI answers shift whenever brands change prices or a new Reddit post trends. Our automated GitHub workflow re-checks all 30 questions every Monday and logs any rank movement below.</p>
+          </div>
+          <span class="ios-badge badge-green"><span class="live-dot" style="margin-right:4px"></span> Auto-Updating</span>
         </div>
         ${renderStocksChart(snaps)}
-        <div class="ios-table-wrap">
+        <div class="ios-table-wrap" style="margin-bottom:16px">
           <table class="ios-table">
             <thead>
               <tr>
-                <th>Snapshot</th>
-                <th>Engine</th>
-                <th class="num">Calls</th>
+                <th>Date</th>
+                <th>Search Engine</th>
+                <th class="num">Searches</th>
                 <th class="num">TWT #1</th>
                 <th class="num">Top 3</th>
                 <th class="num">Whey #1</th>
@@ -1070,16 +1039,62 @@
             <tbody>${snapRows}</tbody>
           </table>
         </div>
+        <div class="drift-matrix">${tiles}</div>
       </div>
 
-      <div class="ios-card stagger" style="--d:80ms">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">Per-Question Rank Vector (${esc(latest ? latest.date : "2026-12-30")})</h2>
-            <p class="card-sub">Rank shifts vs. the prior snapshot highlight automatically on each tile</p>
+      <!-- 3. TECHNICAL APPENDIX FOR DATA & ENGINEERING REVIEWERS -->
+      <div class="silicon-banner stagger" style="--d:105ms">
+        <div style="max-width:560px">
+          <div class="silicon-kicker">Technical Appendix (Data &amp; GPU Simulation Specs)</div>
+          <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.025em;line-height:1.2">4,440 NVIDIA L4 diagnostic runs + 504 NVIDIA A100-80GB A/B runs.</h2>
+          <p style="font-size:13.8px;color:#a1a1a6;margin-top:6px">
+            Consumer AI apps are black boxes, so we ran open-weights models on Google Colab GPUs to hold web sources fixed while testing cold memory (3.3% without web sources vs. 67.5% with web sources), reasoning depth (90.6% fast reply vs. 42.3% deep math), and paired before/after page edits.
+          </p>
+        </div>
+        <div class="silicon-chips">
+          <div class="silicon-chip">
+            <span style="color:#64d2ff">Diagnostic GPU</span>
+            <strong>NVIDIA L4 (22 GB)</strong>
+            <span style="color:#a1a1a6">4,440 prompts &middot; 3,120 valid</span>
+          </div>
+          <div class="silicon-chip">
+            <span style="color:#30d158">Before/After GPU</span>
+            <strong>A100-SXM4 (80 GB)</strong>
+            <span style="color:#a1a1a6">504 paired prompts &middot; 78 flips</span>
           </div>
         </div>
-        <div class="drift-matrix">${tiles}</div>
+      </div>
+
+      <div class="ios-card stagger" style="--d:130ms">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Open-Weights Model &amp; Reasoning Matrix (Tap row for sample output)</h2>
+            <p class="card-sub">${esc(l4.note)}</p>
+          </div>
+          <button class="ios-btn-secondary" id="loadAbJsonBtn">Load Custom A/B JSON</button>
+        </div>
+        <div class="ios-table-wrap">
+          <table class="ios-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Thinking Depth</th>
+                <th class="num">Avg Tokens</th>
+                <th class="num">Valid Runs</th>
+                <th class="num">TWT #1 (${cat})</th>
+                <th class="num">Clean &amp; Gut</th>
+                <th class="num">Budget &amp; Cut</th>
+              </tr>
+            </thead>
+            <tbody>${modelRows}</tbody>
+          </table>
+        </div>
+        <div style="background:var(--ios-fill-soft);border-radius:14px;padding:13px 16px;margin-top:14px">
+          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ios-blue);font-weight:600">
+            Sample model output &middot; ${esc(sel.name)} (${sel.tokens} avg tokens)
+          </div>
+          <p style="font-size:14px;margin-top:4px;color:var(--ink-1)">“${esc(sel.sample_trace)}”</p>
+        </div>
       </div>
     `;
   }
@@ -1090,10 +1105,10 @@
   const VIEWS = {
     summary: viewSummary,
     questions: viewQuestions,
-    gpulab: viewGpuLab,
+    fixes: viewFixes,
     sources: viewSources,
     sandbox: viewSandbox,
-    drift: viewDrift,
+    method: viewMethod,
   };
 
   function render(name) {
@@ -1129,8 +1144,9 @@
         state.abData = parsed;
         localStorage.setItem(AB_STORAGE_KEY, JSON.stringify(parsed));
         render("summary");
-        render("gpulab");
+        render("fixes");
         render("sandbox");
+        render("method");
       } catch (err) {
         alert("Invalid A/B JSON file: " + err.message);
       }
@@ -1178,11 +1194,14 @@
 
     const stage = document.getElementById("app");
     stage.addEventListener("click", (e) => {
-      const jt = e.target.closest("[data-jump-trace]");
-      if (jt) {
-        state.selectedTraceIdx = Number(jt.dataset.jumpTrace);
-        render("gpulab");
-        show("gpulab");
+      const trySb = e.target.closest("[data-try-sandbox]");
+      if (trySb) {
+        state.sandboxId = trySb.dataset.trySandbox;
+        state.sandboxResult = null;
+        state.sandboxError = "";
+        initSandboxCopy();
+        render("sandbox");
+        show("sandbox");
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -1227,7 +1246,7 @@
       const tr = e.target.closest("[data-trace]");
       if (tr) {
         state.selectedTraceIdx = Number(tr.dataset.trace);
-        render("gpulab");
+        render("method");
         return;
       }
       if (e.target.closest("#loadAbJsonBtn") && abInput) {

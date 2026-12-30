@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>The Whole Truth: AI Search &amp; GPU Lab</title>
-  <meta name="description" content="90 live searches on ChatGPT, Gemini and Claude paired with 4,944 NVIDIA L4 and A100-80GB GPU runs for The Whole Truth Foods." />
-  <link rel="stylesheet" href="./styles.css?v=17" />
+  <title>The Whole Truth: What AI Assistants Tell Indian Buyers</title>
+  <meta name="description" content="How ChatGPT, Google Gemini, and Claude rank The Whole Truth across 30 Indian supplement questions, why budget and fat-loss searches go to rivals, and 5 pre-tested fixes." />
+  <link rel="stylesheet" href="./styles.css?v=18" />
 </head>
 <body>
   <!-- iOS FROSTED-GLASS STICKY NAVIGATION BAR -->
@@ -20,34 +20,34 @@
         </span>
         <span class="ios-brand-copy">
           <span class="ios-brand-title">The Whole Truth</span>
-          <span class="ios-brand-sub">AI Search &amp; GPU Lab</span>
+          <span class="ios-brand-sub">AI Shopping Audit</span>
         </span>
       </a>
 
       <!-- iOS UISegmentedControl WITH FLOATING SPRING CAPSULE -->
-      <nav class="ios-segmented" id="tabs" role="tablist" aria-label="Views">
+      <nav class="ios-segmented" id="tabs" role="tablist" aria-label="Report sections">
         <span class="seg-glider" id="navGlider" aria-hidden="true"></span>
-        <button class="seg-btn is-on" data-view="summary" role="tab" aria-selected="true">Summary</button>
-        <button class="seg-btn" data-view="questions" role="tab" aria-selected="false">30 Questions</button>
-        <button class="seg-btn" data-view="gpulab" role="tab" aria-selected="false">GPU Lab</button>
-        <button class="seg-btn" data-view="sources" role="tab" aria-selected="false">Sources</button>
-        <button class="seg-btn" data-view="sandbox" role="tab" aria-selected="false">Sandbox</button>
-        <button class="seg-btn" data-view="drift" role="tab" aria-selected="false">Drift</button>
+        <button class="seg-btn is-on" data-view="summary" role="tab" aria-selected="true">Overview</button>
+        <button class="seg-btn" data-view="questions" role="tab" aria-selected="false">Buyer Questions</button>
+        <button class="seg-btn" data-view="fixes" role="tab" aria-selected="false">5 Fixes to Ship</button>
+        <button class="seg-btn" data-view="sources" role="tab" aria-selected="false">What AI Reads</button>
+        <button class="seg-btn" data-view="sandbox" role="tab" aria-selected="false">Test Copy</button>
+        <button class="seg-btn" data-view="method" role="tab" aria-selected="false">How We Tested</button>
       </nav>
 
       <div class="ios-nav-right">
-        <div class="ios-segmented ios-segmented-sm" id="scope" role="group" aria-label="Category filter">
+        <div class="ios-segmented ios-segmented-sm" id="scope" role="group" aria-label="Product category">
           <span class="seg-glider" id="catGlider" aria-hidden="true"></span>
           <button class="seg-btn is-on" data-cat="all">All</button>
           <button class="seg-btn" data-cat="whey">Whey</button>
           <button class="seg-btn" data-cat="bars">Bars</button>
         </div>
 
-        <button class="ios-icon-btn" id="printMemoBtn" title="Print or Save PDF Brief" aria-label="Print or Save PDF Brief">
+        <button class="ios-icon-btn" id="printMemoBtn" title="Print or Save as PDF" aria-label="Print or Save as PDF">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 9V2h12v7"></path>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
+            <rect x="6" y="14" height="8" width="12"></rect>
           </svg>
         </button>
       </div>
@@ -58,27 +58,27 @@
   <main class="ios-stage" id="app">
     <section class="view is-on" id="view-summary" data-view="summary"></section>
     <section class="view" id="view-questions" data-view="questions"></section>
-    <section class="view" id="view-gpulab" data-view="gpulab"></section>
+    <section class="view" id="view-fixes" data-view="fixes"></section>
     <section class="view" id="view-sources" data-view="sources"></section>
     <section class="view" id="view-sandbox" data-view="sandbox"></section>
-    <section class="view" id="view-drift" data-view="drift"></section>
+    <section class="view" id="view-method" data-view="method"></section>
   </main>
 
   <input type="file" id="abFileInput" accept=".json,application/json" hidden />
 
   <footer class="ios-footer">
     <div class="ios-footer-inner">
-      <span>Prepared by <strong>Mitesh</strong> &middot; 90 live consumer searches + 4,944 Colab L4 &amp; A100-80GB GPU runs (Dec 2026)</span>
+      <span>Independent AI shopping audit prepared for <strong>The Whole Truth Foods</strong> by Mitesh (Dec 2026)</span>
       <span>
         <button class="ios-link-btn" id="printMemoFooterBtn">Save PDF</button>
         &middot;
-        <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">GitHub Repository &nearr;</a>
+        <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">Data &amp; Code on GitHub &nearr;</a>
       </span>
     </div>
   </footer>
 
-  <script src="./data/twt_seed_bundle.js?v=17"></script>
-  <script src="./data/twt_weekly_drift.js?v=17"></script>
-  <script src="./app.js?v=17"></script>
+  <script src="./data/twt_seed_bundle.js?v=18"></script>
+  <script src="./data/twt_weekly_drift.js?v=18"></script>
+  <script src="./app.js?v=18"></script>
 </body>
 </html>

@@ -941,6 +941,47 @@ input, select, textarea {
   background: #f6fcf8;
 }
 
+.fix-card {
+  background: var(--ios-card);
+  border-radius: var(--radius-card);
+  border: 0.5px solid var(--hairline-soft);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.fix-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ios-blue-soft);
+  color: var(--ios-blue);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+details.ios-details {
+  margin-top: 16px;
+  background: var(--ios-fill-soft);
+  border-radius: 14px;
+  padding: 11px 15px;
+  border: 0.5px solid var(--hairline-soft);
+}
+details.ios-details summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ios-blue);
+  list-style: none;
+}
+details.ios-details summary::-webkit-details-marker {
+  display: none;
+}
+
 /* ==========================================================================
    TAB 5: LIVE COPY SANDBOX CONTROLS & TACTILE iOS BUTTONS
    ========================================================================== */
