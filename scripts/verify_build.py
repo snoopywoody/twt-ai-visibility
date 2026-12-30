@@ -55,7 +55,7 @@ def test_http_serving():
         port = httpd.server_address[1]
         t = threading.Thread(target=httpd.serve_forever, daemon=True)
         t.start()
-        for route in ("/index.html", "/styles.css?v=9", "/data/twt_seed_bundle.js?v=9", "/app.js?v=9"):
+        for route in ("/index.html", "/styles.css", "/data/twt_seed_bundle.js", "/app.js"):
             with urllib.request.urlopen(f"http://127.0.0.1:{port}{route}", timeout=5) as resp:
                 body = resp.read()
                 assert resp.status == 200 and len(body) > 500, f"Failed serving {route}"

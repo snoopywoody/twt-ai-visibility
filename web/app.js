@@ -2,7 +2,7 @@
 // Instant <1ms Pre-Mounted Tab Switching + Sliding Glider Physics + 120fps Number Tweening
 
 (function () {
-  const STORAGE_KEY = "TWT_APPLE_LIVE_L4_V9";
+  const STORAGE_KEY = "TWT_APPLE_LIVE_L4_V10";
 
   const UNIT_ECONOMICS = {
     whey: [
@@ -81,6 +81,7 @@ B10: Best low-sugar dark chocolate protein bar in India?`
     bundle: loadSaved(),
     activeCategory: "all",
     activeView: "overview",
+    assistantLayerMode: "gpu", // "gpu" (Live Colab L4 Open-Weights) | "consumer" (ChatGPT, Gemini, Claude, Perplexity)
     leaderboardMode: "share", // "share" | "economics"
     evidenceFilter: "all",
     selectedQueryId: "W01",
@@ -195,24 +196,33 @@ B10: Best low-sugar dark chocolate protein bar in India?`
       meta_ai: { txt: "M", cls: "ic-meta" }
     };
 
-    const platformsHtml = (state.bundle.mainstream_platforms || [])
+    const activePlatformList = state.assistantLayerMode === "gpu"
+      ? (state.bundle.gpu_models_summary || state.bundle.mainstream_platforms || [])
+      : (state.bundle.mainstream_platforms || []);
+
+    const platformsHtml = activePlatformList
       .map((p) => {
-        const ic = iconMap[p.id] || iconMap.gemini;
+        const icTxt = p.icon_code || (iconMap[p.id] && iconMap[p.id].txt) || "AI";
+        const icCls = p.icon_cls || (iconMap[p.id] && iconMap[p.id].cls) || "ic-gemini";
+        const titleTxt = p.title || p.platform;
         const win = typeof p.twt_win_pct === "object" && p.twt_win_pct !== null
           ? p.twt_win_pct[state.activeCategory] ?? p.twt_win_pct.all
           : p.twt_win_pct;
         const top3 = typeof p.twt_top3_pct === "object" && p.twt_top3_pct !== null
           ? p.twt_top3_pct[state.activeCategory] ?? p.twt_top3_pct.all
           : p.twt_top3_pct;
-        const w = win != null ? Math.min(100, (win / 42) * 100).toFixed(1) : 0;
+        const w = win != null ? Math.min(100, (win / 95) * 100).toFixed(1) : 0;
 
         return `
           <div class="app-row">
-            <div class="squircle-icon ${ic.cls}">${ic.txt}</div>
+            <div class="squircle-icon ${icCls}" style="font-size:10.5px">${esc(icTxt)}</div>
             <div class="app-row-main">
-              <div class="app-row-top">
-                <span class="app-row-name">${esc(p.platform)}</span>
+              <div class="app-row-top" style="margin-bottom:2px">
+                <span class="app-row-name">${esc(titleTxt)}</span>
                 <span class="app-row-val">${win != null ? win.toFixed(1) + "%" : "—"} <span style="font-weight:400;font-size:12px;color:var(--ink-tertiary)">(${top3 != null ? top3.toFixed(0) + "% Top 3" : "Pending"})</span></span>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--apple-blue);margin-bottom:6px">
+                Model: ${esc(p.model_name || "Verified")}
               </div>
               <div class="apple-bar-track">
                 <div class="apple-bar-fill blue" style="width:${w}%"></div>
@@ -358,8 +368,12 @@ B10: Best low-sugar dark chocolate protein bar in India?`
         <div class="bento-card stagger" style="--d:60ms">
           <div class="card-title-row">
             <div>
-              <h2 class="card-h2">Performance by AI Assistant</h2>
-              <p class="card-sub">Where Indian shoppers ask product questions today</p>
+              <h2 class="card-h2">${state.assistantLayerMode === "gpu" ? "Colab L4 GPU Models (Live Run)" : "Consumer AI Apps (Mainstream)"}</h2>
+              <p class="card-sub">${state.assistantLayerMode === "gpu" ? "Exact open-weights models executed on NVIDIA L4" : "Closed consumer platforms (ChatGPT, Gemini, Claude, Perplexity)"}</p>
+            </div>
+            <div class="mini-pill-toggle">
+              <button class="mini-pill-btn ${state.assistantLayerMode === "gpu" ? "active" : ""}" data-alayer="gpu">L4 GPU Models</button>
+              <button class="mini-pill-btn ${state.assistantLayerMode === "consumer" ? "active" : ""}" data-alayer="consumer">Consumer Apps</button>
             </div>
           </div>
           <div class="clean-rows">${platformsHtml}</div>
@@ -813,6 +827,13 @@ B10: Best low-sugar dark chocolate protein bar in India?`
         e.preventDefault();
         switchTabInstant(jumpEl.getAttribute("data-jump"));
         window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const alayerBtn = e.target.closest("[data-alayer]");
+      if (alayerBtn) {
+        state.assistantLayerMode = alayerBtn.getAttribute("data-alayer");
+        document.getElementById("panel-overview").innerHTML = buildOverviewHtml();
         return;
       }
 
