@@ -4,12 +4,17 @@ on:
   schedule:
     # Runs every Monday at 03:30 UTC (09:00 AM IST)
     - cron: "30 3 * * 1"
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/run_weekly_drift.py"
   workflow_dispatch:
     inputs:
       repeats:
         description: "Repeats per query (1 to 5)"
         required: false
-        default: "3"
+        default: "2"
 
 permissions:
   contents: write
@@ -29,7 +34,7 @@ jobs:
       - name: Run 30-query Google-Search-grounded Gemini drift audit
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRIFT_REPEATS: ${{ github.event.inputs.repeats || '3' }}
+          DRIFT_REPEATS: ${{ github.event_name == 'push' && '1' || github.event.inputs.repeats || '2' }}
         run: python scripts/run_weekly_drift.py
 
       - name: Commit and push updated drift snapshot to GitHub Pages

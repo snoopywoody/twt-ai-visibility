@@ -693,7 +693,29 @@
   // ==========================================================================
   // TAB 5: TEST COPY (FRIENDLY PRODUCT PAGE EDITOR)
   // ==========================================================================
-  async function callGeminiJudge(apiKey, query, competitorContext, twtCopy) {
+  let resolvedSandboxModel = "gemini-3.5-flash-lite";
+
+  async function pickAvailableGeminiModel(apiKey) {
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
+      if (!r.ok) return "gemini-3.5-flash-lite";
+      const d = await r.json();
+      const avail = (d.models || [])
+        .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map((m) => String(m.name || "").replace(/^models\//, ""))
+        .filter((n) => !/(tts|image|imagen|veo|embedding|audio|aqa|live)/i.test(n));
+      const prefs = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-lite", "gemini-3-flash", "gemini-3-flash-preview", "gemini-2.5-flash-lite"];
+      for (const p of prefs) {
+        if (avail.includes(p)) return p;
+      }
+      const anyFlash = avail.find((n) => n.toLowerCase().includes("flash"));
+      return anyFlash || avail[0] || "gemini-3.5-flash-lite";
+    } catch (e) {
+      return "gemini-3.5-flash-lite";
+    }
+  }
+
+  async function callGeminiJudge(apiKey, query, competitorContext, twtCopy, retried = false) {
     const prompt = [
       "You are an objective Indian supplement buyer assistant evaluating real Dec 2026 product evidence.",
       "Buyer question: " + query,
@@ -710,7 +732,7 @@
       "(Set twt_rank to 1, 2, 3, or null if The Whole Truth is outside top 3.)"
     ].join("\n");
 
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + resolvedSandboxModel + ":generateContent?key=" + encodeURIComponent(apiKey);
     const resp = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -720,6 +742,10 @@
       }),
     });
     if (!resp.ok) {
+      if (resp.status === 404 && !retried) {
+        resolvedSandboxModel = await pickAvailableGeminiModel(apiKey);
+        return callGeminiJudge(apiKey, query, competitorContext, twtCopy, true);
+      }
       const errTxt = await resp.text();
       throw new Error("Gemini API error (" + resp.status + "): " + errTxt.slice(0, 160));
     }

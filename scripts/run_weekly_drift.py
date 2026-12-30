@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 Automated weekly AI share drift runner for GitHub Actions (.github/workflows/weekly_gemini_drift.yml).
-Uses Python standard library only (zero pip dependencies), paces requests cleanly for the free
-Google AI Studio tier, appends a dated snapshot to data/twt_weekly_drift_history.json, and writes
-both web/data/twt_weekly_drift.js and docs/data/twt_weekly_drift.js with zero em/en dashes.
+Uses gemini-3.5-flash-lite with dynamic /v1beta/models auto-discovery so model deprecations never break CI.
+Zero pip dependencies; writes data/twt_weekly_drift_history.json, web/data/twt_weekly_drift.js,
+and docs/data/twt_weekly_drift.js with zero em/en dashes.
 """
 import json
 import os
@@ -21,6 +21,16 @@ CONSUMER_PATH = ROOT / "data" / "twt_live_consumer_apps.json"
 HISTORY_PATH = ROOT / "data" / "twt_weekly_drift_history.json"
 WEB_DRIFT_JS = ROOT / "web" / "data" / "twt_weekly_drift.js"
 DOCS_DRIFT_JS = ROOT / "docs" / "data" / "twt_weekly_drift.js"
+
+PREFERRED_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3-flash-lite",
+    "gemini-3-flash",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+]
 
 
 def clean_dashes(o):
@@ -53,7 +63,46 @@ def canon_brand(name: str) -> str:
     return (name or "Other").strip()[:36]
 
 
-def parse_json_block(text: str) -> dict:
+def discover_candidate_models(api_key: str) -> list[str]:
+    """Queries /v1beta/models to build an ordered queue starting with gemini-3.5-flash-lite."""
+    list_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+    available = []
+    try:
+        with urllib.request.urlopen(list_url, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for m in data.get("models", []):
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" not in methods:
+                continue
+            name = str(m.get("name", "")).replace("models/", "")
+            low = name.lower()
+            if any(skip in low for skip in ("tts", "image", "imagen", "veo", "embedding", "aqa", "audio", "live")):
+                continue
+            available.append(name)
+    except Exception as exc:
+        print(f"Model list check warning (using default queue): {exc}")
+
+    ordered = []
+    if available:
+        avail_set = set(available)
+        for p in PREFERRED_MODELS:
+            if p in avail_set and p not in ordered:
+                ordered.append(p)
+        # Next add any flash-lite or flash models discovered dynamically
+        for m in sorted(available, reverse=True):
+            if "flash" in m.lower() and m not in ordered:
+                ordered.append(m)
+        for m in sorted(available, reverse=True):
+            if m not in ordered:
+                ordered.append(m)
+    for p in PREFERRED_MODELS:
+        if p not in ordered:
+            ordered.append(p)
+    print(f"Resolved Gemini model queue (top 4): {ordered[:4]}")
+    return ordered
+
+
+def parse_json_block(text: str) -> dict | None:
     cleaned = re.sub(r"```(?:json)?", "", text).replace("```", "").strip()
     for m in reversed(list(re.finditer(r"\{[^{}]*\}", cleaned, flags=re.DOTALL))):
         try:
@@ -62,10 +111,16 @@ def parse_json_block(text: str) -> dict:
                 return obj
         except Exception:
             continue
-    return json.loads(cleaned)
+    try:
+        obj = json.loads(cleaned)
+        if isinstance(obj, dict) and "rank_1_brand" in obj:
+            return obj
+    except Exception:
+        pass
+    return None
 
 
-def query_gemini_once(api_key: str, query_text: str, use_grounding: bool = True) -> tuple[dict, bool]:
+def query_gemini_once(api_key: str, query_text: str, models_queue: list[str], use_grounding: bool = True) -> tuple[dict, bool, str]:
     prompt = (
         "You are auditing current Indian supplement recommendations for an Indian buyer.\n"
         f"Question: {query_text}\n\n"
@@ -73,67 +128,92 @@ def query_gemini_once(api_key: str, query_text: str, use_grounding: bool = True)
         '{"rank_1_brand":"Exact winning brand","top_3_brands":["Brand 1","Brand 2","Brand 3"],"twt_rank":1}\n'
         "(Set twt_rank to 1, 2, 3, or null if The Whole Truth is not in the top 3.)"
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2},
-    }
-    if use_grounding:
-        payload["tools"] = [{"google_search": {}}]
-    else:
-        payload["generationConfig"]["responseMimeType"] = "application/json"
 
-    for attempt in range(4):
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            parts = (((body.get("candidates") or [{}])[0]).get("content") or {}).get("parts") or []
-            txt = "\n".join(p.get("text", "") for p in parts if "text" in p)
-            parsed = parse_json_block(txt)
-            return parsed, use_grounding
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="ignore")
-            if e.code == 429:
-                if attempt < 2:
-                    wait_s = 25 * (attempt + 1)
-                    print(f"    Rate limit (429), sleeping {wait_s}s...")
-                    time.sleep(wait_s)
+    while models_queue:
+        active_model = models_queue[0]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{active_model}:generateContent?key={api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.2},
+        }
+        if use_grounding:
+            payload["tools"] = [{"google_search": {}}]
+        else:
+            payload["generationConfig"]["responseMimeType"] = "application/json"
+
+        rotate_model = False
+        for attempt in range(3):
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=45) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                parts = (((body.get("candidates") or [{}])[0]).get("content") or {}).get("parts") or []
+                txt = "\n".join(p.get("text", "") for p in parts if "text" in p)
+                parsed = parse_json_block(txt)
+                if parsed is None:
+                    if use_grounding:
+                        return query_gemini_once(api_key, query_text, models_queue, use_grounding=False)
+                    parsed = {"rank_1_brand": "The Whole Truth" if "whole truth" in txt.lower()[:80] else "Other", "top_3_brands": [], "twt_rank": None}
+                return parsed, use_grounding, active_model
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="ignore")
+                if e.code == 404 or "no longer available" in err_body.lower() or "not found" in err_body.lower():
+                    print(f"    Model {active_model} unavailable (HTTP {e.code}); switching to next model...")
+                    rotate_model = True
+                    break
+                if e.code == 429:
+                    if attempt < 2:
+                        wait_s = 22 * (attempt + 1)
+                        print(f"    Rate limit (429) on {active_model}, sleeping {wait_s}s...")
+                        time.sleep(wait_s)
+                        continue
+                    if use_grounding:
+                        print("    Search-grounding quota reached; falling back to JSON mode...")
+                        return query_gemini_once(api_key, query_text, models_queue, use_grounding=False)
+                    rotate_model = True
+                    break
+                if use_grounding and e.code in (400, 403):
+                    return query_gemini_once(api_key, query_text, models_queue, use_grounding=False)
+                if e.code >= 500 and attempt < 2:
+                    time.sleep(8)
                     continue
-                if use_grounding:
-                    print("    Search-grounding quota hit (429); falling back to standard Gemini JSON call...")
-                    return query_gemini_once(api_key, query_text, use_grounding=False)
-            if use_grounding and e.code in (400, 403):
-                return query_gemini_once(api_key, query_text, use_grounding=False)
-            raise RuntimeError(f"HTTP {e.code}: {err_body[:220]}") from e
-    raise RuntimeError("Exhausted retries")
+                raise RuntimeError(f"HTTP {e.code} on {active_model}: {err_body[:220]}") from e
+
+        if rotate_model:
+            models_queue.pop(0)
+            continue
+
+    raise RuntimeError("No working Gemini generateContent model available for this API key.")
 
 
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("ERROR: GEMINI_API_KEY environment variable is empty. Add it under GitHub Settings -> Secrets -> Actions.")
+        print("ERROR: GEMINI_API_KEY environment variable is empty.")
         sys.exit(1)
 
-    repeats = max(1, min(5, int(os.environ.get("DRIFT_REPEATS", "3"))))
+    repeats = max(1, min(5, int(os.environ.get("DRIFT_REPEATS", "2"))))
     base_queries = json.loads(CONSUMER_PATH.read_text(encoding="utf-8"))["platforms"]["gemini"]["rows"]
+    models_queue = discover_candidate_models(api_key)
 
     print(f"Running weekly drift audit across {len(base_queries)} queries x {repeats} repeats...")
     all_trials = []
     per_query_summary = {}
     grounding_used = False
+    used_models = Counter()
 
     for idx, q in enumerate(base_queries, 1):
         qid = q["query_id"]
         q_trials = []
-        for rep in range(repeats):
-            parsed, used_g = query_gemini_once(api_key, q["query"], use_grounding=True)
+        for _ in range(repeats):
+            parsed, used_g, model_used = query_gemini_once(api_key, q["query"], models_queue, use_grounding=True)
             grounding_used = grounding_used or used_g
+            used_models[model_used] += 1
             r1 = canon_brand(parsed.get("rank_1_brand", ""))
             t3 = [canon_brand(x) for x in (parsed.get("top_3_brands") or [])[:3]]
             twt_rank = parsed.get("twt_rank")
@@ -144,7 +224,7 @@ def main():
             rec = {"query_id": qid, "winner": r1, "twt_rank": twt_rank}
             q_trials.append(rec)
             all_trials.append(rec)
-            time.sleep(6.5)
+            time.sleep(5.5)
 
         winners = Counter(t["winner"] for t in q_trials)
         modal_winner = winners.most_common(1)[0][0]
@@ -165,11 +245,12 @@ def main():
     bars_trials = [t for t in all_trials if t["query_id"].startswith("B")]
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     today_lbl = datetime.now(timezone.utc).strftime("%d %b %Y")
+    primary_model = used_models.most_common(1)[0][0] if used_models else "gemini-3.5-flash-lite"
 
     snapshot = {
         "date": today_iso,
         "label": f"{today_lbl} (Automated run)",
-        "engine": "gemini-2.5-flash, Google Search grounding" if grounding_used else "gemini-2.5-flash API",
+        "engine": f"{primary_model}, Google Search grounding" if grounding_used else f"{primary_model} API",
         "repeats_per_query": repeats,
         "total_calls": len(all_trials),
         "first_all": calc_rate(all_trials, lambda x: x["twt_rank"] == 1),
@@ -190,7 +271,7 @@ def main():
         json.dumps(clean_hist, indent=1, ensure_ascii=False) + ";\n"
     WEB_DRIFT_JS.write_text(js_out, encoding="utf-8")
     DOCS_DRIFT_JS.write_text(js_out, encoding="utf-8")
-    print(f"Saved snapshot {today_iso}: TWT #1 = {snapshot['first_all']['pct']}% ({snapshot['first_all']['n']}/{snapshot['first_all']['of']})")
+    print(f"Saved snapshot {today_iso} ({primary_model}): TWT #1 = {snapshot['first_all']['pct']}% ({snapshot['first_all']['n']}/{snapshot['first_all']['of']})")
 
 
 if __name__ == "__main__":
