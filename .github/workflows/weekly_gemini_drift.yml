@@ -1,0 +1,45 @@
+name: Weekly AI Search Drift Audit
+
+on:
+  schedule:
+    # Runs every Monday at 03:30 UTC (09:00 AM IST)
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      repeats:
+        description: "Repeats per query (1 to 5)"
+        required: false
+        default: "3"
+
+permissions:
+  contents: write
+
+jobs:
+  audit-gemini-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 30-query Google-Search-grounded Gemini drift audit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRIFT_REPEATS: ${{ github.event.inputs.repeats || '3' }}
+        run: python scripts/run_weekly_drift.py
+
+      - name: Commit and push updated drift snapshot to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/twt_weekly_drift_history.json web/data/twt_weekly_drift.js docs/data/twt_weekly_drift.js
+          if git diff --cached --quiet; then
+            echo "No drift changes to commit."
+          else
+            git commit -m "chore(drift): append weekly Gemini search visibility snapshot"
+            git push origin main
+          fi

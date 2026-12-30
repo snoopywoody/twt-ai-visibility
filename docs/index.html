@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Whole Truth: what AI assistants recommend</title>
-  <meta name="description" content="I asked ChatGPT, Gemini and Claude 30 questions Indian buyers ask about whey and protein bars, and tracked how often they recommend The Whole Truth." />
-  <link rel="stylesheet" href="./styles.css?v=13" />
+  <title>The Whole Truth: AI search audit and GPU wind-tunnel</title>
+  <meta name="description" content="90 live searches on ChatGPT, Gemini and Claude paired with 4,440 controlled NVIDIA L4 GPU runs, causal source ablation, and a live product-copy A/B tester for The Whole Truth Foods." />
+  <link rel="stylesheet" href="./styles.css?v=14" />
 </head>
 <body>
   <header class="masthead">
     <div class="wrap masthead-row">
-      <a href="#" class="title" id="homeLink">The Whole Truth <span>and AI search</span></a>
-      <p class="byline">An outside-in audit by Mitesh, December 2026</p>
+      <a href="#" class="title" id="homeLink">The Whole Truth <span>in AI search</span></a>
+      <p class="byline">90 live consumer searches + 4,440 Colab L4 GPU runs, by Mitesh (Dec 2026)</p>
     </div>
     <div class="wrap nav-row">
       <nav class="tabs" id="tabs" role="tablist">
         <button class="tab is-on" data-view="summary" role="tab">Summary</button>
         <button class="tab" data-view="questions" role="tab">The 30 questions</button>
+        <button class="tab" data-view="gpulab" role="tab">GPU lab &amp; personas</button>
         <button class="tab" data-view="sources" role="tab">Sources</button>
-        <button class="tab" data-view="fixes" role="tab">What to fix</button>
-        <button class="tab" data-view="method" role="tab">How I did it</button>
+        <button class="tab" data-view="sandbox" role="tab">Live copy sandbox</button>
+        <button class="tab" data-view="drift" role="tab">Weekly drift</button>
         <span class="tab-line" id="tabLine" aria-hidden="true"></span>
       </nav>
       <div class="scope" id="scope" role="group" aria-label="Product filter">
@@ -33,17 +34,21 @@
   <main class="wrap" id="app">
     <section class="view is-on" id="view-summary" data-view="summary"></section>
     <section class="view" id="view-questions" data-view="questions"></section>
+    <section class="view" id="view-gpulab" data-view="gpulab"></section>
     <section class="view" id="view-sources" data-view="sources"></section>
-    <section class="view" id="view-fixes" data-view="fixes"></section>
-    <section class="view" id="view-method" data-view="method"></section>
+    <section class="view" id="view-sandbox" data-view="sandbox"></section>
+    <section class="view" id="view-drift" data-view="drift"></section>
   </main>
 
+  <input type="file" id="abFileInput" accept=".json,application/json" hidden />
+
   <footer class="wrap foot">
-    <p>Answers were collected on 30 December 2026. AI answers change week to week, so treat this as a snapshot.</p>
-    <p><a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">Code and raw data on GitHub</a></p>
+    <p>Field audit captured 30 Dec 2026; Colab NVIDIA L4 run captured 29 Dec 2026; automated Gemini drift runs Mondays at 09:00 IST.</p>
+    <p><a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">Code, Colab notebooks and raw JSON on GitHub</a></p>
   </footer>
 
-  <script src="./data/twt_seed_bundle.js?v=13"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./data/twt_seed_bundle.js?v=14"></script>
+  <script src="./data/twt_weekly_drift.js?v=14"></script>
+  <script src="./app.js?v=14"></script>
 </body>
 </html>
