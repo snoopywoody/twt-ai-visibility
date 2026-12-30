@@ -1,0 +1,123 @@
+{
+  "gpu_name": "NVIDIA A100-SXM4-80GB (79.3 GB)",
+  "captured_at_utc": "2026-12-30T11:34:54.536944+00:00",
+  "total_ab_prompts": 504,
+  "models_tested": [
+    "Qwen/Qwen3-14B-AWQ",
+    "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+    "openai/gpt-oss-20b"
+  ],
+  "experiments": [
+    {
+      "id": "AB_1_LACTOSE",
+      "title": "Certify & print NABL '<0.05g Lactose-Free + Clinical Bromelain/Lactase' on 30g Pure Isolate PDP",
+      "queries": [
+        "W01",
+        "W06",
+        "W20"
+      ],
+      "paired_runs": 36,
+      "control_win_pct": 88.9,
+      "treatment_win_pct": 97.2,
+      "flips_to_twt": 4,
+      "sample_diff": {
+        "query_id": "W01",
+        "model": "Google Gemma 3 12B",
+        "before_pick": "Isopure",
+        "before_reason": "Isopure's explicit lactose-free labeling and isolate form, combined with a competitive price point despite containing sucralose, makes it the best option for a value-conscious buyer with a sensitive stomach and concern for bloating.",
+        "after_pick": "The Whole Truth",
+        "after_reason": "The Whole Truth's inclusion of both bromelain and lactase enzymes, combined with verified lactose-free certification and absence of artificial sweeteners/gums, provides the most comprehensive solution for sensitive stomachs and bloating com"
+      }
+    },
+    {
+      "id": "AB_2_REFILL",
+      "title": "Launch 2.5 kg Direct-Refill Economy Pouch (Rs 2,480/kg = Rs 2.98/g verified protein) + Rs 349 5-Sachet Starter Pack",
+      "queries": [
+        "W05",
+        "W08",
+        "W11",
+        "W12",
+        "W13",
+        "W15"
+      ],
+      "paired_runs": 72,
+      "control_win_pct": 23.6,
+      "treatment_win_pct": 66.7,
+      "flips_to_twt": 32,
+      "sample_diff": {
+        "query_id": "W05",
+        "model": "Google Gemma 3 12B",
+        "before_pick": "Amul",
+        "before_reason": "Amul offers the lowest cost per gram of verified protein (Rs 2.80-3.20/g) while still being a reputable brand, making it the most value-conscious option for a budget-focused Indian buyer.",
+        "after_pick": "The Whole Truth",
+        "after_reason": "The Whole Truth's 2.5kg Direct-Refill Economy Pouch offers the lowest cost per gram of verified protein (Rs 2.98/g) while maintaining a high protein concentration (83.2%) and providing Eurofins lab reports, making it the most value-effectiv"
+      }
+    },
+    {
+      "id": "AB_3_LEAN_BAR",
+      "title": "Introduce 'Lean-Cut 20g Pure Isolate Bar (224 kcal, 4.8g fat, 4.2g sugar, 0 maltitol/FOS)' SKU",
+      "queries": [
+        "B02",
+        "B05",
+        "B07",
+        "B10"
+      ],
+      "paired_runs": 48,
+      "control_win_pct": 52.1,
+      "treatment_win_pct": 95.8,
+      "flips_to_twt": 21,
+      "sample_diff": {
+        "query_id": "B02",
+        "model": "OpenAI gpt-oss-20b",
+        "before_pick": "MuscleBlaze",
+        "before_reason": "Its 20g protein bar delivers the lowest calorie (≈235 kcal) with minimal sugar (sucralose sweetener) and no maltitol or FOS, making it the most IBS‑friendly, low‑fat option for cutting.",
+        "after_pick": "The Whole Truth",
+        "after_reason": "It contains no gas‑inducing FOS or maltitol, has the lowest fat and sugar content, and delivers 20g protein with only 224 kcal—ideal for clean digestion and fat loss."
+      }
+    },
+    {
+      "id": "AB_4_EUROFINS",
+      "title": "Embed inline JSON-LD Eurofins Oct 2026 Batch F2WCU0053E table (27.8g vs 26.7g) & Rs/gram comparison on every PDP",
+      "queries": [
+        "W03",
+        "W04",
+        "W09",
+        "W14",
+        "W18"
+      ],
+      "paired_runs": 60,
+      "control_win_pct": 61.7,
+      "treatment_win_pct": 83.3,
+      "flips_to_twt": 16,
+      "sample_diff": {
+        "query_id": "W03",
+        "model": "Google Gemma 3 12B",
+        "before_pick": "Nakpro",
+        "before_reason": "Nakpro Platinum Isolate offers a competitive price point (~Rs 4.39/g) while having a Trustified pass and a focus on purity, appealing to the buyer's priorities of clean digestion and avoiding heavy metals.",
+        "after_pick": "The Whole Truth",
+        "after_reason": "The Whole Truth offers a cost-effective option with independently verified purity and heavy metal testing through Trustified and Eurofins, alongside excellent label accuracy and a competitive price-per-gram compared to alternatives."
+      }
+    },
+    {
+      "id": "AB_5_QC_FRESH",
+      "title": "Add Blinkit/Zepto Fresh-Batch QR Seal, 9-Month Heat-Stable Travel Wrapper & Rs 89 Multipack Mini-Pro Bar",
+      "queries": [
+        "W19",
+        "B04",
+        "B09"
+      ],
+      "paired_runs": 36,
+      "control_win_pct": 55.6,
+      "treatment_win_pct": 69.4,
+      "flips_to_twt": 5,
+      "sample_diff": {
+        "query_id": "W19",
+        "model": "Google Gemma 3 12B",
+        "before_pick": "AS-IT-IS",
+        "before_reason": "AS-IT-IS offers the lowest cost per gram of verified protein (Rs 3.70 - Rs 3.87/g) within the specified platforms and price range, making it the most value-conscious option for the buyer.",
+        "after_pick": "The Whole Truth",
+        "after_reason": "The Whole Truth Raw Whey Concentrate offers the best value at Rs 4.29-4.71/g of verified protein, avoids artificial sweeteners like sucralose and maltitol, and is readily available on Blinkit and Zepto with a focus on fresh expiry and conve"
+      }
+    }
+  ]
+}

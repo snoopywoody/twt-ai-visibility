@@ -63,6 +63,8 @@ def test_web_bundle_and_no_em_dashes():
     assert len(parsed["l4"]["personas"]) == 8, "Expected 8 Colab L4 personas"
     assert sum(1 for q in parsed["questions"] if q.get("open_models")) == 6, "Expected 6 open-model verbatim query sets"
     assert len(parsed["sandbox_scenarios"]) == 5, "Expected 5 live sandbox scenarios"
+    assert parsed.get("ab_counterfactuals") and "A100-SXM4-80GB" in parsed["ab_counterfactuals"]["gpu_name"], "Missing A100 A/B counterfactuals"
+    assert len(parsed["ab_counterfactuals"]["experiments"]) == 5, "Expected 5 A100 A/B experiments"
 
     combined_markup = html + "\n" + app_js
     referenced_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_js))

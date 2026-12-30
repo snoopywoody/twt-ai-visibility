@@ -379,6 +379,22 @@ def main():
     ab_results = None
     if AB_PATH.exists():
         ab_results = json.loads(AB_PATH.read_text(encoding="utf-8"))
+        for ex in ab_results.get("experiments", []):
+            sd = ex.get("sample_diff") or {}
+            for rk in ("before_reason", "after_reason"):
+                val = sd.get(rk, "")
+                if len(val) >= 238 and not val.endswith((".", "!", "?", '"', "'")):
+                    sd[rk] = val.rstrip() + "..."
+            ex["lift_pts"] = round(ex["treatment_win_pct"] - ex["control_win_pct"], 1)
+        ab_results["experiments"].sort(key=lambda x: x["lift_pts"], reverse=True)
+        tot_pairs = sum(x["paired_runs"] for x in ab_results["experiments"])
+        tot_flips = sum(x["flips_to_twt"] for x in ab_results["experiments"])
+        c_wins = sum(round(x["paired_runs"] * x["control_win_pct"] / 100.0) for x in ab_results["experiments"])
+        t_wins = sum(round(x["paired_runs"] * x["treatment_win_pct"] / 100.0) for x in ab_results["experiments"])
+        ab_results["overall_paired_runs"] = tot_pairs
+        ab_results["overall_flips_to_twt"] = tot_flips
+        ab_results["overall_control_win_pct"] = round(100.0 * c_wins / max(1, tot_pairs), 1)
+        ab_results["overall_treatment_win_pct"] = round(100.0 * t_wins / max(1, tot_pairs), 1)
 
     l4 = {
         "gpu": "NVIDIA L4, 22 GB VRAM (Google Colab)",

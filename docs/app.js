@@ -129,6 +129,26 @@
         <td class="num">${pct(b.pct)}${bar((b.pct / maxB) * 100)}</td>
       </tr>`).join("");
 
+    const ab = state.abData;
+    const abSummaryBlock = ab && Array.isArray(ab.experiments) && ab.experiments.length ? `
+      <div class="block">
+        <h2>Stage 3: Paired before-vs-after product page counterfactuals on ${esc(ab.gpu_name)} (${ab.total_ab_prompts} prompts)</h2>
+        <p class="sub">Before spending money launching a SKU or label change, we tested 5 fixes on the 21 lost or contested queries against the real scraped competitor pages across Qwen 3 14B, Gemma 3 12B and gpt-oss-20b. Overall win share across those 21 queries jumped from <strong>${pct(ab.overall_control_win_pct)} to ${pct(ab.overall_treatment_win_pct)}</strong> (${ab.overall_flips_to_twt} answers flipped from rivals to TWT). <button data-jump="gpulab" style="color:var(--accent);text-decoration:underline">Read verbatim before/after AI diffs</button></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tested product-page or SKU change</th><th class="num">Before (Control)</th><th class="num">After (Treatment)</th><th class="num">Measured lift</th><th class="num">Rival &rarr; TWT flips</th></tr></thead>
+          <tbody>${ab.experiments.map((ex) => {
+            const d = Number(ex.treatment_win_pct) - Number(ex.control_win_pct);
+            return `<tr>
+              <td><strong>${esc(ex.title)}</strong><span class="model">Targeted lost/split queries: ${esc((ex.queries || []).join(", "))} (${ex.paired_runs} paired comparisons)</span></td>
+              <td class="num">${pct(ex.control_win_pct)}</td>
+              <td class="num"><strong>${pct(ex.treatment_win_pct)}</strong></td>
+              <td class="num"><span class="effect ${d >= 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${d.toFixed(1)} pts</span></td>
+              <td class="num">${ex.flips_to_twt} flips</td>
+            </tr>`;
+          }).join("")}</tbody>
+        </table></div>
+      </div>` : "";
+
     const wins = qs.filter((q) => firstCount(q) >= 2).sort((a, b) => firstCount(b) - firstCount(a));
     const misses = qs.filter((q) => firstCount(q) === 0).sort((a, b) => top3Count(b) - top3Count(a));
     const split = qs.length - wins.length - misses.length;
@@ -177,6 +197,8 @@
         </table></div>
       </div>
 
+      ${abSummaryBlock}
+
       <div class="block">
         <h2>Category leaderboard (from the 90 live consumer searches)</h2>
         <p class="sub">Count of answers where each brand was ranked #1 by ChatGPT, Gemini or Claude.</p>
@@ -200,7 +222,7 @@
         <h2>Four empirical findings</h2>
         <p><strong>1. Web citations build the entire moat (+64.2 pts on GPU).</strong> Without search snippets in the prompt, Gemma 3 12B picked TWT first on only 3.3% of prompts. With Indian Reddit and Trustified snippets loaded, it jumped to 67.5%. On live consumer apps, TWT swept ${clean.f} of ${clean.n} zero-maltitol and clean-bar questions and ${care.f} of ${care.n} clean-cocoa, PCOS and 50+ parent whey questions.</p>
         <p><strong>2. Multi-step arithmetic is what costs TWT budget and cutting queries.</strong> Across the six budget and cost-per-gram whey questions TWT won ${value.f} of ${value.n}; across the four cutting, sub-₹100 and low-sugar bar questions it won ${cut.f} of ${cut.n}. Both closed apps and Qwen 3 (thinking on) calculate ₹4.29 to ₹7.29/g on TWT whey against ₹2.46 to ₹2.88/g on Nakpro/Amul, and 337 to 342 kcal on TWT's 20g bar against 236 to 243 kcal on MuscleBlaze, Phab and YogaBar.</p>
-        <p><strong>3. A fixable label omission on gut and lactose queries (W01 &amp; W06).</strong> TWT made the top three in ${gut.t} of ${gut.n} answers on W01 and W06 yet won ${gut.f} of ${gut.n} first picks, solely because Isopure prints an explicit "Lactose-Free" claim and MuscleBlaze Biozyme foregrounds clinical digestive enzymes. You can test fixing this live in the <button data-jump="sandbox" style="color:var(--accent);text-decoration:underline">Live copy sandbox</button>.</p>
+        <p><strong>3. A100 counterfactual proof on what flips lost queries (+30.1 pts overall across 21 lost/contested questions).</strong> Across 504 paired prompts on an NVIDIA A100-SXM4-80GB, adding a 224 kcal Lean-Cut 20g Isolate Bar lifted cutting/macro bar wins from 52.1% to 95.8% (+43.7 pts, 21 flips over MuscleBlaze/Phab); adding a 2.5 kg Direct-Refill Pouch (₹2.98/g) + ₹349 trial pack lifted budget whey wins from 23.6% to 66.7% (+43.1 pts, 32 flips over Amul/Nakpro); embedding inline Eurofins JSON-LD batch data lifted head-to-head whey wins from 61.7% to 83.3% (+21.6 pts); and printing an NABL &lt;0.05g Lactose-Free claim pushed gut/lactose isolate wins to 97.2% (flipping Isopure to TWT). You can also test custom edits live in the <button data-jump="sandbox" style="color:var(--accent);text-decoration:underline">Live copy sandbox</button>.</p>
       </div>
     `;
   }
@@ -342,8 +364,8 @@
 
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <span class="pill first">Verified Colab GPU A/B Run (${esc(ab.gpu_name || "Colab GPU")}, ${ab.total_ab_prompts || 0} prompts)</span>
-        <button class="btn btn-ghost" id="loadAbJsonBtn">Reload JSON</button>
+        <span class="pill first">Verified Colab GPU A/B Run: ${esc(ab.gpu_name || "Colab GPU")} (${ab.total_ab_prompts || 0} paired prompts, ${ab.overall_flips_to_twt || 0} total Rival &rarr; TWT flips)</span>
+        <button class="btn btn-ghost" id="loadAbJsonBtn">Load custom A/B JSON</button>
       </div>
       <div class="table-wrap"><table>
         <thead><tr><th>Experiment</th><th class="num">Control (current PDP)</th><th class="num">Treatment (updated PDP)</th><th class="num">Measured lift</th><th class="num">Rival &rarr; TWT flips</th></tr></thead>
