@@ -2,36 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Whole Truth: AI search audit and GPU wind-tunnel</title>
-  <meta name="description" content="90 live searches on ChatGPT, Gemini and Claude paired with 4,440 controlled NVIDIA L4 GPU runs, causal source ablation, and a live product-copy A/B tester for The Whole Truth Foods." />
-  <link rel="stylesheet" href="./styles.css?v=16" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Whole Truth: AI Search &amp; GPU Lab</title>
+  <meta name="description" content="90 live searches on ChatGPT, Gemini and Claude paired with 4,944 NVIDIA L4 and A100-80GB GPU runs for The Whole Truth Foods." />
+  <link rel="stylesheet" href="./styles.css?v=17" />
 </head>
 <body>
-  <header class="masthead">
-    <div class="wrap masthead-row">
-      <a href="#" class="title" id="homeLink">The Whole Truth <span>in AI search</span></a>
-      <p class="byline">90 live consumer searches + 4,944 Colab L4 &amp; A100-80GB GPU runs, by Mitesh (Dec 2026)</p>
-    </div>
-    <div class="wrap nav-row">
-      <nav class="tabs" id="tabs" role="tablist">
-        <button class="tab is-on" data-view="summary" role="tab">Summary</button>
-        <button class="tab" data-view="questions" role="tab">The 30 questions</button>
-        <button class="tab" data-view="gpulab" role="tab">GPU lab &amp; personas</button>
-        <button class="tab" data-view="sources" role="tab">Sources</button>
-        <button class="tab" data-view="sandbox" role="tab">Live copy sandbox</button>
-        <button class="tab" data-view="drift" role="tab">Weekly drift</button>
-        <span class="tab-line" id="tabLine" aria-hidden="true"></span>
+  <!-- iOS FROSTED-GLASS STICKY NAVIGATION BAR -->
+  <header class="ios-navbar">
+    <div class="ios-navbar-inner">
+      <a href="#" class="ios-brand" id="homeLink">
+        <span class="ios-app-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9 12.5l2 2 4.5-4.5"></path>
+          </svg>
+        </span>
+        <span class="ios-brand-copy">
+          <span class="ios-brand-title">The Whole Truth</span>
+          <span class="ios-brand-sub">AI Search &amp; GPU Lab</span>
+        </span>
+      </a>
+
+      <!-- iOS UISegmentedControl WITH FLOATING SPRING CAPSULE -->
+      <nav class="ios-segmented" id="tabs" role="tablist" aria-label="Views">
+        <span class="seg-glider" id="navGlider" aria-hidden="true"></span>
+        <button class="seg-btn is-on" data-view="summary" role="tab" aria-selected="true">Summary</button>
+        <button class="seg-btn" data-view="questions" role="tab" aria-selected="false">30 Questions</button>
+        <button class="seg-btn" data-view="gpulab" role="tab" aria-selected="false">GPU Lab</button>
+        <button class="seg-btn" data-view="sources" role="tab" aria-selected="false">Sources</button>
+        <button class="seg-btn" data-view="sandbox" role="tab" aria-selected="false">Sandbox</button>
+        <button class="seg-btn" data-view="drift" role="tab" aria-selected="false">Drift</button>
       </nav>
-      <div class="scope" id="scope" role="group" aria-label="Product filter">
-        <button class="is-on" data-cat="all">All</button>
-        <button data-cat="whey">Whey</button>
-        <button data-cat="bars">Bars</button>
+
+      <div class="ios-nav-right">
+        <div class="ios-segmented ios-segmented-sm" id="scope" role="group" aria-label="Category filter">
+          <span class="seg-glider" id="catGlider" aria-hidden="true"></span>
+          <button class="seg-btn is-on" data-cat="all">All</button>
+          <button class="seg-btn" data-cat="whey">Whey</button>
+          <button class="seg-btn" data-cat="bars">Bars</button>
+        </div>
+
+        <button class="ios-icon-btn" id="printMemoBtn" title="Print or Save PDF Brief" aria-label="Print or Save PDF Brief">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V2h12v7"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap" id="app">
+  <!-- PRE-MOUNTED STAGE FOR <1MS iOS VIEW TRANSITIONS -->
+  <main class="ios-stage" id="app">
     <section class="view is-on" id="view-summary" data-view="summary"></section>
     <section class="view" id="view-questions" data-view="questions"></section>
     <section class="view" id="view-gpulab" data-view="gpulab"></section>
@@ -42,13 +66,19 @@
 
   <input type="file" id="abFileInput" accept=".json,application/json" hidden />
 
-  <footer class="wrap foot">
-    <p>Field audit &amp; A100-80GB counterfactuals captured 30 Dec 2026; L4 diagnostic run captured 29 Dec 2026; automated Gemini drift runs Mondays at 09:00 IST.</p>
-    <p><button id="printMemoBtn" style="color:var(--accent);text-decoration:underline;margin-right:14px">Print / Save PDF brief</button><a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">Code, Colab notebooks and raw JSON on GitHub</a></p>
+  <footer class="ios-footer">
+    <div class="ios-footer-inner">
+      <span>Prepared by <strong>Mitesh</strong> &middot; 90 live consumer searches + 4,944 Colab L4 &amp; A100-80GB GPU runs (Dec 2026)</span>
+      <span>
+        <button class="ios-link-btn" id="printMemoFooterBtn">Save PDF</button>
+        &middot;
+        <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">GitHub Repository &nearr;</a>
+      </span>
+    </div>
   </footer>
 
-  <script src="./data/twt_seed_bundle.js?v=16"></script>
-  <script src="./data/twt_weekly_drift.js?v=16"></script>
-  <script src="./app.js?v=16"></script>
+  <script src="./data/twt_seed_bundle.js?v=17"></script>
+  <script src="./data/twt_weekly_drift.js?v=17"></script>
+  <script src="./app.js?v=17"></script>
 </body>
 </html>
