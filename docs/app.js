@@ -613,12 +613,28 @@
     const sc = scenarios.find((x) => x.id === state.sandboxId) || scenarios[0];
     const savedKey = sessionStorage.getItem(KEY_STORAGE) || "";
     const res = state.sandboxResult;
+    const abMap = { W06: "AB_1_LACTOSE", W01: "AB_1_LACTOSE", W12: "AB_2_REFILL", B02: "AB_3_LEAN_BAR", W14: "AB_4_EUROFINS" };
+    const preAb = ((state.abData && state.abData.experiments) || []).find((x) => x.id === abMap[sc.id]);
+    const preLift = preAb ? (Number(preAb.treatment_win_pct) - Number(preAb.control_win_pct)).toFixed(1) : null;
 
     return `
       <h1>Live product-copy &amp; SKU A/B sandbox</h1>
-      <p class="lede">Test whether editing The Whole Truth's product page or introducing a new pack size actually flips an AI assistant's ranking against the real Dec 2026 competitor evidence from our audit. Runs 3 paired Control vs. Treatment evaluations live in your browser via <code>gemini-2.5-flash</code>.</p>
+      <p class="lede">Every scenario below shows its pre-computed <strong>NVIDIA A100-SXM4-80GB</strong> paired GPU benchmark out of the box (no API key required). To test your own custom product copy or pricing live during a demo, edit the Treatment box, paste a free Google AI Studio key, and run 3x paired <code>gemini-2.5-flash</code> evaluations in your browser.</p>
 
-      <div class="paper-box" style="margin-top:24px">
+      ${preAb ? `
+        <div class="paper-box" style="margin-top:20px;border-left:3px solid var(--accent)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <h3>Pre-computed NVIDIA A100-80GB benchmark for this cluster (${esc(preAb.id)})</h3>
+            <span class="pill first">Before ${pct(preAb.control_win_pct)} &rarr; After ${pct(preAb.treatment_win_pct)} (+${preLift} pts, ${preAb.flips_to_twt} flips)</span>
+          </div>
+          ${preAb.sample_diff ? `
+            <p class="small" style="margin-top:8px;color:var(--ink-2)"><strong>Before (${esc(preAb.sample_diff.model)} picked ${esc(preAb.sample_diff.before_pick)} on ${esc(preAb.sample_diff.query_id)}):</strong> ${esc(preAb.sample_diff.before_reason)}</p>
+            <p class="small" style="margin-top:5px;color:var(--accent)"><strong>After (${esc(preAb.sample_diff.model)} flipped to ${esc(preAb.sample_diff.after_pick)}):</strong> ${esc(preAb.sample_diff.after_reason)}</p>
+          ` : ""}
+        </div>
+      ` : ""}
+
+      <div class="paper-box" style="margin-top:18px">
         <div class="two-col" style="gap:20px">
           <div>
             <label class="field-label" for="sandboxScenarioSelect">1. Pick a lost or contested audit question</label>
@@ -697,6 +713,32 @@
   }
 
   // ---------- 6. Weekly Drift ----------
+  function renderDriftSvg(snaps) {
+    if (!snaps || snaps.length < 2) return "";
+    const W = 760, H = 190, padL = 44, padR = 24, padT = 18, padB = 34;
+    const xAt = (i) => padL + (i / (snaps.length - 1)) * (W - padL - padR);
+    const yAt = (p) => padT + (1 - Math.max(0, Math.min(100, p)) / 100) * (H - padT - padB);
+    const ptsAll = snaps.map((s, i) => `${xAt(i).toFixed(1)},${yAt(s.first_all.pct).toFixed(1)}`).join(" ");
+    const ptsTop3 = snaps.map((s, i) => `${xAt(i).toFixed(1)},${yAt(s.top3_all.pct).toFixed(1)}`).join(" ");
+    return `
+      <div class="paper-box" style="margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:10px">
+          <strong style="font-size:14px">Share trajectory across recorded snapshots</strong>
+          <span class="small"><span style="color:var(--accent);font-weight:600">Solid: #1 first pick</span> &middot; <span style="color:var(--mid);font-weight:600">Dashed: Top-3 shortlist</span></span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+          ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#e3e1da" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 4}" text-anchor="end" font-size="11" fill="#8a8983">${g}%</text>`).join("")}
+          <polyline fill="none" stroke="#b98a1d" stroke-width="2" stroke-dasharray="5,4" points="${ptsTop3}"/>
+          <polyline fill="none" stroke="#1e5b45" stroke-width="2.6" points="${ptsAll}"/>
+          ${snaps.map((s, i) => `
+            <circle cx="${xAt(i)}" cy="${yAt(s.top3_all.pct)}" r="3.8" fill="#b98a1d"/>
+            <circle cx="${xAt(i)}" cy="${yAt(s.first_all.pct)}" r="4.4" fill="#1e5b45"/>
+            <text x="${xAt(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#55544f">${esc(s.date)}</text>
+          `).join("")}
+        </svg>
+      </div>`;
+  }
+
   function viewDrift() {
     const snaps = DRIFT.snapshots || [];
     const latest = snaps[snaps.length - 1];
@@ -742,6 +784,7 @@
       <div class="block">
         <h2>Recorded weekly snapshots</h2>
         <p class="sub">Initialized with our verified 30 Dec 2026 Google-Search-grounded Gemini baseline. Each automated Monday run appends a new row below with zero synthetic backfill.</p>
+        ${renderDriftSvg(snaps)}
         <div class="table-wrap"><table>
           <thead>
             <tr>
@@ -825,6 +868,8 @@
     });
 
     document.getElementById("homeLink").addEventListener("click", (e) => { e.preventDefault(); show("summary"); });
+    const printBtn = document.getElementById("printMemoBtn");
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
 
     document.getElementById("scope").addEventListener("click", (e) => {
       const b = e.target.closest("button[data-cat]");

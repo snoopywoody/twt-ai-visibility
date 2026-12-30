@@ -41,5 +41,6 @@ jobs:
             echo "No drift changes to commit."
           else
             git commit -m "chore(drift): append weekly Gemini search visibility snapshot"
+            git pull --rebase origin main
             git push origin main
           fi

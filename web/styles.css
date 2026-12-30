@@ -447,3 +447,12 @@ tr.me .bar i, .bar.on i { background: var(--accent); }
   .view.is-on { animation: none; }
   .tab-line { transition: none; }
 }
+
+@media print {
+  body { background: #fff; font-size: 13px; }
+  .masthead { position: static; border-bottom: 1px solid #ccc; }
+  .nav-row, #printMemoBtn { display: none !important; }
+  main { padding-top: 18px; padding-bottom: 18px; }
+  .block { margin-top: 24px; break-inside: avoid; }
+  .reply, .paper-box, .diff-card { break-inside: avoid; }
+}

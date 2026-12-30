@@ -99,11 +99,15 @@ def query_gemini_once(api_key: str, query_text: str, use_grounding: bool = True)
             return parsed, use_grounding
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="ignore")
-            if e.code == 429 and attempt < 3:
-                wait_s = 22 * (attempt + 1)
-                print(f"    Rate limit (429), sleeping {wait_s}s...")
-                time.sleep(wait_s)
-                continue
+            if e.code == 429:
+                if attempt < 2:
+                    wait_s = 25 * (attempt + 1)
+                    print(f"    Rate limit (429), sleeping {wait_s}s...")
+                    time.sleep(wait_s)
+                    continue
+                if use_grounding:
+                    print("    Search-grounding quota hit (429); falling back to standard Gemini JSON call...")
+                    return query_gemini_once(api_key, query_text, use_grounding=False)
             if use_grounding and e.code in (400, 403):
                 return query_gemini_once(api_key, query_text, use_grounding=False)
             raise RuntimeError(f"HTTP {e.code}: {err_body[:220]}") from e
@@ -140,7 +144,7 @@ def main():
             rec = {"query_id": qid, "winner": r1, "twt_rank": twt_rank}
             q_trials.append(rec)
             all_trials.append(rec)
-            time.sleep(5.0)
+            time.sleep(6.5)
 
         winners = Counter(t["winner"] for t in q_trials)
         modal_winner = winners.most_common(1)[0][0]
