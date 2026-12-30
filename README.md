@@ -1,32 +1,31 @@
-# The Whole Truth Foods — AI Search Visibility (GEO) & GPU Causal Wind-Tunnel
+# The Whole Truth and AI search
 
-**Live Interactive Report:** [https://snoopywoody.github.io/twt-ai-visibility/](https://snoopywoody.github.io/twt-ai-visibility/)  
-**Author:** Mitesh &middot; **Dual-Layer Empirical Dataset (Zero Placeholders):**
-1. **90 Live Mainstream Consumer AI Web-Search Audits** (`30` Indian Buyer Queries &times; `3` Platforms: **ChatGPT Thinking**, **Google Gemini Neon Medium**, and **Anthropic Claude Sonnet 5.6 Medium**)
-2. **4,440 Controlled Google Colab `NVIDIA L4 (22.0 GB Ada Lovelace)` GPU Runs** (`openai/gpt-oss-20b`, `Qwen/Qwen3-14B-AWQ` Fast vs. Deep `<think>`, and `RedHatAI/gemma-3-12b-it-quantized.w4a16` Leave-One-Out Citation Ablations)
+Live report: https://snoopywoody.github.io/twt-ai-visibility/
 
----
+I asked ChatGPT, Gemini and Claude 30 questions that Indian buyers ask about whey protein and protein bars (20 on whey, 10 on bars), with web search turned on in all three apps. Each question was asked once per app on 30 December 2026, for 90 answers in total.
 
-## Key Empirical Findings
+To see why the answers come out the way they do, I also ran 4,440 controlled prompts on open models using an NVIDIA L4 (22 GB) GPU on Google Colab, varying which sources were in the prompt and whether reasoning was turned on.
 
-1. **Mainstream Consumer AI Share (`35.6%` #1 Win &middot; `76.7%` Top-3 Shortlist Across 90 Live Searches):**
-   * **ChatGPT (`Thinking • Live Web Search`):** **`40.0%`** #1 win (`12/30` — `35.0%` Whey, `50.0%` Bars &middot; `83.3%` Top-3)
-   * **Google Gemini (`Neon Medium • Google India Search`):** **`36.7%`** #1 win (`11/30` — `35.0%` Whey, `40.0%` Bars &middot; `70.0%` Top-3)
-   * **Claude (`Claude Sonnet 5.6 Medium • Live Web Search`):** **`30.0%`** #1 win (`9/30` — `25.0%` Whey, `40.0%` Bars &middot; `76.7%` Top-3)
-   * *The Whole Truth* ranks **#1 overall in India** (ahead of **Nakpro `14.4%`**, **MuscleBlaze `11.1%`**, **RiteBite Max Protein `7.8%`**, and **Phab `6.7%`**), sweeping `12/12` zero-maltitol & clean-bar queries (`B01, B03, B06, B08`) and `9/9` clean cocoa, PCOS & 50+ senior whey queries (`W07, W17, W20`).
+## Main takeaways
 
-2. **Why Fast RAG Overestimates Share — And How L4 Deep-Thinking (`42.3%`) Predicted Real Consumer Thinking Models (`35.6%`):**
-   * On `NVIDIA L4`, cold parametric memory recalls TWT only **`3.3%`** of the time; adding live `r/Fitness_India` and *Trustified* citations boosts fast single-pass RAG to **`78.3%–90.6%`**.
-   * However, toggling **Deep Thinking (`High Effort`, ~618 tokens)** on `Qwen 3 14B` drops TWT from **`90.6%` &rarr; `42.3%`**—closely predicting real consumer Thinking apps (**`35.6%`**)—because multi-step unit math penalizes TWT’s Dec 2026 whey prices (`₹3,428–₹6,400/kg` = `₹4.29–₹7.29/g` vs. **Nakpro `₹2.46–₹2.88/g`** & **Amul `₹2.80/g`**, resulting in **`0/18` wins** on budget/value whey) and `336.6–342 kcal` 67g Double Cocoa Pro bar density (resulting in **`0/12` wins** on cutting/low-sugar bars vs. `235–243 kcal` **MuscleBlaze / Phab / YogaBar**).
+1. **The Whole Truth came first more often than any other brand (32 of 90 answers, 35.6%), and made the top three in 69 of 90 (76.7%).**
+   - ChatGPT (Thinking mode, web search on): 12 of 30 first picks (40.0%), 25 of 30 in the top three.
+   - Gemini (Gemini Neon, medium effort, web search on): 11 of 30 first picks (36.7%), 21 of 30 in the top three.
+   - Claude (Claude Sonnet 5.6, medium effort, web search on): 9 of 30 first picks (30.0%), 23 of 30 in the top three.
+   - Next most frequent first picks across all 90 answers: Nakpro (13), MuscleBlaze (10), RiteBite Max Protein (7) and Phab (6).
 
-3. **Hidden Quick-Win Uncovered in Verbatim Consumer Replies (`W01` & `W06`):**
-   * TWT achieved **`6/6` Top-3 shortlists but `0/6` #1 wins** on sensitive-stomach (`W01`) and lactose-intolerance (`W06`) prompts solely because **Isopure** prints an explicit front-label *"Lactose-Free"* claim and **MuscleBlaze Biozyme** foregrounds clinical digestive enzymes, whereas TWT’s `99.4% WPI + 0.6% bromelain` isolate lacks an NABL `<0.1g lactose-free` front-of-PDP certification.
+2. **It wins on clean ingredients and loses on price per gram and calories.**
+   - On the four bar questions about maltitol, palm oil, stomach cramps and healthiest ingredients (B01, B03, B06, B08), TWT was picked first in 12 of 12 answers. On cocoa taste, PCOS and parents over 50 (W07, W17, W20), it won 9 of 9.
+   - On the six whey questions about strict budgets, cost per gram or beginners (W05, W08, W11, W12, W13, W15), it won 0 of 18. On fat-loss, under-Rs 100, wafer macros and low-sugar bars (B02, B04, B07, B10), it won 0 of 12.
+   - The Colab L4 run showed the same mechanism: with reasoning off, Qwen 3 14B picked TWT first 90.6% of the time; with reasoning on, it dropped to 42.3% once it calculated cost per gram and calories.
 
----
+3. **A simple label gap showed up on sensitive-stomach and lactose questions (W01 and W06).**
+   - TWT made the top three in all 6 answers across W01 and W06, yet won 0 of 6 first picks because Isopure prints an explicit "lactose-free" claim on the front label and MuscleBlaze Biozyme leads with digestive enzymes.
 
-## Repository Architecture
+## Files in this repo
 
-* [`docs/`](./docs/) & [`web/`](./web/) — Zero-dependency, `<15ms` Apple-inspired interactive frontend with `<1ms` pre-mounted tab switching, sliding capsule gliders, all **90 verbatim consumer AI replies & clickable cited URLs**, and a 120fps counterfactual growth simulator.
-* [`data/twt_live_consumer_apps.json`](./data/twt_live_consumer_apps.json) — Archived raw JSON of all **90 live consumer AI web-search audits** (`W01–W20` + `B01–B10` across ChatGPT Thinking, Gemini Neon Medium, and Claude Sonnet 5.6 Medium).
-* [`data/twt_live_l4_raw.json`](./data/twt_live_l4_raw.json) — Archived raw JSON telemetry exported directly from the **4,440-simulation** Google Colab `NVIDIA L4` run.
-* [`colab/TWT_GEO_G4_WindTunnel_OptionA.ipynb`](./colab/TWT_GEO_G4_WindTunnel_OptionA.ipynb) — Turnkey 2-cell Google Colab GPU pipeline (`vLLM` with automatic prefix caching and 3-tier hardware auto-scaling across `G4 96GB`, `A100`, `L4 24GB`, and `T4 15GB`).
+- `web/` and `docs/`: Static HTML, CSS and JS for the report (served from `docs/` on GitHub Pages, no build step).
+- `data/twt_live_consumer_apps.json`: All 90 answers, rankings and cited URLs from ChatGPT, Gemini and Claude.
+- `data/twt_live_l4_raw.json`: Raw output from the 4,440-prompt Google Colab NVIDIA L4 run.
+- `scripts/build_live_bundle.py`: Builds `web/data/twt_seed_bundle.js` directly from the raw data files.
+- `colab/TWT_GEO_G4_WindTunnel_OptionA.ipynb`: The 2-cell Colab notebook used for the GPU experiments.

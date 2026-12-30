@@ -3,113 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Whole Truth — AI Visibility Intelligence</title>
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <title>The Whole Truth: what AI assistants recommend</title>
+  <meta name="description" content="I asked ChatGPT, Gemini and Claude 30 questions Indian buyers ask about whey and protein bars, and tracked how often they recommend The Whole Truth." />
+  <link rel="stylesheet" href="./styles.css?v=13" />
 </head>
 <body>
-  <!-- APPLE FROSTED-GLASS GLOBAL NAVIGATION -->
-  <header class="apple-nav">
-    <div class="apple-nav-inner">
-      <a href="#" class="apple-brand" id="brandHomeLink">
-        <span class="apple-brand-mark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7v5l3 3"></path>
-          </svg>
-        </span>
-        <span class="apple-brand-text">
-          <span class="brand-primary">The Whole Truth</span>
-          <span class="brand-sub">AI Visibility</span>
-        </span>
-      </a>
-
-      <!-- SLIDING CAPSULE SEGMENTED NAVIGATION -->
-      <nav class="seg-capsule" id="mainNavTabs" role="tablist" aria-label="Primary Views">
-        <span class="seg-glider" id="navGlider" aria-hidden="true"></span>
-        <button class="seg-item active" role="tab" aria-selected="true" data-view="overview">Overview</button>
-        <button class="seg-item" role="tab" aria-selected="false" data-view="drivers">Evidence</button>
-        <button class="seg-item" role="tab" aria-selected="false" data-view="answers">AI Replies</button>
-        <button class="seg-item" role="tab" aria-selected="false" data-view="simulator">Growth Plan</button>
-        <button class="seg-item" role="tab" aria-selected="false" data-view="engine">GPU Engine</button>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a href="#" class="title" id="homeLink">The Whole Truth <span>and AI search</span></a>
+      <p class="byline">An outside-in audit by Mitesh, December 2026</p>
+    </div>
+    <div class="wrap nav-row">
+      <nav class="tabs" id="tabs" role="tablist">
+        <button class="tab is-on" data-view="summary" role="tab">Summary</button>
+        <button class="tab" data-view="questions" role="tab">The 30 questions</button>
+        <button class="tab" data-view="sources" role="tab">Sources</button>
+        <button class="tab" data-view="fixes" role="tab">What to fix</button>
+        <button class="tab" data-view="method" role="tab">How I did it</button>
+        <span class="tab-line" id="tabLine" aria-hidden="true"></span>
       </nav>
-
-      <div class="apple-nav-actions">
-        <div class="seg-capsule seg-compact" id="categorySwitcher" role="tablist" aria-label="Product Scope">
-          <span class="seg-glider" id="catGlider" aria-hidden="true"></span>
-          <button class="seg-item active" data-cat="all">All</button>
-          <button class="seg-item" data-cat="whey">Whey</button>
-          <button class="seg-item" data-cat="bars">Bars</button>
-        </div>
-
-        <button class="apple-btn-blue" id="exportMemoBtn" title="Download Executive Summary (.md)">
-          <span>Export</span>
-        </button>
+      <div class="scope" id="scope" role="group" aria-label="Product filter">
+        <button class="is-on" data-cat="all">All</button>
+        <button data-cat="whey">Whey</button>
+        <button data-cat="bars">Bars</button>
       </div>
     </div>
   </header>
 
-  <!-- PRE-MOUNTED MULTI-PANEL STAGE FOR <1MS TAB SWITCHING -->
-  <main class="apple-stage" id="appRoot">
-    <section class="view-panel is-active" id="panel-overview" data-panel="overview"></section>
-    <section class="view-panel" id="panel-drivers" data-panel="drivers"></section>
-    <section class="view-panel" id="panel-answers" data-panel="answers"></section>
-    <section class="view-panel" id="panel-simulator" data-panel="simulator"></section>
-    <section class="view-panel" id="panel-engine" data-panel="engine"></section>
+  <main class="wrap" id="app">
+    <section class="view is-on" id="view-summary" data-view="summary"></section>
+    <section class="view" id="view-questions" data-view="questions"></section>
+    <section class="view" id="view-sources" data-view="sources"></section>
+    <section class="view" id="view-fixes" data-view="fixes"></section>
+    <section class="view" id="view-method" data-view="method"></section>
   </main>
 
-  <footer class="apple-footer">
-    <div class="apple-footer-inner">
-      <span>Outside-in AI Search Audit prepared for <strong>The Whole Truth Foods</strong> by Mitesh &middot; Dec 2026</span>
-      <span>90 Live Consumer AI Searches (ChatGPT, Gemini, Claude) + 4,440 Colab NVIDIA L4 GPU Runs &middot; <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">GitHub &nearr;</a></span>
-    </div>
+  <footer class="wrap foot">
+    <p>Answers were collected on 30 December 2026. AI answers change week to week, so treat this as a snapshot.</p>
+    <p><a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">Code and raw data on GitHub</a></p>
   </footer>
 
-  <!-- APPLE SHEET MODAL FOR LIVE AI BATCH IMPORT -->
-  <div class="sheet-backdrop hidden" id="importerModal">
-    <div class="apple-sheet" role="dialog" aria-modal="true">
-      <div class="sheet-header">
-        <div>
-          <span class="apple-eyebrow">Zero-Cost Live Importer</span>
-          <h3 class="sheet-title">Import Live AI Responses</h3>
-        </div>
-        <button class="circle-close" id="closeImporterBtn" aria-label="Close">&times;</button>
-      </div>
-
-      <div class="sheet-body">
-        <p class="sheet-copy">
-          Copy a 10-question prompt batch below into <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, or <strong>Claude</strong> (with Web Search enabled), then paste the JSON array it returns.
-        </p>
-
-        <div class="pill-actions">
-          <button class="apple-pill-btn" data-copy-batch="1">Copy Batch 1 &middot; Whey Digestion</button>
-          <button class="apple-pill-btn" data-copy-batch="2">Copy Batch 2 &middot; Whey Value</button>
-          <button class="apple-pill-btn" data-copy-batch="3">Copy Batch 3 &middot; Protein Bars</button>
-          <span class="copy-badge" id="batchCopyToast"></span>
-        </div>
-
-        <label class="apple-label" for="importPlatformSelect">AI Assistant</label>
-        <select id="importPlatformSelect" class="apple-input">
-          <option value="chatgpt">ChatGPT (Live Web Search)</option>
-          <option value="gemini">Google Gemini (Live Search)</option>
-          <option value="claude">Claude (Live Web Search)</option>
-        </select>
-
-        <label class="apple-label" for="importJsonTextarea">JSON Response Array</label>
-        <textarea id="importJsonTextarea" rows="5" class="apple-textarea" placeholder='[{"query_id":"W01","rank_1_brand":"The Whole Truth","top_3_brands":["The Whole Truth","MuscleBlaze","Naturaltein"],"twt_rank":1}]'></textarea>
-        <div class="sheet-feedback" id="importFeedback"></div>
-      </div>
-
-      <div class="sheet-footer">
-        <button class="apple-btn-subtle" id="resetDefaultDataBtn">Reset Defaults</button>
-        <button class="apple-btn-blue" id="applyImportBtn">Apply to Report</button>
-      </div>
-    </div>
-  </div>
-
-  <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
-  <div class="apple-toast hidden" id="globalToast"></div>
-
-  <script src="./data/twt_seed_bundle.js?v=12"></script>
-  <script src="./app.js?v=12"></script>
+  <script src="./data/twt_seed_bundle.js?v=13"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 </html>
