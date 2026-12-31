@@ -10,13 +10,14 @@ from pathlib import Path
 ROOT = Path(r"C:\Users\Mitesh\.gemini\antigravity\scratch\twt-geo-intelligence")
 NB_MAIN = ROOT / "colab" / "TWT_GEO_G4_WindTunnel_OptionA.ipynb"
 NB_AB = ROOT / "colab" / "TWT_Before_After_AB_Counterfactual.ipynb"
+NB_DEEP = ROOT / "colab" / "TWT_Deep_Insights_GPU_Suite.ipynb"
 DRIFT_SCRIPT = ROOT / "scripts" / "run_weekly_drift.py"
 WORKFLOW_YML = ROOT / ".github" / "workflows" / "weekly_gemini_drift.yml"
 WEB_DIR = ROOT / "web"
 
 
 def test_notebooks_and_scripts_ast():
-    for nb_path in (NB_MAIN, NB_AB):
+    for nb_path in (NB_MAIN, NB_AB, NB_DEEP):
         assert nb_path.exists(), f"Missing notebook: {nb_path}"
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
         assert nb["nbformat"] == 4, f"Invalid nbformat in {nb_path.name}"
@@ -39,11 +40,13 @@ def test_web_bundle_and_no_em_dashes():
     app_js = (WEB_DIR / "app.js").read_text(encoding="utf-8")
     seed_js = (WEB_DIR / "data" / "twt_seed_bundle.js").read_text(encoding="utf-8")
     drift_js = (WEB_DIR / "data" / "twt_weekly_drift.js").read_text(encoding="utf-8")
+    deep_js = (WEB_DIR / "data" / "twt_deep_insights.js").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     assert len(css) > 3000, "CSS unexpectedly short"
     assert "window.TWT_DATA" in seed_js, "Missing window.TWT_DATA"
     assert "window.TWT_DRIFT" in drift_js, "Missing window.TWT_DRIFT"
+    assert "window.TWT_DEEP" in deep_js, "Missing window.TWT_DEEP"
 
     for fname, content in [
         ("web/index.html", html),
@@ -51,6 +54,7 @@ def test_web_bundle_and_no_em_dashes():
         ("web/app.js", app_js),
         ("web/data/twt_seed_bundle.js", seed_js),
         ("web/data/twt_weekly_drift.js", drift_js),
+        ("web/data/twt_deep_insights.js", deep_js),
         ("README.md", readme),
     ]:
         assert "\u2014" not in content, f"Em dash found in {fname}"
@@ -65,6 +69,18 @@ def test_web_bundle_and_no_em_dashes():
     assert len(parsed["sandbox_scenarios"]) == 5, "Expected 5 live sandbox scenarios"
     assert parsed.get("ab_counterfactuals") and "A100-SXM4-80GB" in parsed["ab_counterfactuals"]["gpu_name"], "Missing A100 A/B counterfactuals"
     assert len(parsed["ab_counterfactuals"]["experiments"]) == 5, "Expected 5 A100 A/B experiments"
+
+    deep_parsed = json.loads(deep_js.split("window.TWT_DEEP = ", 1)[1].rstrip(";\n"))
+    assert len(deep_parsed["pack_vision"]["matchups"]) == 6, "Expected 6 multimodal pack vision matchups"
+    assert len(deep_parsed["forensics"]["cases"]) == 8, "Expected 8 forensic cases"
+    assert len(deep_parsed["tipping"]["whey_curve"]) == 10, "Expected 10 whey price steps"
+    assert len(deep_parsed["tipping"]["bar_curve"]) == 9, "Expected 9 bar calorie steps"
+    assert len(deep_parsed["pushback"]["dialogues"]) == 16, "Expected 16 3-turn pushback dialogues"
+    for m in deep_parsed["pack_vision"]["matchups"]:
+        for rel in (m["twt_img"], m["rival_img"]):
+            clean_rel = rel.lstrip("./")
+            assert (WEB_DIR / clean_rel).exists(), f"Missing web pack image: {clean_rel}"
+            assert (ROOT / "docs" / clean_rel).exists(), f"Missing docs pack image: {clean_rel}"
 
     combined_markup = html + "\n" + app_js
     referenced_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_js))
@@ -86,7 +102,7 @@ def test_http_serving():
         port = httpd.server_address[1]
         t = threading.Thread(target=httpd.serve_forever, daemon=True)
         t.start()
-        for route in ("/index.html", "/styles.css", "/data/twt_seed_bundle.js", "/data/twt_weekly_drift.js", "/app.js"):
+        for route in ("/index.html", "/styles.css", "/data/twt_seed_bundle.js", "/data/twt_weekly_drift.js", "/data/twt_deep_insights.js", "/app.js"):
             with urllib.request.urlopen(f"http://127.0.0.1:{port}{route}", timeout=5) as resp:
                 body = resp.read()
                 assert resp.status == 200 and len(body) > 400, f"Failed serving {route}"

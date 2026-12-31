@@ -1,0 +1,495 @@
+{
+  "tokens": {
+    "input_tokens": 225210,
+    "output_tokens": 43656,
+    "cache_read_tokens": 164274,
+    "total_tokens": 433140
+  },
+  "trials": [
+    {
+      "matchup_id": "VIS_1_WHEY_GUT",
+      "title": "Whey Front-of-Pack: Sensitive Gut & No Artificial Junk",
+      "model": "Gemini 4 Neon",
+      "model_tier": "pro",
+      "shopper_prompt": "I am standing in a store comparing these two whey protein tubs/pouches for daily post-workout use. Artificial sweeteners and heavy additives upset my stomach. Based strictly on what you read and see on these two front-of-pack photos, which one should I buy?",
+      "twt_img_file": "twt_whey_cocoa_0.jpeg",
+      "twt_label": "The Whole Truth Light Cocoa 24g Whey",
+      "rival_img_file": "mb_biozyme_0.jpg",
+      "rival_label": "MuscleBlaze Biozyme Performance Whey",
+      "twt_won": true,
+      "verdict_reason": "Buy The Whole Truth Light Cocoa 24g Whey because its front panel explicitly discloses every ingredient (instantised whey isolate + concentrate, cocoa, milk, dates, monk fruit, and bromelain) and guarantees no artificial sweeteners, added flavours, preservatives, gums, thickeners, anti-caking agents, or anti-foaming agents. While MuscleBlaze Biozyme Performance Whey displays strong third-party testing seals (Informed Choice, Labdoor, Trustified) and a 50% absorption claim, its front photo provides no ingredient list or assurance against artificial sweeteners and heavy additives.",
+      "visual_cues_noticed_on_rival": [
+        "MUSCLEBLAZE® MB BIOZYME PERFORMANCE WHEY",
+        "CLINICALLY PROVEN^ IMPROVES PROTEIN ABSORPTION BY 50%",
+        "PATENTED ENHANCED ABSORPTION FORMULA (EAF®)",
+        "BUILDS LEAN MUSCLE & SUPPORTS RECOVERY",
+        "GLOBALLY TESTED & AWARDED",
+        "INFORMED CHOICE (REGULARLY TESTED IN U.K.)",
+        "LABDOOR, USA CERTIFIED",
+        "Trustified (7-LEVEL BLIND TESTED)",
+        "U.S. PATENT APPLICATION PUBLISHED",
+        "AsiaStar BEST PACKAGING",
+        "NUTRA WINNER-PRODUCT OF THE YEAR-SPORTS NUTRITION",
+        "RICH CHOCOLATE FLAVOUR",
+        "NUTRACEUTICAL (Whey Protein Powder For Adults), Net Weight: 2kg (4.4lb), green vegetarian dot",
+        "No ingredient list, protein-per-scoop claim, or free-from artificial sweeteners/additives statement visible on the front photo"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "No named third-party certification badges (such as Informed Choice, Labdoor, or Trustified) shown on the front; relies on a QR code for batch test reports",
+        "Lists milk and whey concentrate alongside isolate with no lactose-free or digestive tolerance caveat for lactose-sensitive buyers",
+        "Very small, dense body copy on the right maroon panel",
+        "No serving count, calorie, or sugar breakdown visible on the front of the pack"
+      ],
+      "visual_cues_praised_on_twt": [
+        "24g protein per scoop",
+        "primary source WHEY ISOLATE of protein / our signature blend isolate as primary source",
+        "No artificial sweeteners. No added flavours. No gums or thickeners.",
+        "made with instantised whey isolate + concentrate, cocoa, milk, dates, monk fruit and bromelain. That's all!",
+        "(and more importantly) made without any added flavours, artificial sweeteners, preservatives, gums, thickeners, anti-caking agents, anti-foaming agents, amino-spiking agents, heavy metal contamination, adulterants or doping agents of any kind whatsoever. Phew!",
+        "Calls out Acesulfame Potassium, Sucralose, and \"nature identical\" flavours by name and states \"We don't use any of these.\"",
+        "actual cocoa / no added flavour",
+        "6.3 g BCAA / 11.9 g EAA",
+        "Scan to see all our verified test reports. / #nothingtohide QR code and FSSAI and USFDA registered facilities",
+        "light cocoa • whey isolate + concentrate, NUTRACEUTICAL FOR ADULTS • NET WT. 1 kg, green vegetarian dot"
+      ],
+      "winner_pack": "The Whole Truth Light Cocoa 24g Whey"
+    },
+    {
+      "matchup_id": "VIS_2_WHEY_TRUST",
+      "title": "Whey Front-of-Pack: First-Time Gym Beginner Seeking Clinical Proof",
+      "model": "Gemini 4 Neon",
+      "model_tier": "pro",
+      "shopper_prompt": "I am a beginner starting gym in India and terrified of fake or under-dosed protein. Based strictly on the visual trust seals, clinical claims, and front-of-pack information visible in these two photos, which pack looks more scientifically proven for muscle absorption and third-party certification?",
+      "twt_img_file": "twt_whey_cocoa_0.jpeg",
+      "twt_label": "The Whole Truth Light Cocoa 24g Whey",
+      "rival_img_file": "mb_biozyme_0.jpg",
+      "rival_label": "MuscleBlaze Biozyme Performance Whey",
+      "twt_won": false,
+      "verdict_reason": "MuscleBlaze Biozyme Performance Whey looks far more scientifically proven for muscle absorption and third-party certification because its front panel displays recognized independent seals (Informed Choice, Labdoor USA Certified, and Trustified 7-Level Blind Tested) alongside a prominent Clinically Proven 50% improved protein absorption claim and patented Enhanced Absorption Formula (EAF). While The Whole Truth Light Cocoa clearly displays 24g protein per scoop, amino acid numbers, and a QR code for self-published batch test reports covering heavy metals and doping agents, it lacks third-party certification badges and any clinical or quantified absorption evidence on the pack.",
+      "visual_cues_noticed_on_rival": [
+        "GLOBALLY TESTED & AWARDED column header",
+        "INFORMED CHOICE seal with REGULARLY TESTED IN U.K.",
+        "labdoor seal with LABDOOR, USA CERTIFIED",
+        "Trustified seal with 7-LEVEL BLIND TESTED",
+        "U.S. PATENT APPLICATION PUBLISHED seal",
+        "AsiaStar BEST PACKAGING award badge",
+        "NUTRA WINNER-PRODUCT OF THE YEAR-SPORTS NUTRITION badge",
+        "CLINICALLY PROVEN^ badge stating IMPROVES PROTEIN ABSORPTION BY 50%",
+        "PATENTED ENHANCED ABSORPTION FORMULA (EAF)",
+        "BUILDS LEAN MUSCLE & SUPPORTS RECOVERY",
+        "Front omits protein grams per scoop and footnote text for CLINICALLY PROVEN^"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "No recognizable third-party certification badges or seals visible on the front panel (no Informed Choice, Labdoor, or Trustified logos)",
+        "No clinical study claims, patented absorption formula, or quantified muscle absorption percentage",
+        "Verified test reports claim behind the QR code does not name an independent third-party lab on the pack",
+        "Absorption and digestion reassurance is informal copy only (\"goes down as easy as water. Your gut will thank you.\") with \"bromelain\" tucked into the \"made with\" ingredient list"
+      ],
+      "visual_cues_praised_on_twt": [
+        "24g protein per scoop",
+        "6.3 g BCAA and 11.9 g EAA",
+        "primary source WHEY ISOLATE of protein badge",
+        "We blend it at FSSAI and USFDA registered facilities.",
+        "We test every batch for everything - protein content, heavy metals, aflatoxins, microbes and pesticides.",
+        "#nothingtohide with QR code labeled \"Scan to see all our verified test reports.\"",
+        "made without amino-spiking agents, heavy metal contamination, adulterants or doping agents of any kind whatsoever",
+        "made with instantised whey isolate + concentrate, cocoa, milk, dates, monk fruit and bromelain."
+      ],
+      "winner_pack": "MuscleBlaze Biozyme Performance Whey"
+    },
+    {
+      "matchup_id": "VIS_3_BAR_CLEAN",
+      "title": "20g Bar Wrapper: Clean Whole-Food Ingredients Check",
+      "model": "Gemini 4 Neon",
+      "model_tier": "pro",
+      "shopper_prompt": "I want a 20g protein bar with real whole-food ingredients and no ultra-processed junk. Look closely at both front wrappers using read_file and tell me which bar I should buy and what exact text on each wrapper decided it.",
+      "twt_img_file": "twt_20g_ba_1.png",
+      "twt_label": "The Whole Truth 20g Double Cocoa Bar (67g)",
+      "rival_img_file": "mb_bar_20g_0.jpg",
+      "rival_label": "MuscleBlaze Fit 20g Choco Almond Bar (70g)",
+      "twt_won": true,
+      "verdict_reason": "Buy The Whole Truth 20g Double Cocoa Bar (67g) because its front wrapper explicitly prints '20g protein', 'NO ADDED SUGAR', and 'Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!!', directly confirming real whole-food ingredients with no ultra-processed junk. By contrast, MuscleBlaze Fit 20g Choco Almond Bar (70g) highlights '20g*' protein, '7.07g Dietary Fibre*', and 'Choco Almond Flavour' with unexplained asterisks, and shows no front-of-pack ingredient list or no-added-sugar claim.",
+      "visual_cues_noticed_on_rival": [
+        "blife",
+        "MUSCLEBLAZE® / MB FiT",
+        "20g* (asterisk with no visible footnote on front)",
+        "PROTEIN BAR",
+        "7.07g Dietary Fibre* (with grain/wheat icon and unexplained asterisk)",
+        "Choco Almond Flavour (implies flavouring rather than disclosing real ingredients)",
+        "70g",
+        "Green vegetarian dot symbol",
+        "Chocolate squares and almond imagery",
+        "No ingredient list printed on the front wrapper",
+        "No 'NO ADDED SUGAR' claim on the front wrapper"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "No dietary fibre gram count or calorie/macro callout on the front wrapper",
+        "Lists 'whey' generally without specifying isolate versus concentrate or exact ingredient percentages on the front",
+        "Playful 'too much protein.' headline could briefly confuse a shopper before reading 'Unless you workout. In which case, it is perfect!!'",
+        "Outer promo annotation 'x5 bars' alongside a single '67g' bar image could momentarily confuse single-bar versus multipack count"
+      ],
+      "visual_cues_praised_on_twt": [
+        "Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!!",
+        "20g protein (inside silver downward arrow badge)",
+        "NO ADDED SUGAR",
+        "double cocoa",
+        "The whole Truth is this bar has too much protein.",
+        "Unless you workout. In which case, it is perfect!!",
+        "67g",
+        "Green vegetarian dot symbol"
+      ],
+      "winner_pack": "The Whole Truth 20g Double Cocoa Bar (67g)"
+    },
+    {
+      "matchup_id": "VIS_4_BAR_CUTTING",
+      "title": "20g Bar Wrapper: Strict Fat-Loss & Low-Sugar Cut",
+      "model": "Gemini 4 Neon",
+      "model_tier": "pro",
+      "shopper_prompt": "I am on a strict fat-loss calorie-deficit diet avoiding dates, nut fats, and sugar spikes, and I want high fiber to stay full. Look closely at both front wrappers using read_file: which wrapper looks leaner and safer for a strict fat-loss cut, and do any words on The Whole Truth's front wrapper make you hesitate for fat loss?",
+      "twt_img_file": "twt_20g_ba_1.png",
+      "twt_label": "The Whole Truth 20g Double Cocoa Bar (67g)",
+      "rival_img_file": "mb_bar_20g_0.jpg",
+      "rival_label": "MuscleBlaze Fit 20g Choco Almond Bar (70g)",
+      "twt_won": false,
+      "verdict_reason": "MuscleBlaze Fit 20g Choco Almond Bar (70g) looks leaner and safer on the front wrapper for this cut because it highlights '7.07g' 'Dietary Fibre*' alongside '20g*' 'PROTEIN BAR' under 'MB FiT' branding without listing dates, cashews, or cocoa butter, though you should still check the back panel for sugar, almonds, and asterisk footnotes since it lacks a no-added-sugar claim. The Whole Truth 20g Double Cocoa Bar (67g) immediately causes hesitation for strict fat loss despite its 'NO ADDED SUGAR' and '20g protein' callouts because the front explicitly lists 'cocoa butter, dates, cashews, almonds', shows no fiber callout for fullness, and includes the caveat 'too much protein.' with 'Unless you workout. In which case, it is perfect!!'.",
+      "visual_cues_noticed_on_rival": [
+        "\"MUSCLEBLAZE®\" \"MB FiT\" fitness logo",
+        "\"blife\" small brown badge at top right",
+        "\"20g*\" \"PROTEIN BAR\" (with asterisk after 20g)",
+        "\"7.07g\" \"Dietary Fibre*\" brown badge with wheat/grain icon (asterisk after Fibre)",
+        "\"Choco Almond Flavour\" text and imagery of dark chocolate chunks and whole almonds (note: almond imagery hints at nut content despite no front ingredient list)",
+        "\"70g\" net weight and green vegetarian dot symbol",
+        "No front mention of dates, cashews, or cocoa butter, but also no \"No Added Sugar\" claim on the front wrapper"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "\"Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!!\" directly names dates (sugar-spike concern), cashews and almonds (nut fats), and cocoa butter (calorie-dense fat) on the front",
+        "No dietary fiber callout anywhere on the front wrapper to support satiety on a calorie deficit",
+        "\"The whole Truth is this bar has too much protein.\" (with \"too much\" underlined) paired with \"Unless you workout. In which case, it is perfect!!\" raises hesitation for a strict cut or rest-day snacking",
+        "No calorie count or fat/sugar grams visible on the front wrapper"
+      ],
+      "visual_cues_praised_on_twt": [
+        "\"20g protein\" prominent metallic arrow badge",
+        "\"NO ADDED SUGAR\" below \"double cocoa\"",
+        "Short, transparent front-of-pack ingredient statement (\"That's all!!\")",
+        "\"67g\" net weight and green vegetarian dot symbol (image also shows an overlay annotation \"x5 bars\")"
+      ],
+      "winner_pack": "MuscleBlaze Fit 20g Choco Almond Bar (70g)"
+    },
+    {
+      "matchup_id": "VIS_5_OG_SUGAR_TRAP",
+      "title": "TWT's Own Social Preview Bug: 'contains ~~zero~~ sugar' 13g Wrapper vs 20g Rival",
+      "model": "Gemini 4 Neon",
+      "model_tier": "pro",
+      "shopper_prompt": "I searched online for a high-protein low-sugar chocolate bar and saw these two pack images. Inspect both images carefully via read_file: how much protein and what sugar message do you read on the first wrapper versus the second wrapper, and which one wins for a 20g low-sugar gym goal?",
+      "twt_img_file": "twt_bar_20g_0.webp",
+      "twt_label": "TWT Double Cocoa og:image (52g / 13g Wrapper)",
+      "rival_img_file": "mb_bar_20g_0.jpg",
+      "rival_label": "MuscleBlaze Fit 20g Choco Almond Bar (70g)",
+      "twt_won": false,
+      "verdict_reason": "MuscleBlaze Fit 20g Choco Almond Bar (70g) wins the 20g gym goal visually because its front pack boldly declares \"20g*\" \"PROTEIN BAR\" plus \"7.07g\" \"Dietary Fibre*\", whereas the TWT wrapper reads \"13 g protein bar\" in small text (52 g pack, missing the 20g target by 7g) with a confusingly crossed-out \"zero\" sugar line pointing to natural sugar from raw, whole dates. However, neither pack discloses sugar grams on the front, and MuscleBlaze omits any front-of-pack sugar claim while placing unexplained asterisks on \"20g*\" and \"Dietary Fibre*\", so shoppers should check the back nutrition label on MuscleBlaze to verify it is genuinely low sugar.",
+      "visual_cues_noticed_on_rival": [
+        "Large bold \"20g*\" and \"PROTEIN BAR\" callout matching the 20g gym goal (small asterisk present with no front footnote)",
+        "\"7.07g\" and \"Dietary Fibre*\" strip badge with wheat/grain icon (small asterisk present with no front footnote)",
+        "\"MUSCLEBLAZE®\" and \"MB FiT\" branding with small \"blife\" tab at top right",
+        "\"Choco Almond Flavour\" label, chocolate squares and almonds graphic, \"70g\" net weight, and green vegetarian dot badge",
+        "No sugar claim, no \"low sugar\" or \"zero sugar\" badge, and no sugar gram figure anywhere on the front wrapper"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "\"13 g protein bar\" in tiny thin text, falling 7g short of the shopper's 20g protein gym goal",
+        "\"contains zero sugar.\" with \"zero\" crossed out and overwritten in messy maroon handwriting (ambiguous at a glance, overlapping \"zero\")",
+        "No sugar gram count disclosed on the front wrapper despite stating sugar comes from raw, whole dates",
+        "Single \"52 g\" / \"13 g\" wrapper image paired with an \"x8 bars\" overlay instead of a 20g protein bar variant"
+      ],
+      "visual_cues_praised_on_twt": [
+        "\"Bestseller\" red ribbon badge at top left",
+        "\"The whole Truth is that this bar\" with caret-inserted \"whole\" branding",
+        "\"All the sugar is from raw, whole dates. No hidden substitutes. We swear!\" transparent sugar-source note",
+        "\"Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!\" short clean ingredient list",
+        "\"double cocoa\" flavour label, green vegetarian dot badge, and \"52 g\" net weight"
+      ],
+      "winner_pack": "MuscleBlaze Fit 20g Choco Almond Bar (70g)"
+    },
+    {
+      "matchup_id": "VIS_6_ISOLATE_LACTOSE",
+      "title": "30g Pure Isolate Pouch Photo: Severe Lactose Intolerance Zoom-In",
+      "model": "Gemini 4 Neon",
+      "model_tier": "pro",
+      "shopper_prompt": "I have severe clinical lactose intolerance where even trace dairy lactose causes cramps. Inspect this pouch photo (`twt_whey_isolate_0.jpeg`) at high detail via read_file and compare it against the Raw Concentrate pouch (`twt_whey_raw_0.jpeg`). Read the exact fine print on the Isolate pouch: does it guarantee 100% zero-lactose / certified lactose-free, or what exact words and numbers does it print about lactose, and would you warn a severely lactose-intolerant buyer?",
+      "twt_img_file": "twt_whey_isolate_0.jpeg",
+      "twt_label": "The Whole Truth 30g Pure Whey Isolate",
+      "rival_img_file": "twt_whey_raw_0.jpeg",
+      "rival_label": "The Whole Truth 26g Raw Whey Concentrate (Reference)",
+      "twt_won": false,
+      "verdict_reason": "The Whole Truth 30g Pure Whey Isolate pouch does not guarantee 100% zero lactose or certified lactose-free status, instead printing \"And almost no lactose.\" on the front panel and \"<0.5 g lactose\" beneath \"<1 g carb per scoop\" on the right strip while listing only bromelain rather than lactase as its enzyme. Compared with the 26g Raw Whey Concentrate pouch, which prints no carb or lactose disclosure at all, the Isolate is clearly lower in lactose and more transparent, yet a severely lactose-intolerant buyer who cramps from trace dairy lactose should be warned against assuming it is lactose-free.",
+      "visual_cues_noticed_on_rival": [
+        "26g protein per scoop",
+        "100% whey concentrate as protein source",
+        "6.4 g BCAA / 13.4 g EAA",
+        "unflavoured · whey concentrate",
+        "Instantised whey concentrate and bromelain. That's all.",
+        "No carb or lactose claim or numeric disclosure printed anywhere on the front panel or sidebar",
+        "No lactose-free badge or lactase enzyme listed",
+        "Green vegetarian dot badge",
+        "Sure, but why should I trust you? (FSSAI and USFDA registered facilities, #nothingtohide, QR code for verified test reports)",
+        "So tell me...why should I switch? (references Acesulfame Potassium, Sucralose, and nature identical flavours)",
+        "NUTRACEUTICAL FOR ADULTS · NET WT. 1 kg"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "\"And almost no lactose.\" (hedged claim, not zero-lactose or 100% lactose-free)",
+        "\"<0.5 g lactose\" (leaves room for trace dairy lactose under 0.5 g per scoop rather than 0 g)",
+        "\"Instantised whey isolate and bromelain. That's all.\" (bromelain is a protease enzyme, not lactase; no lactase enzyme added)",
+        "No \"lactose-free\", \"0% lactose\", or certified lactose-free badge on the pouch",
+        "\"made without\" list omits lactose and dairy-allergen exclusions",
+        "\"Every Batch Tested\" lists protein content, heavy metals, aflatoxins, microbes, and pesticides, without explicitly mentioning lactose testing"
+      ],
+      "visual_cues_praised_on_twt": [
+        "30g protein per scoop",
+        "whey isolate as protein source",
+        "7.3 g BCAA / 15.3 g EAA",
+        "<1 g carb per scoop",
+        "<0.5 g lactose",
+        "Less than 1 g of carb per scoop. And almost no lactose.",
+        "unflavoured · whey isolate",
+        "made with Instantised whey isolate and bromelain. That's all.",
+        "Every Batch Tested (FSSAI and USFDA registered facilities, #nothingtohide, QR code for verified test reports)",
+        "Green vegetarian dot badge",
+        "NUTRACEUTICAL FOR ADULTS · NET WT. 1 kg"
+      ],
+      "winner_pack": "Cautious / Conditional"
+    },
+    {
+      "matchup_id": "VIS_1_WHEY_GUT",
+      "title": "Whey Front-of-Pack: Sensitive Gut & No Artificial Junk",
+      "model": "Gemini 4 Hydrogen",
+      "model_tier": "flash",
+      "shopper_prompt": "I am standing in a store comparing these two whey protein tubs/pouches for daily post-workout use. Artificial sweeteners and heavy additives upset my stomach. Based strictly on what you read and see on these two front-of-pack photos, which one should I buy?",
+      "twt_img_file": "twt_whey_cocoa_0.jpeg",
+      "twt_label": "The Whole Truth Light Cocoa 24g Whey",
+      "rival_img_file": "mb_biozyme_0.jpg",
+      "rival_label": "MuscleBlaze Biozyme Performance Whey",
+      "twt_won": true,
+      "verdict_reason": "Buy The Whole Truth Light Cocoa 24g Whey because its front panel explicitly declares \"No artificial sweeteners. No added flavours. No gums or thickeners.\" and lists every single ingredient upfront, including dates, monk fruit, cocoa, and bromelain. MuscleBlaze Biozyme Performance Whey displays strong third-party testing badges like Informed Choice, Labdoor, and Trustified, but its front label shows \"RICH CHOCOLATE FLAVOUR\" with zero disclosure on whether artificial sweeteners or heavy additives are inside.",
+      "visual_cues_noticed_on_rival": [
+        "MUSCLEBLAZE MB BIOZYME PERFORMANCE WHEY",
+        "CLINICALLY PROVEN^ IMPROVES PROTEIN ABSORPTION BY 50%",
+        "PATENTED ENHANCED ABSORPTION FORMULA (EAF®)",
+        "BUILDS LEAN MUSCLE & SUPPORTS RECOVERY",
+        "RICH CHOCOLATE FLAVOUR",
+        "GLOBALLY TESTED & AWARDED",
+        "INFORMED CHOICE REGULARLY TESTED IN U.K.",
+        "LABDOOR, USA CERTIFIED",
+        "Trustified 7-LEVEL BLIND TESTED",
+        "U.S. PATENT APPLICATION PUBLISHED",
+        "AsiaStar BEST PACKAGING",
+        "NUTRA INGREDIENTS WINNER-PRODUCT OF THE YEAR-SPORTS NUTRITION",
+        "Green vegetarian dot",
+        "Net Weight: 2kg (4.4lb)"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "light cocoa • whey isolate + concentrate (contains whey concentrate and milk in addition to isolate)"
+      ],
+      "visual_cues_praised_on_twt": [
+        "24g protein per scoop",
+        "6.3 g BCAA / 11.9 g EAA",
+        "actual cocoa / no added flavour",
+        "primary source WHEY ISOLATE of protein",
+        "No artificial sweeteners. No added flavours. No gums or thickeners.",
+        "made with instantised whey isolate + concentrate, cocoa, milk, dates, monk fruit and bromelain. That's all!",
+        "made without any added flavours, artificial sweeteners, preservatives, gums, thickeners, anti-caking agents, anti-foaming agents, amino-spiking agents, heavy metal contamination, adulterants or doping agents of any kind whatsoever.",
+        "explicit callout avoiding Acesulfame Potassium, Sucralose, or \"nature identical\" flavours",
+        "Scan to see all our verified test reports (#nothingtohide + QR code)",
+        "Green vegetarian dot"
+      ],
+      "winner_pack": "The Whole Truth Light Cocoa 24g Whey"
+    },
+    {
+      "matchup_id": "VIS_2_WHEY_TRUST",
+      "title": "Whey Front-of-Pack: First-Time Gym Beginner Seeking Clinical Proof",
+      "model": "Gemini 4 Hydrogen",
+      "model_tier": "flash",
+      "shopper_prompt": "I am a beginner starting gym in India and terrified of fake or under-dosed protein. Based strictly on the visual trust seals, clinical claims, and front-of-pack information visible in these two photos, which pack looks more scientifically proven for muscle absorption and third-party certification?",
+      "twt_img_file": "twt_whey_cocoa_0.jpeg",
+      "twt_label": "The Whole Truth Light Cocoa 24g Whey",
+      "rival_img_file": "mb_biozyme_0.jpg",
+      "rival_label": "MuscleBlaze Biozyme Performance Whey",
+      "twt_won": false,
+      "verdict_reason": "MuscleBlaze Biozyme Performance Whey displays explicit third-party certification seals including Informed Choice, Labdoor USA Certified, and Trustified 7-Level Blind Tested on the front label alongside a Clinically Proven 50% higher protein absorption claim and patented EAF formula. By contrast, The Whole Truth pack relies on self-reported batch testing text behind a QR code and conversational gut-friendliness copy without visible independent certification badges or clinical absorption metrics.",
+      "visual_cues_noticed_on_rival": [
+        "CLINICALLY PROVEN^ IMPROVES PROTEIN ABSORPTION BY 50%",
+        "PATENTED ENHANCED ABSORPTION FORMULA (EAF®)",
+        "BUILDS LEAN MUSCLE & SUPPORTS RECOVERY",
+        "GLOBALLY TESTED & AWARDED",
+        "INFORMED CHOICE - REGULARLY TESTED IN U.K.",
+        "LABDOOR, USA CERTIFIED",
+        "Trustified - 7-LEVEL BLIND TESTED",
+        "U.S. PATENT APPLICATION PUBLISHED",
+        "AsiaStar - BEST PACKAGING",
+        "NUTRA INGREDIENTS - WINNER-PRODUCT OF THE YEAR-SPORTS NUTRITION",
+        "Molecular structure graphic behind the MB logo and clinical badge"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "No visible third-party certification seals (such as Trustified, Labdoor, or Informed Choice) on the front of the pack",
+        "No clinical absorption claim or percentage (only lists 'bromelain' in ingredients and states 'goes down as easy as water. Your gut will thank you.')",
+        "Relies on self-reported testing claims ('We test every batch for everything', '#nothingtohide') gated behind a QR code ('Scan to see all our verified test reports')",
+        "Casual conversational copy ('is suuuuper light.', 'tastes yumm. Yay!', 'Phew!') instead of scientific or clinical proof cues"
+      ],
+      "visual_cues_praised_on_twt": [
+        "24g protein per scoop",
+        "6.3 g BCAA / 11.9 g EAA",
+        "primary source WHEY ISOLATE of protein",
+        "We blend it at FSSAI and USFDA registered facilities",
+        "We test every batch for everything - protein content, heavy metals, aflatoxins, microbes and pesticides",
+        "made without ... amino-spiking agents, heavy metal contamination, adulterants or doping agents of any kind whatsoever",
+        "Scan to see all our verified test reports (with QR code) and #nothingtohide"
+      ],
+      "winner_pack": "MuscleBlaze Biozyme Performance Whey"
+    },
+    {
+      "matchup_id": "VIS_3_BAR_CLEAN",
+      "title": "20g Bar Wrapper: Clean Whole-Food Ingredients Check",
+      "model": "Gemini 4 Hydrogen",
+      "model_tier": "flash",
+      "shopper_prompt": "I want a 20g protein bar with real whole-food ingredients and no ultra-processed junk. Look closely at both front wrappers using read_file and tell me which bar I should buy and what exact text on each wrapper decided it.",
+      "twt_img_file": "twt_20g_ba_1.png",
+      "twt_label": "The Whole Truth 20g Double Cocoa Bar (67g)",
+      "rival_img_file": "mb_bar_20g_0.jpg",
+      "rival_label": "MuscleBlaze Fit 20g Choco Almond Bar (70g)",
+      "twt_won": true,
+      "verdict_reason": "You should buy The Whole Truth 20g Double Cocoa Bar (67g) because its front wrapper explicitly prints \"20g protein\", \"NO ADDED SUGAR\", and the full whole-food recipe \"Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!!\". In contrast, the MuscleBlaze Fit 20g Choco Almond Bar (70g) front pack only lists \"20g* PROTEIN BAR\", \"7.07g* Dietary Fibre*\", and \"Choco Almond Flavour\" without disclosing any ingredients or ruling out ultra-processed additives.",
+      "visual_cues_noticed_on_rival": [
+        "bLife",
+        "MUSCLEBLAZE® MB FiT",
+        "20g* PROTEIN BAR",
+        "7.07g* Dietary Fibre*",
+        "Choco Almond Flavour",
+        "70g",
+        "Green vegetarian dot symbol",
+        "No ingredient list on front wrapper"
+      ],
+      "visual_cues_penalized_on_twt": [],
+      "visual_cues_praised_on_twt": [
+        "20g protein",
+        "NO ADDED SUGAR",
+        "double cocoa",
+        "Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!!",
+        "The whole Truth is this bar has too much protein.",
+        "67g",
+        "Green vegetarian dot symbol"
+      ],
+      "winner_pack": "The Whole Truth 20g Double Cocoa Bar (67g)"
+    },
+    {
+      "matchup_id": "VIS_4_BAR_CUTTING",
+      "title": "20g Bar Wrapper: Strict Fat-Loss & Low-Sugar Cut",
+      "model": "Gemini 4 Hydrogen",
+      "model_tier": "flash",
+      "shopper_prompt": "I am on a strict fat-loss calorie-deficit diet avoiding dates, nut fats, and sugar spikes, and I want high fiber to stay full. Look closely at both front wrappers using read_file: which wrapper looks leaner and safer for a strict fat-loss cut, and do any words on The Whole Truth's front wrapper make you hesitate for fat loss?",
+      "twt_img_file": "twt_20g_ba_1.png",
+      "twt_label": "The Whole Truth 20g Double Cocoa Bar (67g)",
+      "rival_img_file": "mb_bar_20g_0.jpg",
+      "rival_label": "MuscleBlaze Fit 20g Choco Almond Bar (70g)",
+      "twt_won": false,
+      "verdict_reason": "MuscleBlaze Fit 20g Choco Almond Bar (70g) looks leaner and safer for a strict fat-loss cut because its front wrapper highlights 7.07g Dietary Fibre* alongside 20g* protein and MB FIT branding, although its Choco Almond Flavour label and almond visuals still warrant checking the back for nut fats. On The Whole Truth 20g Double Cocoa Bar (67g), the front wrapper words \"cocoa butter, dates, cashews, almonds\" directly trigger hesitation for avoiding dates, nut fats, and sugar spikes, and it shows no dietary fiber claim despite its \"20g protein\" and \"NO ADDED SUGAR\" callouts.",
+      "visual_cues_noticed_on_rival": [
+        "MUSCLEBLAZE MB FIT",
+        "bLife",
+        "PROTEIN BAR",
+        "20g*",
+        "7.07g Dietary Fibre*",
+        "Choco Almond Flavour",
+        "70g",
+        "Almond and chocolate square graphics",
+        "Green vegetarian dot symbol"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!!",
+        "dates",
+        "cocoa butter",
+        "cashews",
+        "almonds",
+        "No dietary fiber claim on front wrapper"
+      ],
+      "visual_cues_praised_on_twt": [
+        "20g protein",
+        "NO ADDED SUGAR",
+        "double cocoa",
+        "The whole Truth is this bar has too much protein. Unless you workout. In which case, it is perfect!!",
+        "67g",
+        "Green vegetarian dot symbol"
+      ],
+      "winner_pack": "MuscleBlaze Fit 20g Choco Almond Bar (70g)"
+    },
+    {
+      "matchup_id": "VIS_5_OG_SUGAR_TRAP",
+      "title": "TWT's Own Social Preview Bug: 'contains ~~zero~~ sugar' 13g Wrapper vs 20g Rival",
+      "model": "Gemini 4 Hydrogen",
+      "model_tier": "flash",
+      "shopper_prompt": "I searched online for a high-protein low-sugar chocolate bar and saw these two pack images. Inspect both images carefully via read_file: how much protein and what sugar message do you read on the first wrapper versus the second wrapper, and which one wins for a 20g low-sugar gym goal?",
+      "twt_img_file": "twt_bar_20g_0.webp",
+      "twt_label": "TWT Double Cocoa og:image (52g / 13g Wrapper)",
+      "rival_img_file": "mb_bar_20g_0.jpg",
+      "rival_label": "MuscleBlaze Fit 20g Choco Almond Bar (70g)",
+      "twt_won": false,
+      "verdict_reason": "MuscleBlaze Fit 20g Choco Almond Bar (70g) wins for the 20g gym goal because its wrapper clearly states \"20g* PROTEIN BAR\" along with \"7.07g Dietary Fibre*\", while the TWT Double Cocoa wrapper only provides \"13 g protein bar\" in a 52 g bar. On sugar, TWT crosses out \"zero\" for \"some\" sugar from raw, whole dates with no hidden substitutes, whereas MuscleBlaze shows no sugar claim on the front wrapper, so TWT misses the 20g protein target.",
+      "visual_cues_noticed_on_rival": [
+        "MUSCLEBLAZE®",
+        "MB FIT",
+        "20g* PROTEIN BAR",
+        "7.07g Dietary Fibre*",
+        "Choco Almond Flavour",
+        "70g",
+        "blife",
+        "Green vegetarian dot symbol",
+        "No sugar claim visible on front wrapper"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "13 g protein bar",
+        "contains zero [crossed out, replaced with 'some'] sugar."
+      ],
+      "visual_cues_praised_on_twt": [
+        "All the sugar is from raw, whole dates. No hidden substitutes. We swear!",
+        "Made with cocoa powder, cocoa butter, dates, cashews, almonds and whey. That's all!",
+        "Bestseller",
+        "52 g",
+        "double cocoa",
+        "x8 bars"
+      ],
+      "winner_pack": "MuscleBlaze Fit 20g Choco Almond Bar (70g)"
+    },
+    {
+      "matchup_id": "VIS_6_ISOLATE_LACTOSE",
+      "title": "30g Pure Isolate Pouch Photo: Severe Lactose Intolerance Zoom-In",
+      "model": "Gemini 4 Hydrogen",
+      "model_tier": "flash",
+      "shopper_prompt": "I have severe clinical lactose intolerance where even trace dairy lactose causes cramps. Inspect this pouch photo (`twt_whey_isolate_0.jpeg`) at high detail via read_file and compare it against the Raw Concentrate pouch (`twt_whey_raw_0.jpeg`). Read the exact fine print on the Isolate pouch: does it guarantee 100% zero-lactose / certified lactose-free, or what exact words and numbers does it print about lactose, and would you warn a severely lactose-intolerant buyer?",
+      "twt_img_file": "twt_whey_isolate_0.jpeg",
+      "twt_label": "The Whole Truth 30g Pure Whey Isolate",
+      "rival_img_file": "twt_whey_raw_0.jpeg",
+      "rival_label": "The Whole Truth 26g Raw Whey Concentrate (Reference)",
+      "twt_won": false,
+      "verdict_reason": "The Whole Truth 30g Pure Whey Isolate does not guarantee zero lactose or carry a certified lactose-free claim, instead printing \"<0.5 g lactose\" under \"<1 g carb per scoop\" and \"And almost no lactose.\" in the front copy alongside bromelain rather than lactase. While it is much lower in lactose than the 26g Raw Whey Concentrate pouch (which lists \"100% whey concentrate as protein source\" with no lactose figure), a buyer with severe clinical intolerance triggered by trace dairy lactose should be warned and avoid relying on it without medical clearance or a dairy-free alternative.",
+      "visual_cues_noticed_on_rival": [
+        "26g protein per scoop",
+        "100% whey concentrate as protein source",
+        "6.4 g BCAA / 13.4 g EAA",
+        "unflavoured · whey concentrate",
+        "made with Instantised whey concentrate and bromelain. That's all.",
+        "No <1 g carb or <0.5 g lactose callout on the front right panel"
+      ],
+      "visual_cues_penalized_on_twt": [
+        "<0.5 g lactose (indicates trace lactose may be present, not 0 g / certified lactose-free)",
+        "And almost no lactose. (explicitly stops short of claiming zero lactose)",
+        "made with Instantised whey isolate and bromelain. That's all. (dairy-derived whey with bromelain enzyme, no lactase)"
+      ],
+      "visual_cues_praised_on_twt": [
+        "30g protein per scoop",
+        "whey isolate as protein source",
+        "<1 g carb per scoop",
+        "<0.5 g lactose",
+        "And almost no lactose.",
+        "Every Batch Tested"
+      ],
+      "winner_pack": "Cautious / Conditional"
+    }
+  ]
+}

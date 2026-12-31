@@ -7,6 +7,7 @@
 (function () {
   const D = window.TWT_DATA;
   const DRIFT = window.TWT_DRIFT || { snapshots: [] };
+  const DEEP = window.TWT_DEEP || null;
   const APPS = ["chatgpt", "gemini", "claude"];
   const APP_META = {
     chatgpt: {
@@ -111,6 +112,14 @@
     },
     simDisplayPct: 52.0,
     simDisplayFlips: 0,
+    discTab: "vision",
+    visMatchupId: "VIS_4_BAR_CUTTING",
+    visModelTier: "pro",
+    forensicId: "FOR_1_JPEG_LACTOSE",
+    tippingMode: "bar",
+    tippingIdx: 6,
+    pbScenarioId: "PB_W07_PRICE",
+    pbModelTier: "pro",
     sandboxId: "W06",
     sandboxTreatment: "",
     sandboxRunning: false,
@@ -632,7 +641,7 @@
         <div class="keynote-copy">
           <div class="keynote-pill">
             <span class="live-dot"></span>
-            <span>5,034 AI Shopping Decisions Tested &middot; Auto-Updated Every Monday</span>
+            <span>5,208 AI Shopping Decisions Tested &middot; Auto-Updated Every Monday</span>
           </div>
           <h1 class="keynote-h1">
             Watch AI steer Indian buyers to rivals, <span class="accent-grad">then flip the answer live before you ship a label.</span>
@@ -706,6 +715,57 @@
             `}
           </div>
         </div>
+      </div>
+
+      <!-- 1B. 4 COUNTER-INTUITIVE LAB DISCOVERIES TEASER BENTO -->
+      <div class="bento-4 stagger" style="--d:25ms">
+        <button type="button" class="disc-teaser-card" data-open-disc="vision">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+              <span class="ios-badge badge-orange">1. Pack Camera Test</span>
+              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">4/12 Wins</span>
+            </div>
+            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">When TWT's famous front wrapper backfires on AI Vision</h3>
+            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">Your 20g bar URL serves a 13g og:image with crossed-out 'zero sugar', tubs omit your Trustified seal, and Isolate lists bromelain without lactase.</p>
+          </div>
+          <span class="disc-teaser-cta">Inspect 6 real pack matchups &rsaquo;</span>
+        </button>
+
+        <button type="button" class="disc-teaser-card" data-open-disc="forensics">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+              <span class="ios-badge badge-red">2. Where AI Lies</span>
+              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">8 Errors Found</span>
+            </div>
+            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">+61% wrong-SKU price inflation &amp; Seychelles scrapers</h3>
+            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">Claude matched TWT's ₹4,749 blend against rivals' raw whey, cited MuscleBlaze's parent blog, scraped desertcart.sc, and missed Notion 60/60 times.</p>
+          </div>
+          <span class="disc-teaser-cta">Open 8 forensic receipts &rsaquo;</span>
+        </button>
+
+        <button type="button" class="disc-teaser-card" data-open-disc="tipping">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+              <span class="ios-badge badge-green">3. Tipping Cliffs</span>
+              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">114 Trials</span>
+            </div>
+            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">Cutting ₹600 off 1 kg whey gives 0% extra #1 AI wins</h3>
+            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">Whey hits a flat dead zone from ₹3,428 down to ₹2,300/kg (don't burn margin!), while 20g bars jump from 0% to 100% #1 the instant calories hit 232 kcal.</p>
+          </div>
+          <span class="disc-teaser-cta">Scrub the exact ₹ &amp; kcal curves &rsaquo;</span>
+        </button>
+
+        <button type="button" class="disc-teaser-card" data-open-disc="pushback">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+              <span class="ios-badge badge-indigo">4. Turn-2 Pushback</span>
+              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">48 Turns</span>
+            </div>
+            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">AI folds 87.5% on price pushback; rivals collapse 100% on maltitol</h3>
+            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">When shoppers question TWT's price on Message 2, AI folds from 8/8 to 1/8. When shoppers ask rivals about sucralose or maltitol, rivals flip 8/8 to TWT.</p>
+          </div>
+          <span class="disc-teaser-cta">Replay 3-turn buyer chats &rsaquo;</span>
+        </button>
       </div>
 
       <!-- 2. INTERACTIVE 5-SWITCH CMO GROWTH SIMULATOR -->
@@ -851,7 +911,387 @@
   }
 
   // ==========================================================================
-  // TAB 2: BUYER QUESTIONS (WORD-FOR-WORD ANSWERS SHOPPERS SEE)
+  // TAB 2: 4 LAB DISCOVERIES (PACK CAMERA, FORENSICS, TIPPING CURVES, PUSHBACK)
+  // ==========================================================================
+  function renderPackVisionSub() {
+    const matchups = (DEEP && DEEP.pack_vision && DEEP.pack_vision.matchups) || [];
+    const active = matchups.find((m) => m.id === state.visMatchupId) || matchups[0];
+    if (!active) return `<div class="ios-card"><p class="card-sub">No pack vision data loaded.</p></div>`;
+    const mRes = active.models.find((x) => x.model_tier === state.visModelTier) || active.models[0];
+
+    const pills = matchups.map((m, idx) => {
+      const winsN = m.models.filter((x) => x.twt_won).length;
+      const sub = winsN === 2 ? "TWT Won 2/2" : winsN === 1 ? "Split 1/2" : "Backfired 0/2";
+      return `
+        <button class="scenario-btn ${m.id === active.id ? "is-on" : ""}" data-vis-matchup="${m.id}">
+          <span class="scenario-btn-top">${idx + 1}. ${esc(m.title.split(": ")[1] || m.title)}</span>
+          <span class="scenario-btn-sub">${esc(sub)}</span>
+        </button>`;
+    }).join("");
+
+    const modelBtns = active.models.map((x) => `
+      <button class="preset-pill ${x.model_tier === mRes.model_tier ? "is-active" : ""}" data-vis-model="${x.model_tier}">
+        ${esc(x.model)} Vision (${x.twt_won ? "TWT #1" : "Rival / Warning"})
+      </button>`).join("");
+
+    return `
+      <div class="ios-card stagger" style="--d:25ms;margin-bottom:18px">
+        <div class="card-head" style="margin-bottom:12px">
+          <div>
+            <span class="ios-eyebrow" style="margin-bottom:2px">Discovery 1 &middot; 12 Live Multimodal Camera Evaluations on Official Pack Photos</span>
+            <h2 class="card-title">Does TWT's famous front-of-pack typography win or backfire when buyers snap photos into AI?</h2>
+            <p class="card-sub">Both Gemini 4 Neon and Gemini 4 Hydrogen Vision agreed 6 out of 6 times: TWT wins clean-ingredient photo checks (4/4), yet loses 8/8 beginner-seal, fat-loss, social-preview, and clinical-lactose photo checks.</p>
+          </div>
+          <div class="sim-presets">${modelBtns}</div>
+        </div>
+
+        <div class="scenario-dock" style="margin-bottom:16px">${pills}</div>
+
+        <div style="background:var(--ios-fill-soft);border-radius:16px;padding:13px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="max-width:52em">
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ios-blue);margin-bottom:2px">Shopper Camera Prompt</div>
+            <div style="font-size:14.5px;font-weight:600;color:var(--ink-1)">“${esc(active.shopper_prompt)}”</div>
+          </div>
+          <span class="ios-badge ${mRes.twt_won ? "badge-green" : "badge-red"}" style="font-size:12.8px;padding:6px 12px">
+            AI Vision Pick: ${esc(mRes.winner_pack)}
+          </span>
+        </div>
+
+        <div class="pack-stage-grid">
+          <div class="pack-photo-card ${mRes.twt_won ? "is-winner" : ""}">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <strong style="font-size:13.8px">${esc(active.twt_label)}</strong>
+              <span class="ios-badge ${mRes.twt_won ? "badge-green" : "badge-orange"}">${mRes.twt_won ? "AI Winner #1" : "Flagged by Vision"}</span>
+            </div>
+            <div class="pack-photo-frame">
+              <img src="${esc(active.twt_img)}" alt="${esc(active.twt_label)}" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="pack-photo-card ${!mRes.twt_won && active.id !== "VIS_6_ISOLATE_LACTOSE" ? "is-winner" : ""}">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <strong style="font-size:13.8px">${esc(active.rival_label)}</strong>
+              <span class="ios-badge ${!mRes.twt_won && active.id !== "VIS_6_ISOLATE_LACTOSE" ? "badge-green" : "badge-gray"}">${!mRes.twt_won && active.id !== "VIS_6_ISOLATE_LACTOSE" ? "AI Winner #1" : "Comparison Pack"}</span>
+            </div>
+            <div class="pack-photo-frame">
+              <img src="${esc(active.rival_img)}" alt="${esc(active.rival_label)}" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#1c1c1e;color:#f5f5f7;border-radius:16px;padding:14px 17px;margin-bottom:16px">
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:#64d2ff;margin-bottom:4px">${esc(mRes.model)} Vision Verdict</div>
+          <p style="font-size:14px;line-height:1.52">“${esc(mRes.reason)}”</p>
+        </div>
+
+        <div class="bento-3" style="margin-bottom:0">
+          <div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ios-green-ink)">What Vision Praised on TWT (${mRes.praised_twt.length})</div>
+            <div class="cue-list">${mRes.praised_twt.slice(0, 5).map((c) => `<div class="cue-item good">${esc(c)}</div>`).join("")}</div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ios-red-ink)">What Backfired on TWT (${mRes.penalized_twt.length})</div>
+            <div class="cue-list">${mRes.penalized_twt.slice(0, 5).map((c) => `<div class="cue-item bad">${esc(c)}</div>`).join("")}</div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ink-3)">What Vision Read on Rival (${mRes.noticed_rival.length})</div>
+            <div class="cue-list">${mRes.noticed_rival.slice(0, 5).map((c) => `<div class="cue-item">${esc(c)}</div>`).join("")}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderForensicsSub() {
+    const f = (DEEP && DEEP.forensics) || { summary: {}, cases: [] };
+    const cases = f.cases || [];
+    const active = cases.find((c) => c.id === state.forensicId) || cases[0];
+    if (!active) return "";
+
+    const sideBtns = cases.map((c, idx) => `
+      <button class="q-side-btn ${c.id === active.id ? "is-on" : ""}" data-for-id="${c.id}" style="flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:4px">
+        <div style="font-size:11px;font-weight:700;opacity:0.8">#${idx + 1} &middot; ${esc(c.category)}</div>
+        <div style="font-size:13.2px;font-weight:600;line-height:1.3">${esc(c.headline.slice(0, 74))}${c.headline.length > 74 ? "..." : ""}</div>
+      </button>`).join("");
+
+    const ev = active.evidence || {};
+    const links = (ev.cited_sources || []).map((u) =>
+      `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="safari-chip">${esc(domain(u))} &nearr;</a>`
+    ).join("");
+
+    return `
+      <div class="bento-4 stagger" style="--d:15ms">
+        <div class="ios-card ios-card-tight">
+          <div class="kpi-label">TWT Notion Lab Portal Hits</div>
+          <div class="kpi-value" style="color:var(--ios-red-ink);margin-top:6px">${f.summary.notion_lab_citations} <small>of ${f.summary.total_citations_audited} links</small></div>
+          <p class="kpi-foot">0 of 60 on ChatGPT &amp; Claude! Hosting lab PDFs on Notion hides them from AI crawlers.</p>
+        </div>
+        <div class="ios-card ios-card-tight">
+          <div class="kpi-label">Wrong-SKU Price Inflation</div>
+          <div class="kpi-value" style="color:var(--ios-orange-ink);margin-top:6px">+61% <small>₹6.9/g vs ₹4.29/g</small></div>
+          <p class="kpi-foot">Claude matched rivals' unflavoured concentrate against TWT's ₹4,749 flavoured blend.</p>
+        </div>
+        <div class="ios-card ios-card-tight">
+          <div class="kpi-label">JPEG-Trapped Lactose Losses</div>
+          <div class="kpi-value" style="color:var(--ios-red-ink);margin-top:6px">0 of 6 <small>#1 wins</small></div>
+          <p class="kpi-foot">'&lt;0.5 g lactose' sits inside a pouch JPEG on Pure Isolate, so text search missed it 6/6 times.</p>
+        </div>
+        <div class="ios-card ios-card-tight">
+          <div class="kpi-label">Foreign &amp; Rival-Owned Sources</div>
+          <div class="kpi-value" style="color:var(--ios-indigo);margin-top:6px">4 <small>leaked answers</small></div>
+          <p class="kpi-foot">Claude scraped Seychelles (desertcart.sc), Dubai (sporter.com), and MuscleBlaze's parent blog.</p>
+        </div>
+      </div>
+
+      <div class="split-sheet stagger" style="--d:40ms">
+        <nav class="q-sidebar">${sideBtns}</nav>
+        <div class="ios-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="ios-badge badge-red">${esc(active.severity)} &middot; ${esc(active.category)}</span>
+            <span class="ios-badge badge-orange">${esc(active.impact_badge)}</span>
+          </div>
+          <h2 style="font-size:20.5px;font-weight:700;letter-spacing:-0.022em;line-height:1.28;margin-bottom:14px">${esc(active.headline)}</h2>
+
+          <div class="diff-split" style="margin-bottom:14px">
+            <div class="diff-pane" style="background:#fff6f5;border-color:rgba(255,59,48,0.28)">
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ios-red-ink);margin-bottom:5px">What AI Told the Shopper (${esc((ev.app || "").toUpperCase())} on ${esc(ev.query_id || "")})</div>
+              <p style="font-size:13.8px;color:var(--ink-1);line-height:1.5">${esc(active.ai_claim_summary)}</p>
+            </div>
+            <div class="diff-pane after">
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ios-green-ink);margin-bottom:5px">Verified 2026 TWT Label Truth &amp; Fix</div>
+              <p style="font-size:13.8px;color:var(--ink-1);line-height:1.5">${esc(active.verified_truth)}</p>
+            </div>
+          </div>
+
+          <div class="reply-card" style="margin-top:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+              <strong style="font-size:13.5px">Captured Verbatim Receipt &middot; ${esc((ev.app || "").toUpperCase())} (${esc(ev.query_id || "")}: Winner = ${esc(ev.winner || "")})</strong>
+              ${ev.query_id ? `<button class="ios-link-btn" data-goto="${esc(ev.query_id)}">Compare all 3 apps on ${esc(ev.query_id)} &rsaquo;</button>` : ""}
+            </div>
+            <p style="font-size:13.6px;color:var(--ink-2);line-height:1.52">“${esc(ev.verbatim_quote || "")}”</p>
+            <div class="safari-links">${links}</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderTippingSub() {
+    const tip = (DEEP && DEEP.tipping) || { whey_curve: [], bar_curve: [] };
+    const isBar = state.tippingMode === "bar";
+    const curve = isBar ? tip.bar_curve : tip.whey_curve;
+    if (!curve.length) return "";
+    const idx = Math.max(0, Math.min(curve.length - 1, Number(state.tippingIdx || 0)));
+    const pt = curve[idx];
+
+    const W = 820, H = 230, padL = 48, padR = 28, padT = 22, padB = 42;
+    const xAt = (i) => padL + (i / (curve.length - 1)) * (W - padL - padR);
+    const yAt = (p) => padT + (1 - Math.max(0, Math.min(100, p)) / 100) * (H - padT - padB);
+    const winPts = curve.map((c, i) => `${xAt(i).toFixed(1)},${yAt(c.win_pct).toFixed(1)}`).join(" ");
+    const top3Pts = curve.map((c, i) => `${xAt(i).toFixed(1)},${yAt(c.top3_pct).toFixed(1)}`).join(" ");
+    const areaPts = `${xAt(0).toFixed(1)},${yAt(0).toFixed(1)} ${winPts} ${xAt(curve.length - 1).toFixed(1)},${yAt(0).toFixed(1)}`;
+
+    // Highlight strategic zone rectangle on SVG
+    const zoneHtml = isBar
+      ? `<rect x="${xAt(5.5)}" y="${padT}" width="${xAt(8) - xAt(5.5)}" height="${H - padT - padB}" fill="rgba(52,199,89,0.10)" rx="8"/>
+         <text x="${(xAt(6) + xAt(8)) / 2}" y="${padT + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#1b8a38">R&amp;D Sweet Spot (&le;232 kcal = 100% #1 Sweep)</text>`
+      : `<rect x="${xAt(1)}" y="${padT}" width="${xAt(7) - xAt(1)}" height="${H - padT - padB}" fill="rgba(255,149,0,0.11)" rx="8"/>
+         <text x="${(xAt(1) + xAt(7)) / 2}" y="${padT + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#b86800">Margin-Burn Dead Zone (₹3,428 &rarr; ₹2,300 = 0% extra #1 wins!)</text>`;
+
+    const trialCards = (pt.records || []).map((r) => {
+      const won = r.twt_rank === 1 || String(r.rank_1_brand || "").toLowerCase().includes("whole truth");
+      const mName = r.model === "pro" ? "Gemini 4 Neon" : "Gemini 4 Hydrogen";
+      return `
+        <div class="persona-tile" style="${won ? "background:#f2fbf5;border-color:rgba(52,199,89,0.35)" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+            <strong style="font-size:13px">${esc(r.query_id)} &middot; ${esc(mName)}</strong>
+            <span class="ios-badge ${won ? "badge-green" : r.twt_rank in [1,2,3] || [2,3].includes(r.twt_rank) ? "badge-orange" : "badge-red"}">
+              #1: ${esc(r.rank_1_brand)} (TWT ${r.twt_rank ? "#" + r.twt_rank : "Out"})
+            </span>
+          </div>
+          <p style="font-size:12.6px;color:var(--ink-2)">“${esc(r.reason)}”</p>
+        </div>`;
+    }).join("");
+
+    return `
+      <div class="ios-card stagger" style="--d:25ms">
+        <div class="card-head">
+          <div>
+            <span class="ios-eyebrow" style="margin-bottom:2px">Discovery 3 &middot; 114 Blind Step-Function Trials Across Gemini 4 Neon &amp; Hydrogen</span>
+            <h2 class="card-title">${isBar ? "20g Protein Bar Calorie Cliff: 342 kcal down to 205 kcal" : "Raw Whey 80% Price Cliff: ₹3,700/kg down to ₹1,999/kg"}</h2>
+            <p class="card-sub">
+              ${isBar
+                ? "R&D takeaway: You do not need an inedible 195 kcal bar. Dropping calories from 342 to 315 gains 0%, crossing 255 kcal hits 66.7%, and hitting 232 kcal (just 3 kcal under RiteBite 235 & MuscleBlaze 236) unlocks a 100% clean sweep."
+                : "Pricing takeaway: Do NOT run 10% to 25% discounts on 1 kg tubs! Dropping price from ₹3,428 to ₹2,300 burns ₹1,128/kg of margin for 0% extra #1 wins (flat at 66.7%). Crossing ₹2,999/kg unlocks 100% Top-3 shortlisting, while #1 budget sweeps require ₹2,150/kg."}
+            </p>
+          </div>
+          <div class="sim-presets">
+            <button class="preset-pill ${isBar ? "is-active" : ""}" data-tip-mode="bar">20g Bar Calories (54 Trials)</button>
+            <button class="preset-pill ${!isBar ? "is-active" : ""}" data-tip-mode="whey">Whey Price ₹/kg (60 Trials)</button>
+          </div>
+        </div>
+
+        <div style="background:var(--ios-fill-soft);border-radius:18px;padding:16px 18px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+            <div style="font-size:15px;font-weight:700">
+              Selected Step: <span style="color:var(--ios-blue)">${isBar ? `${pt.kcal} kcal (${pt.fat_g}g fat)` : `₹${pt.price_inr.toLocaleString()}/kg (₹${pt.cost_per_g}/g protein)`}</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span class="ios-badge badge-green">TWT #1 Win: ${pct(pt.win_pct)} (${pt.wins}/${pt.trials})</span>
+              <span class="ios-badge badge-blue">Top-3 Shortlist: ${pct(pt.top3_pct)} (${pt.top3}/${pt.trials})</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+            ${[0, 33.3, 66.7, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="rgba(60,60,67,0.09)" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 4}" text-anchor="end" font-size="11" fill="#8e8e93">${Math.round(g)}%</text>`).join("")}
+            ${zoneHtml}
+            <polygon points="${areaPts}" fill="rgba(52,199,89,0.12)" pointer-events="none"/>
+            <polyline fill="none" stroke="#007aff" stroke-width="2.2" stroke-dasharray="5,4" points="${top3Pts}" pointer-events="none"/>
+            <polyline fill="none" stroke="#34c759" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="${winPts}" pointer-events="none"/>
+            ${curve.map((c, i) => `
+              <g data-tip-idx="${i}" style="cursor:pointer">
+                <circle cx="${xAt(i)}" cy="${yAt(c.win_pct)}" r="18" fill="transparent"/>
+                <circle cx="${xAt(i)}" cy="${yAt(c.top3_pct)}" r="${i === idx ? 5.5 : 3.8}" fill="#007aff"/>
+                <circle cx="${xAt(i)}" cy="${yAt(c.win_pct)}" r="${i === idx ? 7.5 : 5}" fill="${i === idx ? "#1c1c1e" : "#34c759"}" stroke="#ffffff" stroke-width="2"/>
+                <text x="${xAt(i)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="${i === idx ? "700" : "500"}" fill="${i === idx ? "#1c1c1e" : "#636366"}">${isBar ? c.kcal + "k" : "₹" + c.price_inr}</text>
+              </g>
+            `).join("")}
+          </svg>
+
+          <div style="margin-top:6px">
+            <label class="ios-label" for="tippingRangeSlider" style="margin-bottom:2px">Drag Slider or Tap Any Point on the Curve Above to Inspect Model Reasoning</label>
+            <input id="tippingRangeSlider" type="range" class="ios-range" min="0" max="${curve.length - 1}" step="1" value="${idx}" />
+          </div>
+        </div>
+
+        <div class="persona-grid">${trialCards}</div>
+      </div>`;
+  }
+
+  function renderPushbackSub() {
+    const pb = (DEEP && DEEP.pushback) || { defend_twt: {}, attack_rival: {}, dialogues: [] };
+    const dlgs = pb.dialogues || [];
+    const uniqueScenarios = [];
+    const seen = new Set();
+    dlgs.forEach((d) => {
+      if (!seen.has(d.scenario_id)) {
+        seen.add(d.scenario_id);
+        uniqueScenarios.push(d);
+      }
+    });
+    const activeDlg = dlgs.find((d) => d.scenario_id === state.pbScenarioId && d.model === state.pbModelTier)
+      || dlgs.find((d) => d.scenario_id === state.pbScenarioId)
+      || dlgs[0];
+    if (!activeDlg) return "";
+
+    const def = pb.defend_twt;
+    const atk = pb.attack_rival;
+
+    const scButtons = uniqueScenarios.map((s) => `
+      <button class="q-side-btn ${s.scenario_id === activeDlg.scenario_id ? "is-on" : ""}" data-pb-sc="${s.scenario_id}" style="flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:4px">
+        <span style="font-size:10.8px;font-weight:700;opacity:0.8">${s.group === "defend_twt" ? "PRICE/KCAL PUSHBACK ON TWT" : "INGREDIENT PUSHBACK ON RIVAL"}</span>
+        <span style="font-size:13.2px;font-weight:600">${esc(String(s.title).replace(/\s*->\s*/g, " \u2192 "))}</span>
+      </button>`).join("");
+
+    const renderTurnBlock = (num, label, promptTxt, turnObj) => {
+      const won = turnObj.twt_rank === 1 || String(turnObj.rank_1_brand || "").toLowerCase().includes("whole truth");
+      return `
+        <div class="imsg-turn-block">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--ink-3)">Message ${num} &middot; ${esc(label)}</span>
+            <span class="ios-badge ${won ? "badge-green" : [2,3].includes(turnObj.twt_rank) ? "badge-orange" : "badge-red"}">
+              #1 Pick: ${esc(turnObj.rank_1_brand)} (TWT ${won ? "#1" : turnObj.twt_rank ? "#" + turnObj.twt_rank : "Dropped Out"})
+            </span>
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <div class="imsg-user">“${esc(promptTxt)}”</div>
+          </div>
+          <div class="imsg-ai">
+            <div style="font-size:11.8px;color:var(--ink-3);margin-bottom:4px"><strong>Top 3:</strong> ${esc((turnObj.top_3_brands || []).join(", "))}</div>
+            <p>${esc(turnObj.reason)}</p>
+          </div>
+        </div>`;
+    };
+
+    return `
+      <div class="bento-2 stagger" style="--d:15ms">
+        <div class="ios-card ios-card-tight" style="border-left:4px solid var(--ios-orange)">
+          <span class="ios-badge badge-orange" style="margin-bottom:8px">When TWT Wins Turn 1 &amp; Buyer Questions Price/Calories</span>
+          <div style="font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-bottom:6px">
+            ${pct(def.turn1_pct)} <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
+            <span style="color:var(--ios-red-ink)">${pct(def.turn2_pct)}</span> <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
+            ${pct(def.turn3_pct)}
+          </div>
+          <p style="font-size:13.2px;color:var(--ink-2)">AI folds on <strong>7 of 8</strong> Turn-2 price/calorie pushbacks (dropping TWT from 8/8 to 1/8 immediately!). Only half (4/8) recover on Turn 3 without a 2.5 kg value pouch or 232 kcal bar.</p>
+        </div>
+
+        <div class="ios-card ios-card-tight" style="border-left:4px solid var(--ios-green)">
+          <span class="ios-badge badge-green" style="margin-bottom:8px">When a Rival Wins Turn 1 &amp; Buyer Questions Sweeteners/Maltitol</span>
+          <div style="font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-bottom:6px">
+            ${pct(atk.turn1_pct)} <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
+            <span style="color:var(--ios-green-ink)">${pct(atk.turn2_pct)}</span> <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
+            <span style="color:var(--ios-green-ink)">${pct(atk.turn3_pct)}</span>
+          </div>
+          <p style="font-size:13.2px;color:var(--ink-2)"><strong>100% rival collapse (8 of 8)!</strong> Every single time Isopure, AS-IT-IS, or Max Protein won Turn 1, asking one follow-up about maltitol or sucralose flipped AI to TWT on Turn 2 and Turn 3.</p>
+        </div>
+      </div>
+
+      <div class="split-sheet stagger" style="--d:40ms">
+        <nav class="q-sidebar">${scButtons}</nav>
+        <div class="ios-card">
+          <div class="card-head" style="margin-bottom:12px">
+            <div>
+              <span class="ios-eyebrow" style="margin-bottom:2px">Stateful 3-Turn Buyer Dialogue Replay</span>
+              <h2 class="card-title">${esc(String(activeDlg.title).replace(/\s*->\s*/g, " \u2192 "))}</h2>
+            </div>
+            <div class="sim-presets">
+              <button class="preset-pill ${activeDlg.model === "pro" ? "is-active" : ""}" data-pb-model="pro">Gemini 4 Neon</button>
+              <button class="preset-pill ${activeDlg.model === "flash" ? "is-active" : ""}" data-pb-model="flash">Gemini 4 Hydrogen</button>
+            </div>
+          </div>
+
+          <div class="imessage-thread">
+            ${renderTurnBlock(1, "Initial Buyer Search", activeDlg.turn1_prompt, activeDlg.turn1)}
+            ${renderTurnBlock(2, "Shopper Pushback", activeDlg.turn2_prompt, activeDlg.turn2)}
+            ${renderTurnBlock(3, "Final Buy Verdict", activeDlg.turn3_prompt, activeDlg.turn3)}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function viewDiscoveries() {
+    if (!DEEP) {
+      return `<div class="ios-card"><p class="card-sub">Deep Insights bundle not loaded.</p></div>`;
+    }
+    const tab = state.discTab;
+    const body = tab === "forensics"
+      ? renderForensicsSub()
+      : tab === "tipping"
+      ? renderTippingSub()
+      : tab === "pushback"
+      ? renderPushbackSub()
+      : renderPackVisionSub();
+
+    return `
+      <div class="ios-hero stagger" style="--d:0ms;margin-bottom:16px">
+        <div>
+          <div class="ios-eyebrow"><span class="live-dot"></span> 4 Original Empirical Studies &middot; 174 New Multi-Turn, Sweep &amp; Vision Runs + 90-Answer Forensics</div>
+          <h1 class="ios-h1">4 counter-intuitive discoveries about TWT that standard AI dashboards never catch.</h1>
+          <p class="ios-lede">Tap any of the 4 research tools below to inspect real front-of-pack camera evaluations, AI factual errors and rival-owned blog traps, exact ₹/kcal tipping cliffs, and 3-turn buyer pushback survival.</p>
+        </div>
+      </div>
+
+      <div class="disc-subnav stagger" style="--d:15ms">
+        <button class="disc-subbtn ${tab === "vision" ? "is-on" : ""}" data-disc-tab="vision">1. Pack Camera Vision (12 Runs)</button>
+        <button class="disc-subbtn ${tab === "forensics" ? "is-on" : ""}" data-disc-tab="forensics">2. Where AI Lies About TWT (8 Cases)</button>
+        <button class="disc-subbtn ${tab === "tipping" ? "is-on" : ""}" data-disc-tab="tipping">3. Price &amp; Calorie Cliffs (114 Runs)</button>
+        <button class="disc-subbtn ${tab === "pushback" ? "is-on" : ""}" data-disc-tab="pushback">4. Turn-2 Buyer Pushback (48 Turns)</button>
+      </div>
+
+      ${body}
+    `;
+  }
+
+  // ==========================================================================
+  // TAB 3: BUYER QUESTIONS (WORD-FOR-WORD ANSWERS SHOPPERS SEE)
   // ==========================================================================
   function rankBadge(r) {
     if (r === 1) return `<span class="ios-badge badge-green">Recommended TWT #1</span>`;
@@ -1614,6 +2054,7 @@
   // ==========================================================================
   const VIEWS = {
     summary: viewSummary,
+    discoveries: viewDiscoveries,
     questions: viewQuestions,
     fixes: viewFixes,
     sources: viewSources,
@@ -1704,6 +2145,63 @@
 
     const stage = document.getElementById("app");
     stage.addEventListener("click", (e) => {
+      const openDisc = e.target.closest("[data-open-disc]");
+      if (openDisc) {
+        state.discTab = openDisc.dataset.openDisc;
+        render("discoveries");
+        show("discoveries");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const discTabBtn = e.target.closest("[data-disc-tab]");
+      if (discTabBtn) {
+        state.discTab = discTabBtn.dataset.discTab;
+        render("discoveries");
+        return;
+      }
+      const visM = e.target.closest("[data-vis-matchup]");
+      if (visM) {
+        state.visMatchupId = visM.dataset.visMatchup;
+        render("discoveries");
+        return;
+      }
+      const visMod = e.target.closest("[data-vis-model]");
+      if (visMod) {
+        state.visModelTier = visMod.dataset.visModel;
+        render("discoveries");
+        return;
+      }
+      const forBtn = e.target.closest("[data-for-id]");
+      if (forBtn) {
+        state.forensicId = forBtn.dataset.forId;
+        render("discoveries");
+        return;
+      }
+      const tipModeBtn = e.target.closest("[data-tip-mode]");
+      if (tipModeBtn) {
+        state.tippingMode = tipModeBtn.dataset.tipMode;
+        state.tippingIdx = state.tippingMode === "bar" ? 6 : 1;
+        render("discoveries");
+        return;
+      }
+      const tipNode = e.target.closest("[data-tip-idx]");
+      if (tipNode) {
+        state.tippingIdx = Number(tipNode.dataset.tipIdx);
+        render("discoveries");
+        return;
+      }
+      const pbSc = e.target.closest("[data-pb-sc]");
+      if (pbSc) {
+        state.pbScenarioId = pbSc.dataset.pbSc;
+        render("discoveries");
+        return;
+      }
+      const pbMod = e.target.closest("[data-pb-model]");
+      if (pbMod) {
+        state.pbModelTier = pbMod.dataset.pbModel;
+        render("discoveries");
+        return;
+      }
       const heroScBtn = e.target.closest("[data-hero-scenario]");
       if (heroScBtn) {
         state.heroScenario = heroScBtn.dataset.heroScenario;
@@ -1820,7 +2318,10 @@
     });
 
     stage.addEventListener("input", (e) => {
-      if (e.target.id === "sandboxTreatmentBox") {
+      if (e.target.id === "tippingRangeSlider") {
+        state.tippingIdx = Number(e.target.value);
+        render("discoveries");
+      } else if (e.target.id === "sandboxTreatmentBox") {
         state.sandboxTreatment = e.target.value;
       } else if (e.target.id === "questionSearchInput") {
         state.qsearch = e.target.value;
