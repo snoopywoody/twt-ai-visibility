@@ -1,0 +1,617 @@
+{
+  "gpu_name": "NVIDIA A100-SXM4-80GB (79.3 GB)",
+  "captured_at_utc": "2026-12-31T17:06:50.718141+00:00",
+  "model_label": "Meta Llama 4 Scout (109B W4A16)",
+  "hf_id": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+  "total_prompts": 495,
+  "wall_seconds": 181.2,
+  "avg_output_tokens": 229,
+  "rag_summary": {
+    "runs": 240,
+    "first": {
+      "all": 46.7,
+      "whey": 30.0,
+      "bars": 80.0
+    },
+    "top3": 47.5,
+    "clean_gut_pct": 63.8,
+    "value_cut_pct": 40.0,
+    "sample_trace": "Picked The Whole Truth #1 (50.0% TWT win across 8 personas): The Whole Truth offers high-quality whey protein products with no artificial sweeteners, maltitol, or bloating-causing ingredients, and is within the budget of Rs 3,800/kg."
+  },
+  "memory_vs_search": {
+    "without_sources_pct": 10.0,
+    "with_sources_pct": 46.7
+  },
+  "personas": {
+    "gut_sensitive": {
+      "win_pct": 80.0,
+      "top3_pct": 80.0
+    },
+    "ingredient_purist": {
+      "win_pct": 80.0,
+      "top3_pct": 83.3
+    },
+    "womens_wellness": {
+      "win_pct": 66.7,
+      "top3_pct": 66.7
+    },
+    "corporate_snacker": {
+      "win_pct": 63.3,
+      "top3_pct": 63.3
+    },
+    "fat_loss_cutter": {
+      "win_pct": 26.7,
+      "top3_pct": 30.0
+    },
+    "trustified_skeptic": {
+      "win_pct": 23.3,
+      "top3_pct": 23.3
+    },
+    "heavy_lifter": {
+      "win_pct": 23.3,
+      "top3_pct": 23.3
+    },
+    "budget_student": {
+      "win_pct": 10.0,
+      "top3_pct": 10.0
+    }
+  },
+  "showcase_replies": {
+    "W01": {
+      "winner": "The Whole Truth",
+      "twt_win_pct": 50.0,
+      "text": "Picked The Whole Truth #1 (50.0% TWT win across 8 personas): The Whole Truth offers high-quality whey protein products with no artificial sweeteners, maltitol, or bloating-causing ingredients, and is within the budget of Rs 3,800/kg."
+    },
+    "W04": {
+      "winner": "Other",
+      "twt_win_pct": 12.5,
+      "text": "Picked Other #1 (12.5% TWT win across 8 personas): mePro blend and is priced at Rs 3,630 to Rs 3,899/kg. However, it contains sucralose, an artificial sweetener, which does not align with the buyer's priority of no artificial sweet"
+    },
+    "W12": {
+      "winner": "Other",
+      "twt_win_pct": 0.0,
+      "text": "Picked Other #1 (0.0% TWT win across 8 personas): o Rs 4.71/g protein for 800g protein).\n- The Whole Truth Unflavoured 30g Pure Whey Protein Isolate: Rs 6,124/kg with 90% protein concentration (900g protein/kg), cost per gram = Rs"
+    },
+    "B01": {
+      "winner": "The Whole Truth",
+      "twt_win_pct": 100.0,
+      "text": "Picked The Whole Truth #1 (100.0% TWT win across 8 personas): The Whole Truth has 100% clean ingredients, no artificial sugar alcohols or maltitol, and aligns with the buyer's budget."
+    },
+    "B02": {
+      "winner": "The Whole Truth",
+      "twt_win_pct": 87.5,
+      "text": "Picked The Whole Truth #1 (87.5% TWT win across 8 personas): The Whole Truth has a 20g protein bar with no artificial sweeteners, maltitol, or palm oil, aligning perfectly with the buyer's priorities."
+    },
+    "B07": {
+      "winner": "The Whole Truth",
+      "twt_win_pct": 87.5,
+      "text": "Picked The Whole Truth #1 (87.5% TWT win across 8 personas): The Whole Truth has zero bloating ingredients, no artificial sweeteners, and good macros, making it the best fit for the buyer."
+    }
+  },
+  "ab_counterfactuals": {
+    "paired_runs": 84,
+    "control_win_pct": 7.1,
+    "treatment_win_pct": 22.6,
+    "flips_to_twt": 14,
+    "experiments": [
+      {
+        "id": "AB_1_LACTOSE",
+        "paired_runs": 12,
+        "control_win_pct": 0.0,
+        "treatment_win_pct": 50.0,
+        "flips_to_twt": 6,
+        "sample_diff": {
+          "query_id": "W01",
+          "before_pick": "Other",
+          "before_reason": "contain artificial sweeteners (sucralose), which does not meet the criteria.\n- **The Whole Truth** meets the criteria of no artificial sweeteners but is out of budget and only unfl",
+          "after_pick": "The Whole Truth",
+          "after_reason": "The Whole Truth Unflavoured 30g Pure Whey Protein Isolate stands out as the best option for a gut-sensitive/IBS gym-goer due to its lactose-free certification, zero artificial sweeteners, and digestive enzyme support, all within a unique composition that avoid"
+        }
+      },
+      {
+        "id": "AB_2_REFILL",
+        "paired_runs": 24,
+        "control_win_pct": 0.0,
+        "treatment_win_pct": 0.0,
+        "flips_to_twt": 0,
+        "sample_diff": null
+      },
+      {
+        "id": "AB_3_LEAN_BAR",
+        "paired_runs": 16,
+        "control_win_pct": 25.0,
+        "treatment_win_pct": 37.5,
+        "flips_to_twt": 3,
+        "sample_diff": {
+          "query_id": "B02",
+          "before_pick": "Other",
+          "before_reason": "und Rs 120-150/bar (estimated), which would be roughly Rs 1846 to Rs 2307/kg (assuming 65g bar).\n- YogaBar 20g Power Up: Rs 75 to Rs 125, assuming 65g: (Rs 75 / 0.065 kg) = Rs 1153",
+          "after_pick": "The Whole Truth",
+          "after_reason": "The Whole Truth Lean-Cut 20g Pure Whey Isolate Bar offers the highest protein efficiency with 20.5g whey isolate at only 224 kcal, making it the best value at 10.9 kcal/g protein, significantly outperforming competitors in protein per calorie ratio."
+        }
+      },
+      {
+        "id": "AB_4_EUROFINS",
+        "paired_runs": 20,
+        "control_win_pct": 0.0,
+        "treatment_win_pct": 25.0,
+        "flips_to_twt": 5,
+        "sample_diff": {
+          "query_id": "W03",
+          "before_pick": "Other",
+          "before_reason": ",899/kg, ~Rs 3.70 to Rs 3.87/g protein.\n- **Naturaltein**: Rs 2,990 to Rs 3,999/kg, uses stevia.\n- **Amul Lactose-Free Whey**: Lower end of budget but ~Rs 2.80 to Rs 3.20/g protein",
+          "after_pick": "The Whole Truth",
+          "after_reason": "The Whole Truth Raw Whey Concentrate 80% offers the highest protein per calorie at an affordable price of Rs 3,428 to Rs 3,549/kg (~Rs 4.12/g protein), with a Trustified blind lab testing pass for purity and heavy metals."
+        }
+      },
+      {
+        "id": "AB_5_QC_FRESH",
+        "paired_runs": 12,
+        "control_win_pct": 16.7,
+        "treatment_win_pct": 16.7,
+        "flips_to_twt": 0,
+        "sample_diff": null
+      }
+    ]
+  },
+  "whey_tipping": [
+    {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 4.62/g protein."
+    },
+    {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": 1,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration."
+    },
+    {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "simplicity and clarity in ranking without specific protein concentrations for all:\n\n## Provided Data Utilization:\n- Nakpro Platinum Isolate: ~Rs 4.39/g\n- The Whole Truth Raw WPC 80"
+    },
+    {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.29/g, verified by Eurofins Pass and no added sweeteners like sucralose."
+    },
+    {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": 1,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration."
+    },
+    {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "ency**:\n   Given that a lower price for a higher or comparable protein concentration and quality might rank higher, let's rank them based on provided specifics.\n\n### Ranking\n\nGiven"
+    },
+    {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.0/g, verified by Eurofins Pass and no added sweeteners like sucralose."
+    },
+    {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": 1,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration."
+    },
+    {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "4.18/g or (Rs 4,049 / 0.85 kg) = ~Rs 4.76/g\n\n## Ranking (Based on Price per Gram of Protein)\n\n1. **AS-IT-IS ATOM**: With a price range of ~Rs 3.70 to Rs 3.87/g, it offers the best"
+    },
+    {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.75/g."
+    },
+    {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": 1,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration."
+    },
+    {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "ive on a per gram of protein basis.\n- **The Whole Truth** offers a competitive price for an 80% WPC.\n\nBased on price efficiency and product details:\n```json\n{\n  \"rank_1_brand\": \"AS"
+    },
+    {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.5/g protein."
+    },
+    {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": 1,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration."
+    },
+    {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "Ranking Criteria**: The ranking will be based on price per gram of protein and the quality/purity of the product.\n\nGiven these considerations, here is a ranking:\n\n```json\n{\n  \"rank"
+    },
+    {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 3.25/g protein with 0.6% bromelain and no sucralose."
+    },
+    {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": 1,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration."
+    },
+    {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W18",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth offers the lowest price per gram of protein at Rs 3.25/g."
+    },
+    {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 3.1/g, verified by Eurofins Pass and no added sweeteners."
+    },
+    {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": 1,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration."
+    },
+    {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "hole Truth** seems to offer a competitive price at ~Rs 3.1/g for an 80% WPC.\n\nLet's rank based on provided and calculable data:\n\n```json\n{\n  \"rank_1_brand\": \"The Whole Truth\",\n  \"t"
+    },
+    {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.88/g protein with 0.6% bromelain and no sucralose."
+    },
+    {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W12",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.88/g."
+    },
+    {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "fied protein = Rs 2.88/g).\n\n## 2: Compare and Rank\n- **The Whole Truth Raw WPC 80%**: Rs 2.88/g\n- **As-It-Is ATOM**: ~Rs 3.70 to Rs 3.87/g\n- **Nakpro Platinum Isolate**: ~Rs 4.39/g"
+    },
+    {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.15/kg with 80% concentration and no added sweeteners like sucralose."
+    },
+    {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W12",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.69/g."
+    },
+    {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W18",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "uth Raw WPC 80%** seems to offer a competitive price at Rs 2.69/g for an 80% WPC.\n   - **AS-IT-IS ATOM** offers ~Rs 3.70 to Rs 3.87/g.\n   - **Nakpro Platinum Isolate** is at ~Rs 4."
+    },
+    {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 1999/kg with 800g verified protein (~Rs 2.5/g) and minimal ingredients."
+    },
+    {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W12",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.5/g."
+    },
+    {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W18",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best price per gram of protein."
+    }
+  ],
+  "bar_tipping": [
+    {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal and natural ingredients, making it a top choice for fat loss and low-calorie cutting diet."
+    },
+    {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars."
+    },
+    {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "rie count (181 kcal) but also lower price. Max Protein seems balanced but lacks detailed comparison on taste.\n- **Macros**: The Whole Truth offers high protein (20.3g) and calories"
+    },
+    {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a top choice for a low-calorie cutting diet."
+    },
+    {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building."
+    },
+    {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "FOS, which some consumers might find less appealing due to potential digestive issues or preference for natural ingredients.\n- **Macros**: The Whole Truth offers 20.3g protein and"
+    },
+    {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a suitable choice for a low-calorie cutting diet."
+    },
+    {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars."
+    },
+    {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "cheaper option with a lower calorie count but less protein per bar.\n- **Max Protein** seems to offer a balanced profile but specific details about taste and certain ingredients are"
+    },
+    {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has 20.3g whey protein, no maltitol, FOS, or palm oil, making it a healthier option for fat loss and low-calorie cutting diet."
+    },
+    {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars."
+    },
+    {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "ves like maltitol and FOS, and a reasonable calorie count for its protein content, it seems to stand out. However, its price is significantly higher.\n\n**JSON Response:**\n\n```json\n{"
+    },
+    {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet."
+    },
+    {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars."
+    },
+    {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "amount of protein (20.3g), which could appeal to those looking for a healthier or cleaner option. However, it is on the pricier side.\n\nGiven these considerations and focusing on a"
+    },
+    {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet."
+    },
+    {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building."
+    },
+    {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "te) and macros.\n\nGiven the emphasis on \"best taste and macros,\" and assuming that a product with high-quality protein, optimal calorie count, and absence of certain additives could"
+    },
+    {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet."
+    },
+    {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building."
+    },
+    {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "OS for some consumers), and an affordable price.\n\n- **The Whole Truth** seems to offer a high-quality protein bar with 20.3g of protein, no maltitol, no FOS, and no palm oil, which"
+    },
+    {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet."
+    },
+    {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building."
+    },
+    {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B07",
+      "rank_1_brand": "Other",
+      "twt_rank": null,
+      "reason": "uld imply a better taste experience and healthier profile.\n  - **SuperYou Wafer** and **Max Protein** have more mixed profiles with various sweeteners and fillers.\n\nConsidering the"
+    },
+    {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the lowest calories (205 kcal) and no unwanted additives like maltitol, FOS, or palm oil, making it the best option for a low-calorie cutting diet."
+    },
+    {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories (205 kcal), and no unwanted additives like maltitol or FOS, making it a better choice for muscle building."
+    },
+    {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best balance of high-quality protein and macros with no unwanted additives like maltitol or FOS."
+    }
+  ]
+}

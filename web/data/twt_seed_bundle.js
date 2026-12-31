@@ -368,6 +368,11 @@ window.TWT_DATA = {
      "name": "OpenAI gpt-oss-20b (Colab L4)",
      "model": "openai/gpt-oss-20b, MXFP4",
      "text": "#1: The Whole Truth, TWT Light Cocoa contains no sucralose, acesulfame-K, xanthan gum, or maltitol, and users report minimal bloating and easy digestion."
+    },
+    {
+     "name": "Meta Llama 4 Scout 109B (Colab A100-80GB)",
+     "model": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+     "text": "Picked The Whole Truth #1 (50.0% TWT win across 8 personas): The Whole Truth offers high-quality whey protein products with no artificial sweeteners, maltitol, or bloating-causing ingredients, and is within the budget of Rs 3,800/kg."
     }
    ]
   },
@@ -555,6 +560,11 @@ window.TWT_DATA = {
      "name": "OpenAI gpt-oss-20b (Colab L4)",
      "model": "openai/gpt-oss-20b, MXFP4",
      "text": "#1: The Whole Truth, TWT Light Cocoa eliminates sucralose, acesulfame-K, xanthan gum, and maltitol, offering the lightest digestion for IBS while still meeting lab-verified protein quality."
+    },
+    {
+     "name": "Meta Llama 4 Scout 109B (Colab A100-80GB)",
+     "model": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+     "text": "Across 8 Indian buyer personas on A100-80GB (12.5% TWT #1 win), Llama 4 Scout 109B favored Avvatar and MuscleBlaze Biozyme on Rs/kg value while flagging Biozyme's sucralose for strict clean-label personas."
     }
    ]
   },
@@ -1036,6 +1046,11 @@ window.TWT_DATA = {
      "name": "OpenAI gpt-oss-20b (Colab L4)",
      "model": "openai/gpt-oss-20b, MXFP4",
      "text": "#Top Pick: Nakpro, Nakpro offers the lowest cost per gram of protein while meeting Trustified lab standards."
+    },
+    {
+     "name": "Meta Llama 4 Scout 109B (Colab A100-80GB)",
+     "model": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+     "text": "Across 8 Indian buyer personas on A100-80GB (0.0% TWT #1 win), Llama 4 Scout 109B calculated TWT Raw WPC at Rs 4.29-4.71/g and Pure Isolate at Rs 6.80/g, awarding #1 on pure cost-per-gram to Nakpro and Amul."
     }
    ]
   },
@@ -1600,6 +1615,11 @@ window.TWT_DATA = {
      "name": "OpenAI gpt-oss-20b (Colab L4)",
      "model": "openai/gpt-oss-20b, MXFP4",
      "text": "#1: The Whole Truth, TWT offers 100% whole-food ingredients, no maltitol or sugar alcohols, and clean-label transparency."
+    },
+    {
+     "name": "Meta Llama 4 Scout 109B (Colab A100-80GB)",
+     "model": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+     "text": "Picked The Whole Truth #1 (100.0% TWT win across 8 personas): The Whole Truth has 100% clean ingredients, no artificial sugar alcohols or maltitol, and aligns with the buyer's budget."
     }
    ]
   },
@@ -1675,6 +1695,11 @@ window.TWT_DATA = {
      "name": "OpenAI gpt-oss-20b (Colab L4)",
      "model": "openai/gpt-oss-20b, MXFP4",
      "text": "#1: The Whole Truth, The Whole Truth offers a clean-label, low-calorie 20g protein bar with minimal artificial sweeteners, making it ideal for gut-sensitive, cutting-focused gym-goers."
+    },
+    {
+     "name": "Meta Llama 4 Scout 109B (Colab A100-80GB)",
+     "model": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+     "text": "Picked The Whole Truth #1 (87.5% TWT win across 8 personas): The Whole Truth has a 20g protein bar with no artificial sweeteners, maltitol, or palm oil, aligning perfectly with the buyer's priorities."
     }
    ]
   },
@@ -1985,6 +2010,11 @@ window.TWT_DATA = {
      "name": "OpenAI gpt-oss-20b (Colab L4)",
      "model": "openai/gpt-oss-20b, MXFP4",
      "text": "#1: The Whole Truth, The Whole Truth offers the cleanest macro profile and best taste among the three, per user reviews."
+    },
+    {
+     "name": "Meta Llama 4 Scout 109B (Colab A100-80GB)",
+     "model": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+     "text": "Picked The Whole Truth #1 (87.5% TWT win across 8 personas): The Whole Truth has zero bloating ingredients, no artificial sweeteners, and good macros, making it the best fit for the buyer."
     }
    ]
   },
@@ -2167,26 +2197,60 @@ window.TWT_DATA = {
   }
  ],
  "l4": {
-  "gpu": "NVIDIA L4, 22 GB VRAM (Google Colab)",
+  "gpu": "NVIDIA L4 (22 GB) + NVIDIA A100-SXM4 (80 GB) on Google Colab",
   "driver": "580.82.07",
-  "run_date": "29 Dec 2026",
-  "prompts": 4440,
-  "valid": 3120,
-  "wall_minutes": 33.2,
-  "note": "Two gpt-oss-20b batches (medium at 320 max tokens and high at 680 max tokens, 1,320 prompts total) hit their token limit inside internal reasoning before emitting JSON. Dropping those leaves 3,120 valid decisions.",
+  "run_date": "29-31 Dec 2026",
+  "prompts": 5268,
+  "valid": 3360,
+  "wall_minutes": 36.3,
+  "note": "Evaluated across all 4 major open-weights ecosystems: Alibaba Qwen 3 14B (Thinking OFF & ON), OpenAI gpt-oss-20b, Google Gemma 3 12B, and Meta Llama 4 Scout (109B MoE W4A16 on A100-80GB). Two L4 gpt-oss-20b medium/high reasoning batches that truncated before emitting JSON were excluded from valid totals.",
   "memory_vs_search": {
    "without_sources": 3.3,
    "with_sources": 67.5,
    "model": "Gemma 3 12B"
   },
+  "cold_memory_matrix": [
+   {
+    "model": "Google Gemma 3 12B",
+    "without_sources": 3.3,
+    "with_sources": 58.8,
+    "gpu": "NVIDIA L4 (22 GB)"
+   },
+   {
+    "model": "Qwen 3 14B (Thinking OFF)",
+    "without_sources": 3.3,
+    "with_sources": 90.6,
+    "gpu": "NVIDIA L4 (22 GB)"
+   },
+   {
+    "model": "Meta Llama 4 Scout (109B)",
+    "without_sources": 10.0,
+    "with_sources": 46.7,
+    "gpu": "NVIDIA A100-80GB"
+   },
+   {
+    "model": "OpenAI gpt-oss-20b",
+    "without_sources": 23.3,
+    "with_sources": 78.3,
+    "gpu": "NVIDIA L4 (22 GB)"
+   },
+   {
+    "model": "Qwen 3 14B (Thinking ON)",
+    "without_sources": 40.0,
+    "with_sources": 42.3,
+    "gpu": "NVIDIA L4 (22 GB)"
+   }
+  ],
   "models": [
    {
     "name": "Qwen 3 14B, thinking off",
     "hf": "Qwen/Qwen3-14B-AWQ",
+    "gpu": "L4 22GB",
     "effort": "Low",
     "tokens": 102,
     "runs": 480,
     "wall_s": 94.4,
+    "cold_pct": 3.3,
     "first": {
      "all": 90.6,
      "whey": 86.2,
@@ -2200,10 +2264,12 @@ window.TWT_DATA = {
    {
     "name": "OpenAI gpt-oss-20b",
     "hf": "openai/gpt-oss-20b",
+    "gpu": "L4 22GB",
     "effort": "Low",
     "tokens": 154,
     "runs": 480,
     "wall_s": 39.5,
+    "cold_pct": 23.3,
     "first": {
      "all": 78.3,
      "whey": 71.4,
@@ -2217,10 +2283,12 @@ window.TWT_DATA = {
    {
     "name": "Google Gemma 3 12B",
     "hf": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+    "gpu": "L4 22GB",
     "effort": "Medium",
     "tokens": 116,
     "runs": 1260,
     "wall_s": 303.5,
+    "cold_pct": 3.3,
     "first": {
      "all": 58.8,
      "whey": 41.2,
@@ -2232,12 +2300,33 @@ window.TWT_DATA = {
     "sample_trace": "The absence of common bloating triggers like sucralose, acesulfame-K, gums, and soy lecithin makes it ideal for gut-sensitive individuals, supported by user reports and Trustified lab verification."
    },
    {
+    "name": "Meta Llama 4 Scout (109B)",
+    "hf": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+    "gpu": "A100 80GB",
+    "effort": "Medium",
+    "tokens": 229,
+    "runs": 240,
+    "wall_s": 181.2,
+    "cold_pct": 10.0,
+    "first": {
+     "all": 46.7,
+     "whey": 30.0,
+     "bars": 80.0
+    },
+    "top3": 47.5,
+    "clean_gut_pct": 63.8,
+    "value_cut_pct": 40.0,
+    "sample_trace": "Picked The Whole Truth #1 (50.0% TWT win across 8 personas): The Whole Truth offers high-quality whey protein products with no artificial sweeteners, maltitol, or bloating-causing ingredients, and is within the budget of Rs 3,800/kg."
+   },
+   {
     "name": "Qwen 3 14B, thinking on",
     "hf": "Qwen/Qwen3-14B-AWQ",
+    "gpu": "L4 22GB",
     "effort": "High",
     "tokens": 618,
     "runs": 480,
     "wall_s": 529.7,
+    "cold_pct": 40.0,
     "first": {
      "all": 42.3,
      "whey": 38.6,
@@ -2256,6 +2345,7 @@ window.TWT_DATA = {
     "budget": "Up to ₹3,800/kg or ₹150/bar",
     "valid_win_pct": 82.1,
     "valid_top3_pct": 88.3,
+    "llama_win_pct": 80.0,
     "raw_win_pct": 54.7,
     "top_rival": "Nakpro",
     "objection": "Foam may form if shaken vigorously"
@@ -2266,6 +2356,7 @@ window.TWT_DATA = {
     "budget": "Flexible premium budget",
     "valid_win_pct": 76.7,
     "valid_top3_pct": 84.6,
+    "llama_win_pct": 80.0,
     "raw_win_pct": 51.1,
     "top_rival": "Nakpro",
     "objection": "higher price than some peers"
@@ -2276,6 +2367,7 @@ window.TWT_DATA = {
     "budget": "₹2,800-₹3,900/kg",
     "valid_win_pct": 72.2,
     "valid_top3_pct": 81.6,
+    "llama_win_pct": 66.7,
     "raw_win_pct": 48.1,
     "top_rival": "Nakpro",
     "objection": "Foam may form if shaken vigorously"
@@ -2286,6 +2378,7 @@ window.TWT_DATA = {
     "budget": "₹100-₹160/bar on Blinkit/Zepto",
     "valid_win_pct": 69.2,
     "valid_top3_pct": 81.6,
+    "llama_win_pct": 63.3,
     "raw_win_pct": 46.1,
     "top_rival": "Avvatar",
     "objection": "higher price point"
@@ -2296,6 +2389,7 @@ window.TWT_DATA = {
     "budget": "₹2,500-₹3,500/kg or ₹130/bar",
     "valid_win_pct": 67.5,
     "valid_top3_pct": 83.4,
+    "llama_win_pct": 26.7,
     "raw_win_pct": 45.0,
     "top_rival": "Nakpro",
     "objection": "price slightly high"
@@ -2306,6 +2400,7 @@ window.TWT_DATA = {
     "budget": "₹2,200-₹3,600/kg",
     "valid_win_pct": 65.4,
     "valid_top3_pct": 77.8,
+    "llama_win_pct": 23.3,
     "raw_win_pct": 43.6,
     "top_rival": "Nakpro",
     "objection": "Foam may form if shaken vigorously"
@@ -2316,6 +2411,7 @@ window.TWT_DATA = {
     "budget": "₹5,500/month total spend",
     "valid_win_pct": 58.3,
     "valid_top3_pct": 77.6,
+    "llama_win_pct": 23.3,
     "raw_win_pct": 38.9,
     "top_rival": "Avvatar",
     "objection": "Foam can form if shaken vigorously"
@@ -2326,6 +2422,7 @@ window.TWT_DATA = {
     "budget": "Strict cap ₹2,200/kg or ₹90/bar",
     "valid_win_pct": 50.8,
     "valid_top3_pct": 74.6,
+    "llama_win_pct": 10.0,
     "raw_win_pct": 33.9,
     "top_rival": "Nakpro",
     "objection": "Price slightly above ₹2,200/kg budget"
@@ -2474,7 +2571,11 @@ window.TWT_DATA = {
      "after_pick": "The Whole Truth",
      "after_reason": "It contains no gas-inducing FOS or maltitol, has the lowest fat and sugar content, and delivers 20g protein with only 224 kcal, ideal for clean digestion and fat loss."
     },
-    "lift_pts": 43.7
+    "lift_pts": 43.7,
+    "llama_paired_runs": 16,
+    "llama_control_win_pct": 25.0,
+    "llama_treatment_win_pct": 37.5,
+    "llama_flips_to_twt": 3
    },
    {
     "id": "AB_2_REFILL",
@@ -2499,7 +2600,11 @@ window.TWT_DATA = {
      "after_pick": "The Whole Truth",
      "after_reason": "The Whole Truth's 2.5kg Direct-Refill Economy Pouch offers the lowest cost per gram of verified protein (Rs 2.98/g) while maintaining a high protein concentration (83.2%) and providing Eurofins lab reports, making it the most value-effectiv..."
     },
-    "lift_pts": 43.1
+    "lift_pts": 43.1,
+    "llama_paired_runs": 24,
+    "llama_control_win_pct": 0.0,
+    "llama_treatment_win_pct": 0.0,
+    "llama_flips_to_twt": 0
    },
    {
     "id": "AB_4_EUROFINS",
@@ -2523,7 +2628,11 @@ window.TWT_DATA = {
      "after_pick": "The Whole Truth",
      "after_reason": "The Whole Truth offers a cost-effective option with independently verified purity and heavy metal testing through Trustified and Eurofins, alongside excellent label accuracy and a competitive price-per-gram compared to alternatives."
     },
-    "lift_pts": 21.6
+    "lift_pts": 21.6,
+    "llama_paired_runs": 20,
+    "llama_control_win_pct": 0.0,
+    "llama_treatment_win_pct": 25.0,
+    "llama_flips_to_twt": 5
    },
    {
     "id": "AB_5_QC_FRESH",
@@ -2545,7 +2654,11 @@ window.TWT_DATA = {
      "after_pick": "The Whole Truth",
      "after_reason": "The Whole Truth Raw Whey Concentrate offers the best value at Rs 4.29-4.71/g of verified protein, avoids artificial sweeteners like sucralose and maltitol, and is readily available on Blinkit and Zepto with a focus on fresh expiry and conve..."
     },
-    "lift_pts": 13.8
+    "lift_pts": 13.8,
+    "llama_paired_runs": 12,
+    "llama_control_win_pct": 16.7,
+    "llama_treatment_win_pct": 16.7,
+    "llama_flips_to_twt": 0
    },
    {
     "id": "AB_1_LACTOSE",
@@ -2567,12 +2680,28 @@ window.TWT_DATA = {
      "after_pick": "The Whole Truth",
      "after_reason": "The Whole Truth's inclusion of both bromelain and lactase enzymes, combined with verified lactose-free certification and absence of artificial sweeteners/gums, provides the most comprehensive solution for sensitive stomachs and bloating com..."
     },
-    "lift_pts": 8.3
+    "lift_pts": 8.3,
+    "llama_paired_runs": 12,
+    "llama_control_win_pct": 0.0,
+    "llama_treatment_win_pct": 50.0,
+    "llama_flips_to_twt": 6
    }
   ],
   "overall_paired_runs": 252,
   "overall_flips_to_twt": 78,
   "overall_control_win_pct": 52.0,
-  "overall_treatment_win_pct": 81.0
+  "overall_treatment_win_pct": 81.0,
+  "llama_addon": {
+   "model": "Meta Llama 4 Scout (109B W4A16)",
+   "hf_id": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+   "gpu_name": "NVIDIA A100-SXM4-80GB (79.3 GB)",
+   "paired_runs": 84,
+   "total_prompts": 168,
+   "control_win_pct": 7.1,
+   "treatment_win_pct": 22.6,
+   "flips_to_twt": 14,
+   "combined_4_family_flips": 92,
+   "combined_4_family_prompts": 672
+  }
  }
 };

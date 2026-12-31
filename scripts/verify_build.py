@@ -66,8 +66,10 @@ def test_web_bundle_and_no_em_dashes():
 
     parsed = json.loads(seed_js.split("window.TWT_DATA = ", 1)[1].rstrip(";\n"))
     assert len(parsed["questions"]) == 30, "Expected 30 questions"
+    assert len(parsed["l4"]["models"]) == 5, "Expected 5 open-weights model configs across all 4 families"
+    assert any("Llama 4 Scout" in m["name"] for m in parsed["l4"]["models"]), "Missing Meta Llama 4 Scout 109B in l4.models"
     assert len(parsed["l4"]["personas"]) == 8, "Expected 8 Colab L4 personas"
-    assert sum(1 for q in parsed["questions"] if q.get("open_models")) == 6, "Expected 6 open-model verbatim query sets"
+    assert sum(1 for q in parsed["questions"] if len(q.get("open_models", [])) == 4) == 6, "Expected 4 open-model families on all 6 showcase queries"
     assert len(parsed["sandbox_scenarios"]) == 5, "Expected 5 live sandbox scenarios"
     assert parsed.get("ab_counterfactuals") and "A100-SXM4-80GB" in parsed["ab_counterfactuals"]["gpu_name"], "Missing A100 A/B counterfactuals"
     assert len(parsed["ab_counterfactuals"]["experiments"]) == 5, "Expected 5 A100 A/B experiments"
@@ -77,7 +79,7 @@ def test_web_bundle_and_no_em_dashes():
     assert len(deep_parsed["forensics"]["cases"]) == 8, "Expected 8 forensic cases"
     assert len(deep_parsed["tipping"]["whey_curve"]) == 10, "Expected 10 whey price steps"
     assert len(deep_parsed["tipping"]["bar_curve"]) == 9, "Expected 9 bar calorie steps"
-    assert len(deep_parsed["pushback"]["dialogues"]) == 16, "Expected 16 3-turn pushback dialogues"
+    assert len(deep_parsed["pushback"]["dialogues"]) == 40, "Expected 40 3-turn pushback dialogues across 5 models"
     for m in deep_parsed["pack_vision"]["matchups"]:
         for rel in (m["twt_img"], m["rival_img"]):
             clean_rel = rel.lstrip("./")

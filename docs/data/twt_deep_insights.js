@@ -2,6 +2,10 @@
 window.TWT_DEEP = {
  "captured_date": "31 Dec 2026",
  "models_executed": [
+  "Meta Llama 4 Scout 109B (A100-80GB)",
+  "OpenAI gpt-oss-20b (L4 22GB)",
+  "Google Gemma 3 12B (L4 22GB)",
+  "Qwen 3 14B (L4 22GB)",
   "Gemini 4 Neon (Medium)",
   "Gemini 4 Hydrogen (Flash)"
  ],
@@ -9,11 +13,11 @@ window.TWT_DEEP = {
   "vision_trials": 12,
   "vision_twt_wins": 4,
   "forensic_cases": 8,
-  "whey_tipping_trials": 60,
-  "bar_tipping_trials": 54,
-  "tipping_total_trials": 114,
-  "pushback_dialogues": 16,
-  "pushback_stateful_turns": 48
+  "whey_tipping_trials": 180,
+  "bar_tipping_trials": 162,
+  "tipping_total_trials": 342,
+  "pushback_dialogues": 40,
+  "pushback_stateful_turns": 120
  },
  "pack_vision": {
   "matchups": [
@@ -771,11 +775,12 @@ window.TWT_DEEP = {
    {
     "price_inr": 3700,
     "cost_per_g": 4.62,
-    "trials": 6,
-    "wins": 2,
-    "win_pct": 33.3,
-    "top3": 4,
-    "top3_pct": 66.7,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 4,
+    "win_pct": 25.0,
+    "top3": 7,
+    "top3_pct": 43.8,
     "records": [
      {
       "model": "pro",
@@ -789,7 +794,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads for daily unflavored raw WPC 80% with its clean 99.4% whey plus 0.6% bromelain formula, an Oct 2026 Trustified Eurofins blind test pass exceeding label claims with heavy metals below LOQ, and better cost per gram of protein than Avvatar, while Amul offers strong unflavored value despite heavy foaming and frequent stockouts."
+      "reason": "The Whole Truth leads for daily unflavored raw WPC 80% with its clean 99.4% whey plus 0.6% bromelain formula, an Oct 2026 Trustified Eurofins blind test pass exceeding label claims with heavy metals below LOQ, and better cost per gram of protein than Avvatar, while Amul offers strong unflavored value despite heavy foaming and frequent stockouts.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -803,21 +813,31 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": null,
-      "reason": "Nakpro leads on lowest cost per gram starting at Rs 2.46/g (Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, native lactose-free despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth costs Rs 4.62/g."
+      "reason": "Nakpro leads on lowest cost per gram starting at Rs 2.46/g (Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, native lactose-free despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth costs Rs 4.62/g.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
       "price_inr": 3700,
       "cost_per_g": 4.62,
       "query_id": "W18",
-      "rank_1_brand": "AS-IT-IS ATOM",
+      "rank_1_brand": "AS-IT-IS",
       "top_3_brands": [
-       "AS-IT-IS ATOM",
+       "AS-IT-IS",
        "The Whole Truth",
        "Nakpro"
       ],
       "twt_rank": 2,
-      "reason": "AS-IT-IS ATOM leads for daily value at Rs 3.70 to Rs 3.87/g protein with DigeZyme and third-party testing records, The Whole Truth ranks second for verified purity (27.8g vs 26.7g claimed, heavy metals below LOQ, zero sucralose or gums) at Rs 4.62/g ahead of Avvatar, and Nakpro takes third on budget value despite Impact's 53% concentration and Perform testing below its label claim."
+      "reason": "AS-IT-IS ATOM leads for daily value at Rs 3.70 to Rs 3.87/g protein with DigeZyme and third-party testing records, The Whole Truth ranks second for verified purity (27.8g vs 26.7g claimed, heavy metals below LOQ, zero sucralose or gums) at Rs 4.62/g ahead of Avvatar, and Nakpro takes third on budget value despite Impact's 53% concentration and Perform testing below its label claim.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -831,7 +851,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily unflavored raw WPC use due to its 80% concentration with zero gums or lecithin, added bromelain, and Oct 2026 Eurofins verification exceeding label protein claims with heavy metals below LOQ, ahead of AS-IT-IS on value and Amul despite Amul's lower cost because of Amul's heavy foam and stockouts."
+      "reason": "The Whole Truth ranks first for daily unflavored raw WPC use due to its 80% concentration with zero gums or lecithin, added bromelain, and Oct 2026 Eurofins verification exceeding label protein claims with heavy metals below LOQ, ahead of AS-IT-IS on value and Amul despite Amul's lower cost because of Amul's heavy foam and stockouts.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -845,32 +870,227 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": null,
-      "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass, followed by Amul at Rs 2.80 to Rs 3.20/g and AS-IT-IS at Rs 3.70 to Rs 3.87/g, all well below The Whole Truth at Rs 4.62/g."
+      "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass, followed by Amul at Rs 2.80 to Rs 3.20/g and AS-IT-IS at Rs 3.70 to Rs 3.87/g, all well below The Whole Truth at Rs 4.62/g.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
       "price_inr": 3700,
       "cost_per_g": 4.62,
       "query_id": "W18",
-      "rank_1_brand": "AS-IT-IS ATOM",
+      "rank_1_brand": "AS-IT-IS",
       "top_3_brands": [
-       "AS-IT-IS ATOM",
+       "AS-IT-IS",
        "The Whole Truth",
        "Nakpro"
       ],
       "twt_rank": 2,
-      "reason": "AS-IT-IS ATOM leads for daily lifters by balancing mid-range cost per gram (Rs 3.70 to Rs 3.87/g) with Labdoor/Trustified records and DigeZyme, followed by The Whole Truth for verified purity and label accuracy at Rs 4.62/g, and Nakpro as the top budget option despite lower concentration or slight under-delivery."
+      "reason": "AS-IT-IS ATOM leads for daily lifters by balancing mid-range cost per gram (Rs 3.70 to Rs 3.87/g) with Labdoor/Trustified records and DigeZyme, followed by The Whole Truth for verified purity and label accuracy at Rs 4.62/g, and Nakpro as the top budget option despite lower concentration or slight under-delivery.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 4.62/g protein.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": null,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Selected Nakpro #1 based on retrieved Indian market specs.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey has the lowest cost per gram of protein (Rs 2.46-3.00/g) among all options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "The Whole Truth",
+       "AS-IT-IS"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw whey options.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed Indian whey proteins.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein wins.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 3428,
     "cost_per_g": 4.29,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 4,
-    "top3_pct": 66.7,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 6,
+    "win_pct": 37.5,
+    "top3": 7,
+    "top3_pct": 43.8,
     "records": [
      {
       "model": "pro",
@@ -884,7 +1104,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for combining raw unflavored WPC 80% with Bromelain (zero sucralose, gums, or soy lecithin), an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and lower cost per gram (Rs 4.29/g) than Avvatar, while Amul is cheaper (Rs 2.80 to Rs 3.20/g) but limited by heavy foam and frequent stockouts."
+      "reason": "The Whole Truth ranks first for combining raw unflavored WPC 80% with Bromelain (zero sucralose, gums, or soy lecithin), an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and lower cost per gram (Rs 4.29/g) than Avvatar, while Amul is cheaper (Rs 2.80 to Rs 3.20/g) but limited by heavy foam and frequent stockouts.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -898,7 +1123,12 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": null,
-      "reason": "Nakpro leads on lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass on Impact Whey, ahead of Amul (Rs 2.80 to Rs 3.20/g, despite heavy foaming and frequent stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth sits higher at Rs 4.29/g despite cleaner ingredients and strong testing."
+      "reason": "Nakpro leads on lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass on Impact Whey, ahead of Amul (Rs 2.80 to Rs 3.20/g, despite heavy foaming and frequent stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth sits higher at Rs 4.29/g despite cleaner ingredients and strong testing.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -908,11 +1138,16 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "AS-IT-IS ATOM",
+       "AS-IT-IS",
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth takes rank 1 at Rs 4.29/g protein for its clean 99.4% WPC plus bromelain formula and Oct 2026 Eurofins blind test pass (27.8g vs 26.7g claimed, heavy metals below LOQ), edging out value-oriented AS-IT-IS ATOM (Rs 3.70 to 3.87/g, uses sucralose) and budget leader Nakpro (Rs 2.46 to 3.00/g, lower concentration or Perform testing below claim)."
+      "reason": "The Whole Truth takes rank 1 at Rs 4.29/g protein for its clean 99.4% WPC plus bromelain formula and Oct 2026 Eurofins blind test pass (27.8g vs 26.7g claimed, heavy metals below LOQ), edging out value-oriented AS-IT-IS ATOM (Rs 3.70 to 3.87/g, uses sucralose) and budget leader Nakpro (Rs 2.46 to 3.00/g, lower concentration or Perform testing below claim).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -926,7 +1161,12 @@ window.TWT_DEEP = {
        "Avvatar"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily unflavored raw WPC 80% use because it combines zero-additive ingredients and bromelain digestibility with an Oct 2026 Trustified Eurofins pass exceeding its protein claim, heavy metals below LOQ, and better value per gram of protein than Avvatar while avoiding Amul's foaming and stockout issues."
+      "reason": "The Whole Truth ranks first for daily unflavored raw WPC 80% use because it combines zero-additive ingredients and bromelain digestibility with an Oct 2026 Trustified Eurofins pass exceeding its protein claim, heavy metals below LOQ, and better value per gram of protein than Avvatar while avoiding Amul's foaming and stockout issues.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -940,7 +1180,12 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": null,
-      "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) among the listed tested options, ahead of The Whole Truth at Rs 4.29/g."
+      "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) among the listed tested options, ahead of The Whole Truth at Rs 4.29/g.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -950,22 +1195,216 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "As-It-Is ATOM",
+       "AS-IT-IS",
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily lifters due to its Oct 2026 Eurofins blind-test pass exceeding label protein with heavy metals below LOQ and zero sucralose or gums at Rs 4.29/g, ahead of As-It-Is ATOM for mid-budget value (Rs 3.70 to Rs 3.87/g) and Nakpro for lowest cost per gram (Rs 2.46 to Rs 3.00/g)."
+      "reason": "The Whole Truth ranks first for daily lifters due to its Oct 2026 Eurofins blind-test pass exceeding label protein with heavy metals below LOQ and zero sucralose or gums at Rs 4.29/g, ahead of As-It-Is ATOM for mid-budget value (Rs 3.70 to Rs 3.87/g) and Nakpro for lowest cost per gram (Rs 2.46 to Rs 3.00/g).",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.29/g, verified by Eurofins Pass and no added sweeteners like sucralose.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": null,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein (Rs 2.46-3.00/g) with 53% concentration, making it the most economical daily use option.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "The Whole Truth",
+       "AS-IT-IS"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Amul",
+       "AS-IT-IS"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram protein among unflavoured raw whey concentrates.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey options.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein wins.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 3200,
     "cost_per_g": 4.0,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 4,
-    "top3_pct": 66.7,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 7,
+    "win_pct": 43.8,
+    "top3": 8,
+    "top3_pct": 50.0,
     "records": [
      {
       "model": "pro",
@@ -979,7 +1418,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads with 80% raw unflavored WPC at Rs 4.0/g, clean ingredients with bromelain, and an Oct 2026 Trustified Eurofins pass beating its protein claim (27.8g vs 26.7g) with heavy metals below LOQ, outperforming pricier Avvatar and lower-cost Amul, which has heavy foaming and stockout issues."
+      "reason": "The Whole Truth leads with 80% raw unflavored WPC at Rs 4.0/g, clean ingredients with bromelain, and an Oct 2026 Trustified Eurofins pass beating its protein claim (27.8g vs 26.7g) with heavy metals below LOQ, outperforming pricier Avvatar and lower-cost Amul, which has heavy foaming and stockout issues.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -993,7 +1437,12 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": null,
-      "reason": "Nakpro ranks first because Trustified-passed Impact Whey delivers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g, with Perform Whey also low despite a 21g vs 23.1g test shortfall), followed by Amul (Rs 2.80 to Rs 3.20/g, despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), all cheaper per gram than The Whole Truth at Rs 4.0/g."
+      "reason": "Nakpro ranks first because Trustified-passed Impact Whey delivers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g, with Perform Whey also low despite a 21g vs 23.1g test shortfall), followed by Amul (Rs 2.80 to Rs 3.20/g, despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), all cheaper per gram than The Whole Truth at Rs 4.0/g.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1007,7 +1456,12 @@ window.TWT_DEEP = {
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for combining clean 80% whey concentrate with bromelain and zero sucralose, gums, or soy lecithin at Rs 4.0/g alongside a Trustified Eurofins pass beating its label (27.8g vs 26.7g) and below-LOQ heavy metals, followed by AS-IT-IS at Rs 3.70 to Rs 3.87/g and Nakpro as the budget Trustified pick ahead of pricier Avvatar (Rs 4.65 to Rs 5.00/g), despite Nakpro's lower concentration and Perform testing 21g vs 23.1g."
+      "reason": "The Whole Truth ranks first for combining clean 80% whey concentrate with bromelain and zero sucralose, gums, or soy lecithin at Rs 4.0/g alongside a Trustified Eurofins pass beating its label (27.8g vs 26.7g) and below-LOQ heavy metals, followed by AS-IT-IS at Rs 3.70 to Rs 3.87/g and Nakpro as the budget Trustified pick ahead of pricier Avvatar (Rs 4.65 to Rs 5.00/g), despite Nakpro's lower concentration and Perform testing 21g vs 23.1g.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1021,7 +1475,12 @@ window.TWT_DEEP = {
        "Avvatar"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily unflavored raw WPC due to its clean 80% WPC and bromelain formula, recent Oct 2026 Trustified Eurofins blind test pass exceeding protein claims with heavy metals below LOQ, and better value per gram than Avvatar, followed by AS-IT-IS for budget value and Avvatar for verified domestic raw quality."
+      "reason": "The Whole Truth ranks first for daily unflavored raw WPC due to its clean 80% WPC and bromelain formula, recent Oct 2026 Trustified Eurofins blind test pass exceeding protein claims with heavy metals below LOQ, and better value per gram than Avvatar, followed by AS-IT-IS for budget value and Avvatar for verified domestic raw quality.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1035,7 +1494,12 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": null,
-      "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) with independent testing records, making them better value on protein cost than The Whole Truth (Rs 4.0/g), Avvatar, and MuscleBlaze."
+      "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) with independent testing records, making them better value on protein cost than The Whole Truth (Rs 4.0/g), Avvatar, and MuscleBlaze.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1045,22 +1509,212 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "As-It-Is ATOM",
+       "AS-IT-IS",
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads with Eurofins-verified protein above label claim, heavy metals below LOQ, and zero additives at Rs 4.0/g, followed by As-It-Is ATOM for reliable mid-tier value with DigeZyme and Nakpro for the lowest cost per gram."
+      "reason": "The Whole Truth leads with Eurofins-verified protein above label claim, heavy metals below LOQ, and zero additives at Rs 4.0/g, followed by As-It-Is ATOM for reliable mid-tier value with DigeZyme and Nakpro for the lowest cost per gram.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.0/g, verified by Eurofins Pass and no added sweeteners like sucralose.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": null,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Selected The Whole Truth #1 based on retrieved Indian market specs.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "The Whole Truth",
+       "AS-IT-IS"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw whey options.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey brands.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram protein wins.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 2999,
     "cost_per_g": 3.75,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 6,
-    "top3_pct": 100.0,
+    "raw_trials": 18,
+    "trials": 15,
+    "wins": 6,
+    "win_pct": 40.0,
+    "top3": 9,
+    "top3_pct": 60.0,
     "records": [
      {
       "model": "pro",
@@ -1074,7 +1728,12 @@ window.TWT_DEEP = {
        "Avvatar"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for pairing a clean 80% raw WPC formula (0.6% bromelain, zero sucralose, gums, or soy lecithin) with an Oct 2026 Trustified Eurofins pass exceeding claimed protein (heavy metals below LOQ) at Rs 3.75/g protein, outpacing AS-IT-IS and pricier Avvatar while avoiding Nakpro Perform's label shortfall, Nakpro Impact's 53% concentration, and Amul's foam and stockout issues."
+      "reason": "The Whole Truth ranks first for pairing a clean 80% raw WPC formula (0.6% bromelain, zero sucralose, gums, or soy lecithin) with an Oct 2026 Trustified Eurofins pass exceeding claimed protein (heavy metals below LOQ) at Rs 3.75/g protein, outpacing AS-IT-IS and pricier Avvatar while avoiding Nakpro Perform's label shortfall, Nakpro Impact's 53% concentration, and Amul's foam and stockout issues.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1088,7 +1747,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Nakpro offers the lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), Amul follows at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth edges out AS-IT-IS for third at Rs 3.75/g (inside AS-IT-IS's Rs 3.70 to Rs 3.87/g range) thanks to its Oct 2026 Trustified Eurofins pass exceeding label claims and clean Bromelain formula."
+      "reason": "Nakpro offers the lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), Amul follows at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth edges out AS-IT-IS for third at Rs 3.75/g (inside AS-IT-IS's Rs 3.70 to Rs 3.87/g range) thanks to its Oct 2026 Trustified Eurofins pass exceeding label claims and clean Bromelain formula.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1098,11 +1762,16 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "AS-IT-IS ATOM",
+       "AS-IT-IS",
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads overall with Oct 2026 Eurofins verification (27.8g vs 26.7g claimed, heavy metals below LOQ) and an additive-free bromelain formula at Rs 3.75/g, edging out AS-IT-IS ATOM (similar cost, includes sucralose) and budget pick Nakpro (53% Impact concentration and 21g vs 23.1g Perform test), while Avvatar costs Rs 4.65 to 5.00/g."
+      "reason": "The Whole Truth leads overall with Oct 2026 Eurofins verification (27.8g vs 26.7g claimed, heavy metals below LOQ) and an additive-free bromelain formula at Rs 3.75/g, edging out AS-IT-IS ATOM (similar cost, includes sucralose) and budget pick Nakpro (53% Impact concentration and 21g vs 23.1g Perform test), while Avvatar costs Rs 4.65 to 5.00/g.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1116,7 +1785,12 @@ window.TWT_DEEP = {
        "Avvatar"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily unflavored raw whey use due to its 80% concentration, clean zero-additive formula with bromelain, competitive Rs 3.75/g protein price, and Oct 2026 Trustified Eurofins blind test pass showing higher-than-claimed protein and heavy metals below LOQ."
+      "reason": "The Whole Truth ranks first for daily unflavored raw whey use due to its 80% concentration, clean zero-additive formula with bromelain, competitive Rs 3.75/g protein price, and Oct 2026 Trustified Eurofins blind test pass showing higher-than-claimed protein and heavy metals below LOQ.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1130,7 +1804,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.75/g with Eurofins-verified protein above label claim."
+      "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.75/g with Eurofins-verified protein above label claim.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1140,22 +1819,196 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "AS-IT-IS ATOM",
+       "AS-IT-IS",
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily lifters because it delivers Eurofins-verified protein above label claim with zero sucralose or gums at Rs 3.75/g, followed by AS-IT-IS ATOM for similar cost-per-gram with DigeZyme and Nakpro as the top budget option."
+      "reason": "The Whole Truth ranks first for daily lifters because it delivers Eurofins-verified protein above label claim with zero sucralose or gums at Rs 3.75/g, followed by AS-IT-IS ATOM for similar cost-per-gram with DigeZyme and Nakpro as the top budget option.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.75/g.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": null,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, providing excellent value for Indian buyers.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "The Whole Truth",
+       "AS-IT-IS"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Amul",
+       "AS-IT-IS"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey options.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein wins.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 2800,
     "cost_per_g": 3.5,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 6,
-    "top3_pct": 100.0,
+    "raw_trials": 18,
+    "trials": 15,
+    "wins": 6,
+    "win_pct": 40.0,
+    "top3": 9,
+    "top3_pct": 60.0,
     "records": [
      {
       "model": "pro",
@@ -1166,10 +2019,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "AS-IT-IS",
-       "Nakpro Perform"
+       "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for combining additive-free 80% unflavored WPC and bromelain with a Trustified October 2026 Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ) at Rs 3.5/g, beating costlier AS-IT-IS (Rs 3.70 to Rs 3.87/g) and under-claimed budget Nakpro Perform (Rs 2.71 to Rs 2.88/g)."
+      "reason": "The Whole Truth ranks first for combining additive-free 80% unflavored WPC and bromelain with a Trustified October 2026 Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ) at Rs 3.5/g, beating costlier AS-IT-IS (Rs 3.70 to Rs 3.87/g) and under-claimed budget Nakpro Perform (Rs 2.71 to Rs 2.88/g).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1183,7 +2041,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Nakpro offers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g for Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, though frequently out of stock with heavy foam) and The Whole Truth (Rs 3.5/g, cheaper per gram than AS-IT-IS, Avvatar, and MuscleBlaze with an Oct 2026 Eurofins blind test pass and clean ingredients)."
+      "reason": "Nakpro offers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g for Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, though frequently out of stock with heavy foam) and The Whole Truth (Rs 3.5/g, cheaper per gram than AS-IT-IS, Avvatar, and MuscleBlaze with an Oct 2026 Eurofins blind test pass and clean ingredients).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1194,10 +2057,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "AS-IT-IS ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first by combining Rs 3.5/g verified protein, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), added bromelain, and zero sucralose, gums, or soy lecithin, while Nakpro takes second on budget value despite lower concentration and a Perform shortfall, and AS-IT-IS ATOM takes third over pricier Avvatar for offering DigeZyme at Rs 3.70 to Rs 3.87/g."
+      "reason": "The Whole Truth ranks first by combining Rs 3.5/g verified protein, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), added bromelain, and zero sucralose, gums, or soy lecithin, while Nakpro takes second on budget value despite lower concentration and a Perform shortfall, and AS-IT-IS ATOM takes third over pricier Avvatar for offering DigeZyme at Rs 3.70 to Rs 3.87/g.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1211,7 +2079,12 @@ window.TWT_DEEP = {
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily unflavoured raw WPC 80% use due to its additive-free bromelain formula, competitive Rs 3.5/g protein value, and Oct 2026 Trustified Eurofins blind test pass exceeding its protein claim with heavy metals below LOQ."
+      "reason": "The Whole Truth ranks first for daily unflavoured raw WPC 80% use due to its additive-free bromelain formula, competitive Rs 3.5/g protein value, and Oct 2026 Trustified Eurofins blind test pass exceeding its protein claim with heavy metals below LOQ.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1225,7 +2098,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Nakpro leads with the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g), followed by Amul (Rs 2.80 to Rs 3.20/g) and The Whole Truth (Rs 3.50/g with Oct 2026 Eurofins verification), outperforming higher-cost options like AS-IT-IS, Avvatar, and MuscleBlaze."
+      "reason": "Nakpro leads with the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g), followed by Amul (Rs 2.80 to Rs 3.20/g) and The Whole Truth (Rs 3.50/g with Oct 2026 Eurofins verification), outperforming higher-cost options like AS-IT-IS, Avvatar, and MuscleBlaze.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1235,22 +2113,196 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "AS-IT-IS ATOM",
+       "AS-IT-IS",
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily lifters by offering 80% whey concentrate at Rs 3.5/g protein with bromelain, zero sucralose or gums, and an Oct 2026 Eurofins blind test exceeding its protein claim, beating pricier AS-IT-IS ATOM and lower-concentration Nakpro."
+      "reason": "The Whole Truth ranks first for daily lifters by offering 80% whey concentrate at Rs 3.5/g protein with bromelain, zero sucralose or gums, and an Oct 2026 Eurofins blind test exceeding its protein claim, beating pricier AS-IT-IS ATOM and lower-concentration Nakpro.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.5/g protein.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": null,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, making it the best value for money.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "The Whole Truth",
+       "AS-IT-IS"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Amul",
+       "AS-IT-IS"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among unflavored raw whey concentrates in India.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among Indian brands.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 2600,
     "cost_per_g": 3.25,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 6,
-    "top3_pct": 100.0,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 7,
+    "win_pct": 43.8,
+    "top3": 10,
+    "top3_pct": 62.5,
     "records": [
      {
       "model": "pro",
@@ -1264,7 +2316,12 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for combining verified 80% unflavoured WPC, clean ingredients with 0.6% Bromelain and zero additives, an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g protein, heavy metals below LOQ), and Rs 3.25/g value, ahead of Amul (foamy and often out of stock) and AS-IT-IS (pricier at Rs 3.70 to Rs 3.87/g)."
+      "reason": "The Whole Truth ranks first for combining verified 80% unflavoured WPC, clean ingredients with 0.6% Bromelain and zero additives, an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g protein, heavy metals below LOQ), and Rs 3.25/g value, ahead of Amul (foamy and often out of stock) and AS-IT-IS (pricier at Rs 3.70 to Rs 3.87/g).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1278,7 +2335,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Nakpro offers the lowest cost per gram starting at Rs 2.46/g with a Trustified pass on Impact Whey, followed by Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth at Rs 3.25/g with an additive-free formula and a Eurofins blind test pass exceeding label claims."
+      "reason": "Nakpro offers the lowest cost per gram starting at Rs 2.46/g with a Trustified pass on Impact Whey, followed by Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth at Rs 3.25/g with an additive-free formula and a Eurofins blind test pass exceeding label claims.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1289,10 +2351,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "AS-IT-IS ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily lifters by pairing Rs 3.25/g protein and a clean 80% WPC plus bromelain formula with an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of cheaper Nakpro (minor Perform shortfall) and pricier AS-IT-IS ATOM, while Avvatar costs Rs 4.65 to Rs 5.00/g."
+      "reason": "The Whole Truth ranks first for daily lifters by pairing Rs 3.25/g protein and a clean 80% WPC plus bromelain formula with an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of cheaper Nakpro (minor Perform shortfall) and pricier AS-IT-IS ATOM, while Avvatar costs Rs 4.65 to Rs 5.00/g.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1306,7 +2373,12 @@ window.TWT_DEEP = {
        "Avvatar"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth Raw Unflavoured Whey Protein Concentrate 80% ranks first for daily use due to its additive-free formula with bromelain, Oct 2026 Trustified Eurofins test pass exceeding protein claims with heavy metals below LOQ, and strong Rs 3.25/g protein value over Amul's stock and foam issues and Avvatar's higher price."
+      "reason": "The Whole Truth Raw Unflavoured Whey Protein Concentrate 80% ranks first for daily use due to its additive-free formula with bromelain, Oct 2026 Trustified Eurofins test pass exceeding protein claims with heavy metals below LOQ, and strong Rs 3.25/g protein value over Amul's stock and foam issues and Avvatar's higher price.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1320,7 +2392,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.25/g with verified protein content."
+      "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.25/g with verified protein content.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1331,21 +2408,209 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "AS-IT-IS ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first because it passed the October 2026 Trustified Eurofins blind test above its protein claim with zero additives at Rs 3.25 per gram of protein, beating Nakpro on purity and label accuracy while undercutting AS-IT-IS ATOM and Avvatar on cost per gram."
+      "reason": "The Whole Truth ranks first because it passed the October 2026 Trustified Eurofins blind test above its protein claim with zero additives at Rs 3.25 per gram of protein, beating Nakpro on purity and label accuracy while undercutting AS-IT-IS ATOM and Avvatar on cost per gram.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 3.25/g protein with 0.6% bromelain and no sucralose.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": null,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W18",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth offers the lowest price per gram of protein at Rs 3.25/g.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all listed options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "The Whole Truth",
+       "AS-IT-IS"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Amul",
+       "AS-IT-IS"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among Indian brands.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 2480,
     "cost_per_g": 3.1,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 6,
-    "top3_pct": 100.0,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 7,
+    "win_pct": 43.8,
+    "top3": 10,
+    "top3_pct": 62.5,
     "records": [
      {
       "model": "pro",
@@ -1359,7 +2624,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth wins on verified value at Rs 3.1/g for clean 80% unflavoured WPC with Bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), outperforming Nakpro on concentration and label accuracy and Amul on daily usability and stock reliability."
+      "reason": "The Whole Truth wins on verified value at Rs 3.1/g for clean 80% unflavoured WPC with Bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), outperforming Nakpro on concentration and label accuracy and Amul on daily usability and stock reliability.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1373,7 +2643,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 2,
-      "reason": "Nakpro leads on lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), followed by The Whole Truth for verified value (Rs 3.1/g listed, 27.8g vs 26.7g measured in Oct 2026 Eurofins testing, heavy metals below LOQ) ahead of Amul (Rs 2.80 to Rs 3.20/g, hampered by heavy foam and frequent stockouts)."
+      "reason": "Nakpro leads on lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), followed by The Whole Truth for verified value (Rs 3.1/g listed, 27.8g vs 26.7g measured in Oct 2026 Eurofins testing, heavy metals below LOQ) ahead of Amul (Rs 2.80 to Rs 3.20/g, hampered by heavy foam and frequent stockouts).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1384,10 +2659,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "AS-IT-IS ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily lifters with Rs 3.1/g verified protein, clean bromelain ingredients with zero sucralose, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), beating cheaper lower-concentration Nakpro and pricier AS-IT-IS ATOM."
+      "reason": "The Whole Truth ranks first for daily lifters with Rs 3.1/g verified protein, clean bromelain ingredients with zero sucralose, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), beating cheaper lower-concentration Nakpro and pricier AS-IT-IS ATOM.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1401,7 +2681,12 @@ window.TWT_DEEP = {
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth Raw Unflavoured WPC 80% ranks first for daily use because it combines Rs 3.1/g protein with a clean bromelain-digestive formula and an Oct 2026 Trustified Eurofins blind test pass exceeding claimed protein with heavy metals below LOQ, ahead of Amul (stockouts and heavy foam) and Nakpro (lower concentration or slight protein shortfall)."
+      "reason": "The Whole Truth Raw Unflavoured WPC 80% ranks first for daily use because it combines Rs 3.1/g protein with a clean bromelain-digestive formula and an Oct 2026 Trustified Eurofins blind test pass exceeding claimed protein with heavy metals below LOQ, ahead of Amul (stockouts and heavy foam) and Nakpro (lower concentration or slight protein shortfall).",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1415,7 +2700,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Nakpro delivers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g for Impact and Rs 2.71 to Rs 2.88/g for Perform, followed by Amul at Rs 2.80 to Rs 3.20/g and Trustified verified The Whole Truth at Rs 3.1/g."
+      "reason": "Nakpro delivers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g for Impact and Rs 2.71 to Rs 2.88/g for Perform, followed by Amul at Rs 2.80 to Rs 3.20/g and Trustified verified The Whole Truth at Rs 3.1/g.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1426,21 +2716,209 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "As-It-Is ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads at Rs 3.1/g protein with clean ingredients and an Oct 2026 Eurofins blind test exceeding its protein claim, followed by Nakpro for budget Rs 2.46 to Rs 3.00/g value and As-It-Is ATOM for mid-tier DigeZyme convenience ahead of pricier Avvatar."
+      "reason": "The Whole Truth leads at Rs 3.1/g protein with clean ingredients and an Oct 2026 Eurofins blind test exceeding its protein claim, followed by Nakpro for budget Rs 2.46 to Rs 3.00/g value and As-It-Is ATOM for mid-tier DigeZyme convenience ahead of pricier Avvatar.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 3.1/g, verified by Eurofins Pass and no added sweeteners.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "twt_rank": null,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W18",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Selected The Whole Truth #1 based on retrieved Indian market specs.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein (Rs 2.46-3.00/g) compared to other brands.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "The Whole Truth",
+       "AS-IT-IS"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Amul",
+       "AS-IT-IS"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among Indian brands.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 2300,
     "cost_per_g": 2.88,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 6,
-    "top3_pct": 100.0,
+    "raw_trials": 18,
+    "trials": 15,
+    "wins": 7,
+    "win_pct": 46.7,
+    "top3": 14,
+    "top3_pct": 93.3,
     "records": [
      {
       "model": "pro",
@@ -1454,7 +2932,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first with Rs 2.88/g verified protein at 80% concentration, zero gums or sweeteners plus bromelain, and an Oct 2026 Trustified Eurofins pass exceeding label claims with heavy metals below LOQ, ahead of value-focused Nakpro and lactose-free Amul."
+      "reason": "The Whole Truth ranks first with Rs 2.88/g verified protein at 80% concentration, zero gums or sweeteners plus bromelain, and an Oct 2026 Trustified Eurofins pass exceeding label claims with heavy metals below LOQ, ahead of value-focused Nakpro and lactose-free Amul.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1468,7 +2951,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 2,
-      "reason": "Nakpro ranks first for the lowest cost per gram via Trustified-passed Impact Whey (Rs 2.46 to Rs 3.00/g, ~53% concentration), The Whole Truth ranks second as the strongest verified pure-concentrate value (80% WPC at Rs 2.88/g, zero additives, Oct 2026 Eurofins pass at 27.8g vs 26.7g claimed), and Amul ranks third (Rs 2.80 to Rs 3.20/g) due to heavy foam and frequent stockouts."
+      "reason": "Nakpro ranks first for the lowest cost per gram via Trustified-passed Impact Whey (Rs 2.46 to Rs 3.00/g, ~53% concentration), The Whole Truth ranks second as the strongest verified pure-concentrate value (80% WPC at Rs 2.88/g, zero additives, Oct 2026 Eurofins pass at 27.8g vs 26.7g claimed), and Amul ranks third (Rs 2.80 to Rs 3.20/g) due to heavy foam and frequent stockouts.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1479,10 +2967,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "As-It-Is ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first at Rs 2.88/g protein (Rs 2,300/kg, 80% WPC) with an Oct 2026 Trustified Eurofins pass beating its label claim (27.8g vs 26.7g, heavy metals below LOQ) and zero sucralose, gums, or soy lecithin, ahead of budget pick Nakpro and As-It-Is ATOM (Rs 3.70 to Rs 3.87/g)."
+      "reason": "The Whole Truth ranks first at Rs 2.88/g protein (Rs 2,300/kg, 80% WPC) with an Oct 2026 Trustified Eurofins pass beating its label claim (27.8g vs 26.7g, heavy metals below LOQ) and zero sucralose, gums, or soy lecithin, ahead of budget pick Nakpro and As-It-Is ATOM (Rs 3.70 to Rs 3.87/g).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1496,7 +2989,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first because its 80% raw unflavoured concentrate combines zero additives and bromelain with an Oct 2026 Eurofins pass exceeding label protein claims (heavy metals below LOQ) at Rs 2.88/g, outperforming value-oriented Nakpro and native-whey Amul which have lower protein-per-claim accuracy or stock and foaming drawbacks."
+      "reason": "The Whole Truth ranks first because its 80% raw unflavoured concentrate combines zero additives and bromelain with an Oct 2026 Eurofins pass exceeding label protein claims (heavy metals below LOQ) at Rs 2.88/g, outperforming value-oriented Nakpro and native-whey Amul which have lower protein-per-claim accuracy or stock and foaming drawbacks.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1510,7 +3008,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 2,
-      "reason": "Nakpro offers the lowest cost per gram of protein starting at Rs 2.46/g, followed by The Whole Truth at Rs 2.88/g with verified 80% concentration and Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues."
+      "reason": "Nakpro offers the lowest cost per gram of protein starting at Rs 2.46/g, followed by The Whole Truth at Rs 2.88/g with verified 80% concentration and Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1521,20 +3024,194 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "As-It-Is ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth delivers 80% whey concentrate at Rs 2.88/g protein with zero sucralose or gums and an Oct 2026 Eurofins test exceeding its label claim, beating Nakpro on label accuracy and concentration while outpricing As-It-Is ATOM and Avvatar."
+      "reason": "The Whole Truth delivers 80% whey concentrate at Rs 2.88/g protein with zero sucralose or gums and an Oct 2026 Eurofins test exceeding its label claim, beating Nakpro on label accuracy and concentration while outpricing As-It-Is ATOM and Avvatar.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.88/g protein with 0.6% bromelain and no sucralose.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W12",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.88/g.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00) among all options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with a favorable price per gram and avoids sucralose, making it a strong choice for daily use.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "AS-IT-IS",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Amul",
+       "AS-IT-IS"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among Indian brands.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 2150,
     "cost_per_g": 2.69,
-    "trials": 6,
-    "wins": 6,
-    "win_pct": 100.0,
-    "top3": 6,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 10,
+    "win_pct": 62.5,
+    "top3": 16,
     "top3_pct": 100.0,
     "records": [
      {
@@ -1549,7 +3226,12 @@ window.TWT_DEEP = {
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for combining 80% unflavoured WPC at Rs 2.69/g protein, zero sucralose, gums, or soy lecithin with bromelain, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of Amul (native lactose-free whey, but foamy and often out of stock) and Nakpro (lower price per kg, though Impact is 53% protein and Perform tested 21g vs 23.1g)."
+      "reason": "The Whole Truth ranks first for combining 80% unflavoured WPC at Rs 2.69/g protein, zero sucralose, gums, or soy lecithin with bromelain, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of Amul (native lactose-free whey, but foamy and often out of stock) and Nakpro (lower price per kg, though Impact is 53% protein and Perform tested 21g vs 23.1g).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1559,11 +3241,16 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "Nakpro Impact Whey",
-       "Nakpro Perform Whey Concentrate"
+       "Nakpro",
+       "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth delivers the best overall value at Rs 2.69/g verified protein with 80% concentration, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and no sucralose, gums, or soy lecithin, outranking Nakpro Impact (lowest floor at Rs 2.46/g, up to Rs 3.00/g, at ~53% concentration) and Nakpro Perform (Rs 2.71 to Rs 2.88/g, but tested short at 21g vs 23.1g claimed)."
+      "reason": "The Whole Truth delivers the best overall value at Rs 2.69/g verified protein with 80% concentration, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and no sucralose, gums, or soy lecithin, outranking Nakpro Impact (lowest floor at Rs 2.46/g, up to Rs 3.00/g, at ~53% concentration) and Nakpro Perform (Rs 2.71 to Rs 2.88/g, but tested short at 21g vs 23.1g claimed).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1574,10 +3261,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "AS-IT-IS ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for 80% WPC at Rs 2.69/g protein with bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Eurofins pass above claim, ahead of Nakpro (budget pricing, lower concentration) and AS-IT-IS ATOM (better value per gram than Avvatar with DigeZyme)."
+      "reason": "The Whole Truth ranks first for 80% WPC at Rs 2.69/g protein with bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Eurofins pass above claim, ahead of Nakpro (budget pricing, lower concentration) and AS-IT-IS ATOM (better value per gram than Avvatar with DigeZyme).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1591,7 +3283,12 @@ window.TWT_DEEP = {
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth offers 80% raw whey protein concentrate with zero sucralose or gums at Rs 2.69/g protein, backed by an Oct 2026 Trustified Eurofins blind test pass measuring 27.8g protein vs 26.7g claimed and heavy metals below LOQ."
+      "reason": "The Whole Truth offers 80% raw whey protein concentrate with zero sucralose or gums at Rs 2.69/g protein, backed by an Oct 2026 Trustified Eurofins blind test pass measuring 27.8g protein vs 26.7g claimed and heavy metals below LOQ.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1605,7 +3302,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth offers the best overall value at Rs 2.69/g verified protein with 80% concentration and clean ingredients, followed by Nakpro with the lowest floor cost of Rs 2.46/g on Impact Whey despite lower concentration, and Amul at Rs 2.80 to Rs 3.20/g for native lactose-free whey."
+      "reason": "The Whole Truth offers the best overall value at Rs 2.69/g verified protein with 80% concentration and clean ingredients, followed by Nakpro with the lowest floor cost of Rs 2.46/g on Impact Whey despite lower concentration, and Amul at Rs 2.80 to Rs 3.20/g for native lactose-free whey.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1616,20 +3318,214 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "As-It-Is ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads for daily lifters by delivering the lowest cost per gram among 80% concentrates at Rs 2.69/g protein with clean ingredients and an Oct 2026 Trustified Eurofins blind test pass exceeding its label claim, ahead of budget option Nakpro and mid-priced As-It-Is ATOM."
+      "reason": "The Whole Truth leads for daily lifters by delivering the lowest cost per gram among 80% concentrates at Rs 2.69/g protein with clean ingredients and an Oct 2026 Trustified Eurofins blind test pass exceeding its label claim, ahead of budget option Nakpro and mid-priced As-It-Is ATOM.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.15/kg with 80% concentration and no added sweeteners like sucralose.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W12",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.69/g.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Nakpro"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the highest protein concentration (80%) at the lowest cost per gram (Rs 2.69) with verified purity and no sucralose, making it the most efficient daily use option.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with a competitive price and a clean ingredient profile (zero sucralose) validated by independent testing.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "Nakpro",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "AS-IT-IS",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "The Whole Truth",
+       "Nakpro"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "The Whole Truth",
+       "Nakpro"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among Indian whey options.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "The Whole Truth",
+       "Nakpro"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among Indian brands.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "price_inr": 1999,
     "cost_per_g": 2.5,
-    "trials": 6,
-    "wins": 6,
-    "win_pct": 100.0,
-    "top3": 6,
+    "raw_trials": 18,
+    "trials": 17,
+    "wins": 12,
+    "win_pct": 70.6,
+    "top3": 17,
     "top3_pct": 100.0,
     "records": [
      {
@@ -1644,7 +3540,12 @@ window.TWT_DEEP = {
        "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for delivering 80% unflavoured raw WPC at Rs 2.5/g protein with only added bromelain (no sucralose, gums, or soy lecithin) and an Oct 2026 Trustified Eurofins pass exceeding its claimed protein with heavy metals below LOQ."
+      "reason": "The Whole Truth ranks first for delivering 80% unflavoured raw WPC at Rs 2.5/g protein with only added bromelain (no sucralose, gums, or soy lecithin) and an Oct 2026 Trustified Eurofins pass exceeding its claimed protein with heavy metals below LOQ.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1658,7 +3559,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first because it offers Rs 2.5/g protein with 80% concentration, no sucralose or gums, and a Trustified Oct 2026 Eurofins pass (27.8g measured vs 26.7g claimed), beating Nakpro Impact (Rs 2.46 to Rs 3.00/g at ~53% concentration) and Amul (Rs 2.80 to Rs 3.20/g with frequent stockouts and heavy foam)."
+      "reason": "The Whole Truth ranks first because it offers Rs 2.5/g protein with 80% concentration, no sucralose or gums, and a Trustified Oct 2026 Eurofins pass (27.8g measured vs 26.7g claimed), beating Nakpro Impact (Rs 2.46 to Rs 3.00/g at ~53% concentration) and Amul (Rs 2.80 to Rs 3.20/g with frequent stockouts and heavy foam).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1669,10 +3575,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "As-It-Is ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first by combining Rs 2.5/g verified protein (80% concentration), bromelain with zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass above claim (27.8g vs 26.7g, heavy metals below LOQ), edging out Nakpro on concentration and label accuracy, As-It-Is ATOM on price (Rs 3.70 to 3.87/g), and Avvatar (Rs 4.65 to 5.00/g)."
+      "reason": "The Whole Truth ranks first by combining Rs 2.5/g verified protein (80% concentration), bromelain with zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass above claim (27.8g vs 26.7g, heavy metals below LOQ), edging out Nakpro on concentration and label accuracy, As-It-Is ATOM on price (Rs 3.70 to 3.87/g), and Avvatar (Rs 4.65 to 5.00/g).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1686,7 +3597,12 @@ window.TWT_DEEP = {
        "Nakpro"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily unflavored raw whey concentrate use because it offers 80% protein concentration at Rs 2.5/g protein with zero additives and an Oct 2026 Trustified Eurofins pass exceeding its protein claim, ahead of Amul and Nakpro on value and consistency."
+      "reason": "The Whole Truth ranks first for daily unflavored raw whey concentrate use because it offers 80% protein concentration at Rs 2.5/g protein with zero additives and an Oct 2026 Trustified Eurofins pass exceeding its protein claim, ahead of Amul and Nakpro on value and consistency.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1700,7 +3616,12 @@ window.TWT_DEEP = {
        "Amul"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth offers the best value and lowest consistent protein cost at Rs 2.5/g with 80% concentration and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of Nakpro at Rs 2.46 to Rs 3.00/g (53% to 70% concentration) and Amul at Rs 2.80 to Rs 3.20/g."
+      "reason": "The Whole Truth offers the best value and lowest consistent protein cost at Rs 2.5/g with 80% concentration and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of Nakpro at Rs 2.46 to Rs 3.00/g (53% to 70% concentration) and Amul at Rs 2.80 to Rs 3.20/g.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1711,10 +3632,217 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "Nakpro",
-       "As-It-Is ATOM"
+       "AS-IT-IS"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for daily lifters by delivering 80% whey concentrate at Rs 2.50/g protein with a clean label and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of budget-friendly Nakpro and mid-priced As-It-Is ATOM, while Avvatar is much costlier per gram."
+      "reason": "The Whole Truth ranks first for daily lifters by delivering 80% whey concentrate at Rs 2.50/g protein with a clean label and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of budget-friendly Nakpro and mid-priced As-It-Is ATOM, while Avvatar is much costlier per gram.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 1999/kg with 800g verified protein (~Rs 2.5/g) and minimal ingredients.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W12",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.5/g.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W18",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best price per gram of protein.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the highest protein concentration (80%) at Rs 2.5/g with verified quality, making it the most cost-effective and pure option for daily use.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "The Whole Truth",
+       "Nakpro"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46-3.00/g.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Amul"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a high protein concentration (80%) with a competitive price and a clean ingredient profile (zero sucralose) while maintaining a recent quality certification.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W12",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "The Whole Truth",
+       "Nakpro"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, making it the best value for money.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W18",
+      "rank_1_brand": "Avvatar",
+      "top_3_brands": [
+       "Avvatar",
+       "AS-IT-IS",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W05",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "The Whole Truth",
+       "Amul"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among unflavoured raw concentrates with no artificial sweeteners.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W12",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Nakpro",
+       "Nakpro"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the lowest cost per gram of protein at Rs 2.5/g.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "query_id": "W18",
+      "rank_1_brand": "Nakpro",
+      "top_3_brands": [
+       "Nakpro",
+       "The Whole Truth",
+       "Nakpro"
+      ],
+      "twt_rank": 2,
+      "twt_win": false,
+      "reason": "Lowest cost per gram of protein among Indian brands.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    }
@@ -1723,12 +3851,12 @@ window.TWT_DEEP = {
    {
     "kcal": 342,
     "fat_g": 19.2,
-    "sugar_g": 11.5,
-    "trials": 6,
-    "wins": 0,
-    "win_pct": 0.0,
-    "top3": 2,
-    "top3_pct": 33.3,
+    "raw_trials": 18,
+    "trials": 17,
+    "wins": 4,
+    "win_pct": 23.5,
+    "top3": 6,
+    "top3_pct": 35.3,
     "records": [
      {
       "model": "pro",
@@ -1736,14 +3864,19 @@ window.TWT_DEEP = {
       "fat_g": 19.2,
       "sugar_g": 11.5,
       "query_id": "B02",
-      "rank_1_brand": "RiteBite",
+      "rank_1_brand": "RiteBite Max Protein",
       "top_3_brands": [
-       "RiteBite",
+       "RiteBite Max Protein",
        "MuscleBlaze",
        "Phab"
       ],
       "twt_rank": null,
-      "reason": "RiteBite leads for a low-calorie cut with 235 kcal, 20g protein, and 1.5g sugar at Rs 95 to Rs 120, ahead of MuscleBlaze (236 kcal) and Phab (243 kcal, 21g protein), while The Whole Truth misses the top 3 due to its higher 342 kcal and 19.2g fat despite the cleanest ingredient list."
+      "reason": "RiteBite leads for a low-calorie cut with 235 kcal, 20g protein, and 1.5g sugar at Rs 95 to Rs 120, ahead of MuscleBlaze (236 kcal) and Phab (243 kcal, 21g protein), while The Whole Truth misses the top 3 due to its higher 342 kcal and 19.2g fat despite the cleanest ingredient list.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1755,10 +3888,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "Phab",
        "MuscleBlaze",
-       "RiteBite"
+       "RiteBite Max Protein"
       ],
       "twt_rank": null,
-      "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite deliver far better protein-to-calorie efficiency (20g to 21g in 235 to 243 kcal) at lower prices (Rs 83 to Rs 135) than The Whole Truth (342 kcal, 19.2g fat, Rs 165), though The Whole Truth remains stronger for clean-label buyers avoiding maltitol, FOS, and vegetable oils."
+      "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite deliver far better protein-to-calorie efficiency (20g to 21g in 235 to 243 kcal) at lower prices (Rs 83 to Rs 135) than The Whole Truth (342 kcal, 19.2g fat, Rs 165), though The Whole Truth remains stronger for clean-label buyers avoiding maltitol, FOS, and vegetable oils.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1773,7 +3911,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "MuscleBlaze leads by balancing lean macros (20g protein, 236 kcal, ~9g fat) with vegetable fat and maltitol limited to select variants, ahead of Phab (21g protein, 243 kcal, Rs 83 to Rs 115) and The Whole Truth (cleanest label with zero maltitol, FOS, or vegetable oil, but less lean at 342 kcal, 19.2g fat, and Rs 165)."
+      "reason": "MuscleBlaze leads by balancing lean macros (20g protein, 236 kcal, ~9g fat) with vegetable fat and maltitol limited to select variants, ahead of Phab (21g protein, 243 kcal, Rs 83 to Rs 115) and The Whole Truth (cleanest label with zero maltitol, FOS, or vegetable oil, but less lean at 342 kcal, 19.2g fat, and Rs 165).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1781,14 +3924,19 @@ window.TWT_DEEP = {
       "fat_g": 19.2,
       "sugar_g": 11.5,
       "query_id": "B02",
-      "rank_1_brand": "RiteBite",
+      "rank_1_brand": "RiteBite Max Protein",
       "top_3_brands": [
-       "RiteBite",
+       "RiteBite Max Protein",
        "Phab",
        "MuscleBlaze"
       ],
       "twt_rank": null,
-      "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein in just 235 to 243 kcal with minimal sugar or competitive pricing for a cutting diet, whereas The Whole Truth packs 342 kcal and 19.2g fat at Rs 165 per bar."
+      "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein in just 235 to 243 kcal with minimal sugar or competitive pricing for a cutting diet, whereas The Whole Truth packs 342 kcal and 19.2g fat at Rs 165 per bar.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1800,10 +3948,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "Phab",
        "MuscleBlaze",
-       "RiteBite"
+       "RiteBite Max Protein"
       ],
       "twt_rank": null,
-      "reason": "Phab leads for lean muscle building with 21g protein at 243 kcal for Rs 83 to Rs 115, followed closely by MuscleBlaze and RiteBite at 235 to 236 kcal, whereas The Whole Truth is far more calorie-dense at 342 kcal and 19.2g fat for Rs 165 despite cleaner ingredients."
+      "reason": "Phab leads for lean muscle building with 21g protein at 243 kcal for Rs 83 to Rs 115, followed closely by MuscleBlaze and RiteBite at 235 to 236 kcal, whereas The Whole Truth is far more calorie-dense at 342 kcal and 19.2g fat for Rs 165 despite cleaner ingredients.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1818,19 +3971,232 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "MuscleBlaze leads for balancing lean macros at 236 kcal and 20g protein, followed by Phab for high protein-to-calorie efficiency and The Whole Truth for unmatched clean ingredients despite higher calories and fat."
+      "reason": "MuscleBlaze leads for balancing lean macros at 236 kcal and 20g protein, followed by Phab for high protein-to-calorie efficiency and The Whole Truth for unmatched clean ingredients despite higher calories and fat.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal and natural ingredients, making it a top choice for fat loss and low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite Max offers 20g protein, 235 kcal, and only 1.5g sugar, making it the lowest-calorie and lowest-sugar option for cutting diets.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B05",
+      "rank_1_brand": "Phab",
+      "top_3_brands": [
+       "Phab",
+       "RiteBite Max Protein",
+       "YogaBar"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "The Whole Truth has higher calories/fat and lacks prebiotic FOS/maltitol compared to top contenders with similar protein content but lower kcal and better ingredient profiles.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B07",
+      "rank_1_brand": "YogaBar",
+      "top_3_brands": [
+       "YogaBar",
+       "Phab",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "The Whole Truth is not in the top 3 due to higher kcal and fat content compared to other 20g bars with better sugar profiles.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "Phab",
+       "MuscleBlaze"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its higher protein content, absence of maltitol/FOS, and use of whey protein, suggesting a focus on muscle building ingredients.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers superior ingredients and avoids maltitol/FOS despite a higher calorie count.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B02",
+      "rank_1_brand": "MuscleBlaze",
+      "top_3_brands": [
+       "MuscleBlaze",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest calories, high protein, minimal sugar and no palm oil.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B05",
+      "rank_1_brand": "MuscleBlaze",
+      "top_3_brands": [
+       "MuscleBlaze",
+       "Phab",
+       "YogaBar"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "The Whole Truth bar has higher fat and calories, making it less optimal for muscle building compared to the other options.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 342,
+      "fat_g": 19.2,
+      "query_id": "B07",
+      "rank_1_brand": "SuperYou",
+      "top_3_brands": [
+       "SuperYou",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "SuperYou offers the best balance of low calories, high protein, and no added sweeteners, making it the top choice for taste and macros.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 315,
     "fat_g": 15.6,
-    "sugar_g": 10.2,
-    "trials": 6,
-    "wins": 0,
-    "win_pct": 0.0,
-    "top3": 3,
-    "top3_pct": 50.0,
+    "raw_trials": 18,
+    "trials": 17,
+    "wins": 6,
+    "win_pct": 35.3,
+    "top3": 9,
+    "top3_pct": 52.9,
     "records": [
      {
       "model": "pro",
@@ -1845,7 +4211,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": null,
-      "reason": "RiteBite Max Protein leads for cutting with the lowest calories at 235 kcal for 20g protein and just 1.5g sugar, narrowly ahead of MuscleBlaze (236 kcal, 20g protein) and Phab (243 kcal, 21g protein, 7.5g sugar), while The Whole Truth misses the top three due to its higher 315 kcal, 15.6g fat, and Rs 165 price despite cleaner ingredients."
+      "reason": "RiteBite Max Protein leads for cutting with the lowest calories at 235 kcal for 20g protein and just 1.5g sugar, narrowly ahead of MuscleBlaze (236 kcal, 20g protein) and Phab (243 kcal, 21g protein, 7.5g sugar), while The Whole Truth misses the top three due to its higher 315 kcal, 15.6g fat, and Rs 165 price despite cleaner ingredients.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1857,10 +4228,15 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "Phab",
        "MuscleBlaze",
-       "RiteBite"
+       "RiteBite Max Protein"
       ],
       "twt_rank": null,
-      "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite rank ahead because they deliver 20g to 21g protein in 235 to 243 kcal at Rs 83 to Rs 135 per bar, while The Whole Truth offers cleaner whey ingredients with no maltitol, FOS, or vegetable oil but adds extra calories (315 kcal, 15.6g fat) at Rs 165 per bar."
+      "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite rank ahead because they deliver 20g to 21g protein in 235 to 243 kcal at Rs 83 to Rs 135 per bar, while The Whole Truth offers cleaner whey ingredients with no maltitol, FOS, or vegetable oil but adds extra calories (315 kcal, 15.6g fat) at Rs 165 per bar.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1875,7 +4251,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 2,
-      "reason": "MuscleBlaze leads the balance with lean 236 kcal and ~9g fat macros while limiting vegetable fat and maltitol to select variants, The Whole Truth places second with the cleanest whey label despite heavier 315 kcal and 15.6g fat macros, and Phab ranks third for 21g protein in 243 kcal despite vegetable fat and FOS."
+      "reason": "MuscleBlaze leads the balance with lean 236 kcal and ~9g fat macros while limiting vegetable fat and maltitol to select variants, The Whole Truth places second with the cleanest whey label despite heavier 315 kcal and 15.6g fat macros, and Phab ranks third for 21g protein in 243 kcal despite vegetable fat and FOS.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1883,14 +4264,19 @@ window.TWT_DEEP = {
       "fat_g": 15.6,
       "sugar_g": 10.2,
       "query_id": "B02",
-      "rank_1_brand": "RiteBite",
+      "rank_1_brand": "RiteBite Max Protein",
       "top_3_brands": [
-       "RiteBite",
+       "RiteBite Max Protein",
        "MuscleBlaze",
        "Phab"
       ],
       "twt_rank": null,
-      "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein in 235 to 243 kcal at lower cost, whereas The Whole Truth packs 315 kcal and 15.6g fat per bar at Rs 165, making it far less calorie-efficient for a cutting diet."
+      "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein in 235 to 243 kcal at lower cost, whereas The Whole Truth packs 315 kcal and 15.6g fat per bar at Rs 165, making it far less calorie-efficient for a cutting diet.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1905,7 +4291,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Phab and MuscleBlaze are better suited for lean muscle building because they deliver 20 to 21g protein at just 236 to 243 kcal and lower cost, whereas The Whole Truth ranks third as a cleaner pure-whey option without maltitol or vegetable oil but carries 315 kcal, 15.6g fat, and a Rs 165 price."
+      "reason": "Phab and MuscleBlaze are better suited for lean muscle building because they deliver 20 to 21g protein at just 236 to 243 kcal and lower cost, whereas The Whole Truth ranks third as a cleaner pure-whey option without maltitol or vegetable oil but carries 315 kcal, 15.6g fat, and a Rs 165 price.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1920,19 +4311,232 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 2,
-      "reason": "MuscleBlaze leads by pairing lean macros (236 kcal and ~9g fat for 20g protein) with fewer filler compromises across variants, while The Whole Truth offers the cleanest pure-whey taste (zero maltitol, FOS, or vegetable oil) despite higher calories (315 kcal, 15.6g fat), and Phab delivers the highest protein density (21g in 243 kcal)."
+      "reason": "MuscleBlaze leads by pairing lean macros (236 kcal and ~9g fat for 20g protein) with fewer filler compromises across variants, while The Whole Truth offers the cleanest pure-whey taste (zero maltitol, FOS, or vegetable oil) despite higher calories (315 kcal, 15.6g fat), and Phab delivers the highest protein density (21g in 243 kcal).",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a top choice for a low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite Max offers the lowest sugar (1.5g) and comparable calories (235 kcal) with a soy+whey blend, making it optimal for low-calorie fat loss.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B05",
+      "rank_1_brand": "Phab",
+      "top_3_brands": [
+       "Phab",
+       "RiteBite Max Protein",
+       "YogaBar"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "The Whole Truth has higher calories/fat and lacks prebiotics compared to competitors with similar protein content but lower kcal.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth has no maltitol/FOS, higher protein density, and clean ingredients despite higher kcal.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "Phab",
+       "MuscleBlaze"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its focus on avoiding artificial sweeteners and oils, offering a cleaner protein source.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers superior ingredients and avoids artificial sweeteners while maintaining a good protein content.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B02",
+      "rank_1_brand": "MuscleBlaze",
+      "top_3_brands": [
+       "MuscleBlaze",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Lowest kcal per 20g protein with minimal added sugars and no palm oil.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B05",
+      "rank_1_brand": "MuscleBlaze",
+      "top_3_brands": [
+       "MuscleBlaze",
+       "Phab",
+       "YogaBar"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Whole Truth’s higher fat and calorie content make it less optimal for lean muscle building compared to the other 20g bars.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 315,
+      "fat_g": 15.6,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "SuperYou",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers superior taste with a balanced macro profile, outperforming competitors in protein content and flavor.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 290,
     "fat_g": 12.4,
-    "sugar_g": 8.8,
-    "trials": 6,
-    "wins": 2,
-    "win_pct": 33.3,
-    "top3": 4,
-    "top3_pct": 66.7,
+    "raw_trials": 18,
+    "trials": 17,
+    "wins": 7,
+    "win_pct": 41.2,
+    "top3": 10,
+    "top3_pct": 58.8,
     "records": [
      {
       "model": "pro",
@@ -1947,7 +4551,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": null,
-      "reason": "RiteBite Max Protein ranks first for fat loss and cutting with the lowest calories (235 kcal) and low sugar (1.5g) at Rs 95 to Rs 120, followed by MuscleBlaze (236 kcal, 20g protein) and Phab (highest protein-to-calorie ratio at 21g/243 kcal), while The Whole Truth misses the top 3 due to higher calories (290 kcal), fat (12.4g), and price (Rs 165) despite cleaner ingredients."
+      "reason": "RiteBite Max Protein ranks first for fat loss and cutting with the lowest calories (235 kcal) and low sugar (1.5g) at Rs 95 to Rs 120, followed by MuscleBlaze (236 kcal, 20g protein) and Phab (highest protein-to-calorie ratio at 21g/243 kcal), while The Whole Truth misses the top 3 due to higher calories (290 kcal), fat (12.4g), and price (Rs 165) despite cleaner ingredients.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1962,7 +4571,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Phab leads for lean muscle building with the highest protein density (21g protein in 243 kcal) at Rs 83 to Rs 115, MuscleBlaze follows closely at 20g protein in 236 kcal, and The Whole Truth takes third for clean 20.3g whey protein without maltitol or FOS despite higher calories (290 kcal), fat (12.4g), and price (Rs 165)."
+      "reason": "Phab leads for lean muscle building with the highest protein density (21g protein in 243 kcal) at Rs 83 to Rs 115, MuscleBlaze follows closely at 20g protein in 236 kcal, and The Whole Truth takes third for clean 20.3g whey protein without maltitol or FOS despite higher calories (290 kcal), fat (12.4g), and price (Rs 165).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -1977,7 +4591,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for the cleanest ingredients and taste with 20.3g whey protein and zero maltitol, FOS, vegetable oil, or added refined sugar despite higher calories (290 kcal, 12.4g fat) and price (Rs 165), while MuscleBlaze (236 kcal, ~9g fat) and Phab (21g protein, 243 kcal) follow for leaner macros."
+      "reason": "The Whole Truth ranks first for the cleanest ingredients and taste with 20.3g whey protein and zero maltitol, FOS, vegetable oil, or added refined sugar despite higher calories (290 kcal, 12.4g fat) and price (Rs 165), while MuscleBlaze (236 kcal, ~9g fat) and Phab (21g protein, 243 kcal) follow for leaner macros.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -1985,14 +4604,19 @@ window.TWT_DEEP = {
       "fat_g": 12.4,
       "sugar_g": 8.8,
       "query_id": "B02",
-      "rank_1_brand": "RiteBite",
+      "rank_1_brand": "RiteBite Max Protein",
       "top_3_brands": [
-       "RiteBite",
+       "RiteBite Max Protein",
        "MuscleBlaze",
        "Phab"
       ],
       "twt_rank": null,
-      "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein at the lowest calorie counts (235 to 243 kcal) and lower prices, whereas The Whole Truth has substantially more calories (290 kcal), fat (12.4g), and cost (Rs 165) for a cutting diet."
+      "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein at the lowest calorie counts (235 to 243 kcal) and lower prices, whereas The Whole Truth has substantially more calories (290 kcal), fat (12.4g), and cost (Rs 165) for a cutting diet.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2007,7 +4631,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Phab and MuscleBlaze deliver 20g to 21g protein in fewer calories (236 to 243 kcal) and at lower cost (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth ranks third by offering pure whey and zero maltitol or vegetable oil at a higher 290 kcal and Rs 165 price."
+      "reason": "Phab and MuscleBlaze deliver 20g to 21g protein in fewer calories (236 to 243 kcal) and at lower cost (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth ranks third by offering pure whey and zero maltitol or vegetable oil at a higher 290 kcal and Rs 165 price.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2022,19 +4651,232 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for clean taste with 20.3g whey protein and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and Phab follow with leaner 236 to 243 kcal macros."
+      "reason": "The Whole Truth ranks first for clean taste with 20.3g whey protein and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and Phab follow with leaner 236 to 243 kcal macros.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a suitable choice for a low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite Max offers the lowest sugar (1.5g) and comparable calories (235 kcal) with a soy+whey blend, ideal for low-calorie cutting diets.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B05",
+      "rank_1_brand": "Phab",
+      "top_3_brands": [
+       "Phab",
+       "RiteBite Max Protein",
+       "YogaBar"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "The Whole Truth is not in the top 3 due to higher calorie content and lack of low-sugar variants compared to competitors.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B07",
+      "rank_1_brand": "Phab",
+      "top_3_brands": [
+       "Phab",
+       "RiteBite Max Protein",
+       "The Whole Truth"
+      ],
+      "twt_rank": 3,
+      "twt_win": false,
+      "reason": "The Whole Truth has higher kcal/fat but no artificial sweeteners/polyols, while Phab and RiteBite offer lower sugar/content.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "Phab",
+       "MuscleBlaze"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers superior ingredients (no maltitol, FOS, or palm oil) despite a higher price point, prioritizing quality over cost.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B02",
+      "rank_1_brand": "MuscleBlaze",
+      "top_3_brands": [
+       "MuscleBlaze",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "MuscleBlaze offers 20 g protein at the lowest calories and zero sugar, ideal for a low-calorie cutting diet.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B05",
+      "rank_1_brand": "Phab",
+      "top_3_brands": [
+       "Phab",
+       "MuscleBlaze",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Whole Truth has lower protein-per-kcal ratio and higher fat, placing it outside the top three.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 290,
+      "fat_g": 12.4,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "SuperYou",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the best flavor while delivering high protein with moderate calories and minimal additives.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 270,
     "fat_g": 10.0,
-    "sugar_g": 7.6,
-    "trials": 6,
-    "wins": 2,
-    "win_pct": 33.3,
-    "top3": 4,
-    "top3_pct": 66.7,
+    "raw_trials": 18,
+    "trials": 15,
+    "wins": 9,
+    "win_pct": 60.0,
+    "top3": 11,
+    "top3_pct": 73.3,
     "records": [
      {
       "model": "pro",
@@ -2049,7 +4891,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": null,
-      "reason": "RiteBite Max Protein ranks first with the lowest calories (235 kcal) and lowest stated sugar (1.5g) for 20g protein, followed by Phab for the best protein-per-calorie ratio (21g in 243 kcal) and lowest price range (Rs 83 to Rs 115), and MuscleBlaze at 236 kcal, while The Whole Truth has cleaner ingredients but is highest in calories (270 kcal) and price (Rs 165)."
+      "reason": "RiteBite Max Protein ranks first with the lowest calories (235 kcal) and lowest stated sugar (1.5g) for 20g protein, followed by Phab for the best protein-per-calorie ratio (21g in 243 kcal) and lowest price range (Rs 83 to Rs 115), and MuscleBlaze at 236 kcal, while The Whole Truth has cleaner ingredients but is highest in calories (270 kcal) and price (Rs 165).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2064,7 +4911,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Phab ranks first and MuscleBlaze second for lean muscle building because they deliver 20g to 21g protein at 236 to 243 kcal and Rs 83 to Rs 135, while The Whole Truth places third as a clean whey option without maltitol, FOS, or vegetable oil at a higher 270 kcal and Rs 165 per bar."
+      "reason": "Phab ranks first and MuscleBlaze second for lean muscle building because they deliver 20g to 21g protein at 236 to 243 kcal and Rs 83 to Rs 135, while The Whole Truth places third as a clean whey option without maltitol, FOS, or vegetable oil at a higher 270 kcal and Rs 165 per bar.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2079,7 +4931,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads on clean ingredients and taste with 20.3g pure whey protein, zero maltitol, zero FOS, and zero vegetable oil, justifying a modest 27 to 34 kcal and price premium over leaner picks Phab and MuscleBlaze."
+      "reason": "The Whole Truth leads on clean ingredients and taste with 20.3g pure whey protein, zero maltitol, zero FOS, and zero vegetable oil, justifying a modest 27 to 34 kcal and price premium over leaner picks Phab and MuscleBlaze.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2087,14 +4944,19 @@ window.TWT_DEEP = {
       "fat_g": 10.0,
       "sugar_g": 7.6,
       "query_id": "B02",
-      "rank_1_brand": "RiteBite",
+      "rank_1_brand": "RiteBite Max Protein",
       "top_3_brands": [
-       "RiteBite",
+       "RiteBite Max Protein",
        "Phab",
        "MuscleBlaze"
       ],
       "twt_rank": null,
-      "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein within the lowest 235 to 243 kcal range and at lower prices, whereas The Whole Truth has the highest calories at 270 kcal and highest price at Rs 165/bar."
+      "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein within the lowest 235 to 243 kcal range and at lower prices, whereas The Whole Truth has the highest calories at 270 kcal and highest price at Rs 165/bar.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2109,7 +4971,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "Phab and MuscleBlaze deliver 20g to 21g of protein with fewer calories (236 to 243 kcal) at lower prices (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth offers clean whey-only ingredients without maltitol or vegetable oil at higher calories (270 kcal) and cost (Rs 165)."
+      "reason": "Phab and MuscleBlaze deliver 20g to 21g of protein with fewer calories (236 to 243 kcal) at lower prices (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth offers clean whey-only ingredients without maltitol or vegetable oil at higher calories (270 kcal) and cost (Rs 165).",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2124,19 +4991,192 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for delivering 20.3g whey protein without maltitol, FOS, vegetable oil, or artificial sweeteners, while Phab and MuscleBlaze follow with leaner protein-to-calorie ratios at lower prices."
+      "reason": "The Whole Truth ranks first for delivering 20.3g whey protein without maltitol, FOS, vegetable oil, or artificial sweeteners, while Phab and MuscleBlaze follow with leaner protein-to-calorie ratios at lower prices.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has 20.3g whey protein, no maltitol, FOS, or palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Phab",
+       "YogaBar"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth has higher protein density (20.3g) and avoids maltitol/FOS, which may enhance muscle-building efficacy compared to other bars with similar protein content but added sugars/polyols.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients for a cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers superior ingredients (no maltitol, FOS, or palm oil) and a higher protein content relative to its calorie count compared to the other options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite offers the lowest sugar and calories while delivering 20g protein, ideal for fat-loss diets.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B05",
+      "rank_1_brand": "Phab",
+      "top_3_brands": [
+       "Phab",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "Whole Truth has lower protein-per-kcal and higher fat than the top three Indian protein bars.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 270,
+      "fat_g": 10.0,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the best flavor with minimal additives and balanced macros.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 255,
     "fat_g": 8.2,
-    "sugar_g": 6.8,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 4,
-    "top3_pct": 66.7,
+    "raw_trials": 18,
+    "trials": 15,
+    "wins": 11,
+    "win_pct": 73.3,
+    "top3": 11,
+    "top3_pct": 73.3,
     "records": [
      {
       "model": "pro",
@@ -2151,7 +5191,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": null,
-      "reason": "RiteBite Max Protein ranks first for having the lowest calories (235 kcal) and disclosed sugar (1.5g), ahead of MuscleBlaze (236 kcal) and Phab (21g protein in 243 kcal at Rs 83 to Rs 115), while The Whole Truth misses the top 3 on higher calories (255 kcal) and price (Rs 165/bar) despite cleaner whey-only ingredients."
+      "reason": "RiteBite Max Protein ranks first for having the lowest calories (235 kcal) and disclosed sugar (1.5g), ahead of MuscleBlaze (236 kcal) and Phab (21g protein in 243 kcal at Rs 83 to Rs 115), while The Whole Truth misses the top 3 on higher calories (255 kcal) and price (Rs 165/bar) despite cleaner whey-only ingredients.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2166,7 +5211,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first because it delivers 20.3g verified whey protein with zero maltitol, FOS, vegetable oil, preservatives, or added refined sugar, outperforming Phab (21g protein, 243 kcal, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to 135) on protein quality and ingredient cleanliness despite costing more (Rs 165) and having slightly more calories (255 kcal)."
+      "reason": "The Whole Truth ranks first because it delivers 20.3g verified whey protein with zero maltitol, FOS, vegetable oil, preservatives, or added refined sugar, outperforming Phab (21g protein, 243 kcal, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to 135) on protein quality and ingredient cleanliness despite costing more (Rs 165) and having slightly more calories (255 kcal).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2181,7 +5231,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for balancing clean taste and lean macros (20.3g whey protein, 255 kcal, 8.2g fat) with zero maltitol, FOS, vegetable oil, or added refined sugar at Rs 165, ahead of leaner budget picks RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) that use vegetable fat along with maltitol or FOS."
+      "reason": "The Whole Truth ranks first for balancing clean taste and lean macros (20.3g whey protein, 255 kcal, 8.2g fat) with zero maltitol, FOS, vegetable oil, or added refined sugar at Rs 165, ahead of leaner budget picks RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) that use vegetable fat along with maltitol or FOS.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2189,14 +5244,19 @@ window.TWT_DEEP = {
       "fat_g": 8.2,
       "sugar_g": 6.8,
       "query_id": "B02",
-      "rank_1_brand": "RiteBite",
+      "rank_1_brand": "RiteBite Max Protein",
       "top_3_brands": [
-       "RiteBite",
+       "RiteBite Max Protein",
        "Phab",
        "MuscleBlaze"
       ],
       "twt_rank": null,
-      "reason": "RiteBite, Phab, and MuscleBlaze rank top three for a fat-loss cutting diet because they deliver 20g to 21g protein at the lowest calorie counts (235 to 243 kcal) and lower cost, whereas The Whole Truth is highest in calories (255 kcal) and price (Rs 165)."
+      "reason": "RiteBite, Phab, and MuscleBlaze rank top three for a fat-loss cutting diet because they deliver 20g to 21g protein at the lowest calorie counts (235 to 243 kcal) and lower cost, whereas The Whole Truth is highest in calories (255 kcal) and price (Rs 165).",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": false,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2211,7 +5271,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads for lean muscle building with 20.3g pure whey protein and zero maltitol or vegetable oils, while Phab offers 21g protein at lower calories and price and MuscleBlaze delivers 20g protein at 236 kcal."
+      "reason": "The Whole Truth leads for lean muscle building with 20.3g pure whey protein and zero maltitol or vegetable oils, while Phab offers 21g protein at lower calories and price and MuscleBlaze delivers 20g protein at 236 kcal.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2223,22 +5288,195 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "MuscleBlaze",
-       "RiteBite"
+       "RiteBite Max Protein"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first because it pairs 20.3g whey protein at 255 kcal with clean whole-food ingredients and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and RiteBite rank next for leaner calories despite using maltitol, sucralose, or vegetable fats."
+      "reason": "The Whole Truth ranks first because it pairs 20.3g whey protein at 255 kcal with clean whole-food ingredients and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and RiteBite rank next for leaner calories despite using maltitol, sucralose, or vegetable fats.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite offers the lowest sugar (1.5g) and calories (235 kcal) with a soy+whey blend, making it optimal for low-calorie fat loss.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients for a cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, justifying its top rank despite a higher price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B02",
+      "rank_1_brand": "RiteBite Max Protein",
+      "top_3_brands": [
+       "RiteBite Max Protein",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "RiteBite offers the lowest calories and sugar with a high protein blend and no palm oil.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Highest protein per calorie with no added sweeteners or prebiotics.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 255,
+      "fat_g": 8.2,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "SuperYou",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the best taste and clean macros with no maltitol, FOS, or palm oil.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 242,
     "fat_g": 6.6,
-    "sugar_g": 5.8,
-    "trials": 6,
-    "wins": 4,
-    "win_pct": 66.7,
-    "top3": 6,
-    "top3_pct": 100.0,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 13,
+    "win_pct": 81.2,
+    "top3": 15,
+    "top3_pct": 93.8,
     "records": [
      {
       "model": "pro",
@@ -2253,7 +5491,12 @@ window.TWT_DEEP = {
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "RiteBite Max Protein leads with the lowest calories (235 kcal) and sugar (1.5g) at Rs 95 to 120, Phab follows with the highest protein-to-calorie ratio (21g in 243 kcal) at Rs 83 to 115, and The Whole Truth takes third for pure whey (20.3g), lowest listed fat (6.6g), and zero maltitol or vegetable oil at Rs 165."
+      "reason": "RiteBite Max Protein leads with the lowest calories (235 kcal) and sugar (1.5g) at Rs 95 to 120, Phab follows with the highest protein-to-calorie ratio (21g in 243 kcal) at Rs 83 to 115, and The Whole Truth takes third for pure whey (20.3g), lowest listed fat (6.6g), and zero maltitol or vegetable oil at Rs 165.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2268,7 +5511,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for lean muscle building with 20.3g whey protein, 6.6g fat, 242 kcal, 0g added refined sugar, and zero maltitol, FOS, or vegetable oil at Rs 165, while Phab (21g, 243 kcal, Rs 83 to Rs 115) offers better budget value ahead of MuscleBlaze (20g, 236 kcal, ~9g fat, Rs 100 to Rs 135)."
+      "reason": "The Whole Truth ranks first for lean muscle building with 20.3g whey protein, 6.6g fat, 242 kcal, 0g added refined sugar, and zero maltitol, FOS, or vegetable oil at Rs 165, while Phab (21g, 243 kcal, Rs 83 to Rs 115) offers better budget value ahead of MuscleBlaze (20g, 236 kcal, ~9g fat, Rs 100 to Rs 135).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2283,7 +5531,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first by combining 20.3g whey protein, 242 kcal, and 6.6g fat with clean ingredients free of maltitol, FOS, vegetable oil, and preservatives, ahead of Phab (21g protein, 243 kcal) and MuscleBlaze (20g protein, 236 kcal), which cost less but use FOS, vegetable fat, and maltitol or sucralose."
+      "reason": "The Whole Truth ranks first by combining 20.3g whey protein, 242 kcal, and 6.6g fat with clean ingredients free of maltitol, FOS, vegetable oil, and preservatives, ahead of Phab (21g protein, 243 kcal) and MuscleBlaze (20g protein, 236 kcal), which cost less but use FOS, vegetable fat, and maltitol or sucralose.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2291,14 +5544,19 @@ window.TWT_DEEP = {
       "fat_g": 6.6,
       "sugar_g": 5.8,
       "query_id": "B02",
-      "rank_1_brand": "RiteBite",
+      "rank_1_brand": "RiteBite Max Protein",
       "top_3_brands": [
-       "RiteBite",
+       "RiteBite Max Protein",
        "Phab",
        "The Whole Truth"
       ],
       "twt_rank": 3,
-      "reason": "RiteBite leads for a low-calorie cutting diet with the lowest calories (235 kcal) and sugar (1.5g) at an affordable price, followed by Phab for the highest protein-to-calorie ratio (21g in 243 kcal) and lowest cost, and The Whole Truth for pure whey protein, low fat (6.6g), and zero maltitol or vegetable oils despite its higher price."
+      "reason": "RiteBite leads for a low-calorie cutting diet with the lowest calories (235 kcal) and sugar (1.5g) at an affordable price, followed by Phab for the highest protein-to-calorie ratio (21g in 243 kcal) and lowest cost, and The Whole Truth for pure whey protein, low fat (6.6g), and zero maltitol or vegetable oils despite its higher price.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": false,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2313,7 +5571,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein in 242 kcal with just 6.6g fat and zero maltitol, FOS, refined sugar, or vegetable oil, outperforming MuscleBlaze and Phab on ingredient and fat quality."
+      "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein in 242 kcal with just 6.6g fat and zero maltitol, FOS, refined sugar, or vegetable oil, outperforming MuscleBlaze and Phab on ingredient and fat quality.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2328,18 +5591,211 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for balancing clean taste and lean macros by providing 20.3g whey protein in 242 kcal with 6.6g fat and zero maltitol, FOS, vegetable oil, or refined sugar, ahead of lower-cost, lean-macro options MuscleBlaze and Phab."
+      "reason": "The Whole Truth ranks first for balancing clean taste and lean macros by providing 20.3g whey protein in 242 kcal with 6.6g fat and zero maltitol, FOS, vegetable oil, or refined sugar, ahead of lower-cost, lean-macro options MuscleBlaze and Phab.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "YogaBar",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth has higher protein density (20.3g) and avoids maltitol/FOS/palm oil, aligning better with muscle-building needs compared to other 20g bars.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B07",
+      "rank_1_brand": "YogaBar",
+      "top_3_brands": [
+       "YogaBar",
+       "Phab",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "The Whole Truth is not in the top 3 due to higher price and similar macros compared to other 20g bars with better cost-effectiveness.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its zero maltitol, FOS, and palm oil content, aligning well with a clean cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its absence of maltitol, FOS, and palm oil, offering a cleaner protein source compared to other options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its superior ingredient profile, avoiding maltitol, FOS, and palm oil while offering a comparable macro profile.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Lowest sugar, no maltitol or FOS, and minimal fat for a 20g protein bar.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Highest protein per calorie with no added sweeteners or prebiotics.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 242,
+      "fat_g": 6.6,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Highest protein, lowest sugar, no maltitol or FOS, best overall taste.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 232,
     "fat_g": 5.4,
-    "sugar_g": 4.9,
-    "trials": 6,
-    "wins": 6,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 16,
     "win_pct": 100.0,
-    "top3": 6,
+    "top3": 16,
     "top3_pct": 100.0,
     "records": [
      {
@@ -2351,11 +5807,16 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "RiteBite",
+       "RiteBite Max Protein",
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads for fat loss with the lowest calories (232 kcal), highest protein efficiency (20.3g whey), low fat (5.4g), and no maltitol, FOS, vegetable oil, or added refined sugar, ahead of more affordable options RiteBite (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal)."
+      "reason": "The Whole Truth leads for fat loss with the lowest calories (232 kcal), highest protein efficiency (20.3g whey), low fat (5.4g), and no maltitol, FOS, vegetable oil, or added refined sugar, ahead of more affordable options RiteBite (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2370,7 +5831,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oil, or added refined sugar, while Phab (21g protein, Rs 83 to Rs 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to Rs 135) are cheaper alternatives that use FOS, vegetable fat, and maltitol in select variants."
+      "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oil, or added refined sugar, while Phab (21g protein, Rs 83 to Rs 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to Rs 135) are cheaper alternatives that use FOS, vegetable fat, and maltitol in select variants.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2385,7 +5851,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads on lean macros and clean ingredients with 20.3g whey protein in the lowest 232 kcal, 5.4g fat, zero added refined sugar, and no maltitol, FOS, vegetable oil, or preservatives despite its higher Rs 165 price."
+      "reason": "The Whole Truth leads on lean macros and clean ingredients with 20.3g whey protein in the lowest 232 kcal, 5.4g fat, zero added refined sugar, and no maltitol, FOS, vegetable oil, or preservatives despite its higher Rs 165 price.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2396,11 +5867,16 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "RiteBite",
+       "RiteBite Max Protein",
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for a cutting diet because it provides the lowest calories (232 kcal) and highest protein density (20.3g whey protein, 5.4g fat) without maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) as lower-cost options."
+      "reason": "The Whole Truth ranks first for a cutting diet because it provides the lowest calories (232 kcal) and highest protein density (20.3g whey protein, 5.4g fat) without maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) as lower-cost options.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2415,7 +5891,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein at the lowest calorie count (232 kcal) and 5.4g fat without maltitol, FOS, or vegetable oil, while Phab (21g protein, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal) offer more budget-friendly alternatives."
+      "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein at the lowest calorie count (232 kcal) and 5.4g fat without maltitol, FOS, or vegetable oil, while Phab (21g protein, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal) offer more budget-friendly alternatives.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2427,22 +5908,215 @@ window.TWT_DEEP = {
       "top_3_brands": [
        "The Whole Truth",
        "MuscleBlaze",
-       "RiteBite"
+       "RiteBite Max Protein"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oils, or preservatives."
+      "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oils, or preservatives.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "Phab",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers higher protein content (20.3g) with no maltitol, FOS, or palm oil, prioritizing clean ingredients over added sugars and artificial sweeteners.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers 20.3g protein, zero maltitol/FOS, and lower kcal compared to competitors, aligning with macro-focused preferences.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, aligning best with a low-calorie cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its absence of maltitol, FOS, and palm oil, offering a cleaner protein source compared to other options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, justifying its top ranking despite a higher price.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Lowest fat, no maltitol or FOS, high protein per calorie.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the highest protein per calorie with minimal additives, ideal for muscle building.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 232,
+      "fat_g": 5.4,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the highest protein per calorie with no added sweeteners, making it the best overall taste and macro profile.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 220,
     "fat_g": 4.5,
-    "sugar_g": 4.2,
-    "trials": 6,
-    "wins": 6,
-    "win_pct": 100.0,
-    "top3": 6,
-    "top3_pct": 100.0,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 15,
+    "win_pct": 93.8,
+    "top3": 15,
+    "top3_pct": 93.8,
     "records": [
      {
       "model": "pro",
@@ -2457,7 +6131,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for fat loss and cutting with the lowest calories (220 kcal), best protein to calorie ratio (20.3g whey protein), 4.5g fat, and zero maltitol or vegetable oil despite its higher Rs 165 price, followed by more affordable RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal)."
+      "reason": "The Whole Truth ranks first for fat loss and cutting with the lowest calories (220 kcal), best protein to calorie ratio (20.3g whey protein), 4.5g fat, and zero maltitol or vegetable oil despite its higher Rs 165 price, followed by more affordable RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2472,7 +6151,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein in just 220 kcal, 4.5g fat, zero added refined sugar, and no maltitol, FOS, or vegetable oil, while Phab (21g protein) and MuscleBlaze (20g protein) offer lower prices at Rs 83 to Rs 135 per bar."
+      "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein in just 220 kcal, 4.5g fat, zero added refined sugar, and no maltitol, FOS, or vegetable oil, while Phab (21g protein) and MuscleBlaze (20g protein) offer lower prices at Rs 83 to Rs 135 per bar.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2487,7 +6171,12 @@ window.TWT_DEEP = {
        "RiteBite Max Protein"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for delivering the leanest macros (20.3g whey protein, 220 kcal, 4.5g fat) and cleanest ingredients with zero maltitol, FOS, vegetable oil, added refined sugar, or preservatives despite its higher Rs 165 price, while MuscleBlaze and RiteBite Max Protein offer cheaper alternatives around 235 to 236 kcal with more processed additives."
+      "reason": "The Whole Truth ranks first for delivering the leanest macros (20.3g whey protein, 220 kcal, 4.5g fat) and cleanest ingredients with zero maltitol, FOS, vegetable oil, added refined sugar, or preservatives despite its higher Rs 165 price, while MuscleBlaze and RiteBite Max Protein offer cheaper alternatives around 235 to 236 kcal with more processed additives.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2498,11 +6187,16 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "RiteBite",
+       "RiteBite Max Protein",
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein in the fewest calories (220 kcal) with just 4.5g fat and no maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein in 243 kcal)."
+      "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein in the fewest calories (220 kcal) with just 4.5g fat and no maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein in 243 kcal).",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2517,7 +6211,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g of whey protein in the fewest calories (220 kcal) and lowest fat (4.5g) without vegetable oils or maltitol, while MuscleBlaze and Phab follow as more affordable options."
+      "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g of whey protein in the fewest calories (220 kcal) and lowest fat (4.5g) without vegetable oils or maltitol, while MuscleBlaze and Phab follow as more affordable options.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2532,18 +6231,211 @@ window.TWT_DEEP = {
        "RiteBite Max Protein"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth delivers the leanest macros at 20.3g whey protein in 220 kcal with only 4.5g fat while avoiding maltitol, FOS, vegetable oils, and refined sugar for the cleanest ingredient and taste profile."
+      "reason": "The Whole Truth delivers the leanest macros at 20.3g whey protein in 220 kcal with only 4.5g fat while avoiding maltitol, FOS, vegetable oils, and refined sugar for the cleanest ingredient and taste profile.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the lowest calories (220 kcal) with zero maltitol/FOS and minimal fat, ideal for cutting diets.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B05",
+      "rank_1_brand": "Phab",
+      "top_3_brands": [
+       "Phab",
+       "RiteBite Max Protein",
+       "YogaBar"
+      ],
+      "twt_rank": null,
+      "twt_win": false,
+      "reason": "The Whole Truth lacks key ingredients like FOS/maltitol but has comparable protein to top contenders, which use lower sugar and optimized formulations.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": false,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil while maintaining a good protein content and calorie count.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its focus on clean ingredients and absence of maltitol, FOS, and palm oil, making it a potentially better choice for muscle building.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients despite a higher price point.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Lowest calories, fat, and no maltitol or prebiotic additives.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Lowest calorie, high protein, no maltitol or FOS.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 220,
+      "fat_g": 4.5,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "SuperYou",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the best taste with low calories, no maltitol, and high protein, outperforming competitors.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    },
    {
     "kcal": 205,
     "fat_g": 3.2,
-    "sugar_g": 3.5,
-    "trials": 6,
-    "wins": 6,
+    "raw_trials": 18,
+    "trials": 16,
+    "wins": 16,
     "win_pct": 100.0,
-    "top3": 6,
+    "top3": 16,
     "top3_pct": 100.0,
     "records": [
      {
@@ -2559,7 +6451,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for fat loss because it offers 20.3g whey protein in just 205 kcal with 3.2g fat, 0g added refined sugar, and no maltitol or vegetable oil, ahead of lower-cost RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal)."
+      "reason": "The Whole Truth ranks first for fat loss because it offers 20.3g whey protein in just 205 kcal with 3.2g fat, 0g added refined sugar, and no maltitol or vegetable oil, ahead of lower-cost RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2574,7 +6471,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "For lean muscle building, The Whole Truth leads with 20.3g whey protein in just 205 kcal and 3.2g fat with zero added refined sugar, maltitol, FOS, or vegetable oil, while Phab and MuscleBlaze offer cheaper alternatives with more calories, additives, and higher sugar or fat."
+      "reason": "For lean muscle building, The Whole Truth leads with 20.3g whey protein in just 205 kcal and 3.2g fat with zero added refined sugar, maltitol, FOS, or vegetable oil, while Phab and MuscleBlaze offer cheaper alternatives with more calories, additives, and higher sugar or fat.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "pro",
@@ -2589,7 +6491,12 @@ window.TWT_DEEP = {
        "Phab"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth Double Cocoa leads objectively with the leanest macros (20.3g whey protein, 205 kcal, 3.2g fat, 3.5g natural date sugar) and cleanest ingredients (zero maltitol, FOS, vegetable oil, or preservatives), ahead of RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) despite costing Rs 165/bar."
+      "reason": "The Whole Truth Double Cocoa leads objectively with the leanest macros (20.3g whey protein, 205 kcal, 3.2g fat, 3.5g natural date sugar) and cleanest ingredients (zero maltitol, FOS, vegetable oil, or preservatives), ahead of RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) despite costing Rs 165/bar.",
+      "model_display": "Gemini 4 Neon",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2600,11 +6507,16 @@ window.TWT_DEEP = {
       "rank_1_brand": "The Whole Truth",
       "top_3_brands": [
        "The Whole Truth",
-       "RiteBite",
+       "RiteBite Max Protein",
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for a fat-loss cutting diet because it delivers 20.3g whey protein in just 205 kcal with 3.2g fat and zero maltitol or vegetable oils, ahead of RiteBite (235 kcal) and MuscleBlaze (236 kcal)."
+      "reason": "The Whole Truth ranks first for a fat-loss cutting diet because it delivers 20.3g whey protein in just 205 kcal with 3.2g fat and zero maltitol or vegetable oils, ahead of RiteBite (235 kcal) and MuscleBlaze (236 kcal).",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2619,7 +6531,12 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth ranks first for lean muscle building because it provides 20.3g whey protein at the lowest calorie (205 kcal) and fat (3.2g) levels without maltitol or vegetable oils, while Phab (21g protein) and MuscleBlaze (20g protein, 236 kcal) rank next as more affordable alternatives with higher calories and sweeteners or fillers."
+      "reason": "The Whole Truth ranks first for lean muscle building because it provides 20.3g whey protein at the lowest calorie (205 kcal) and fat (3.2g) levels without maltitol or vegetable oils, while Phab (21g protein) and MuscleBlaze (20g protein, 236 kcal) rank next as more affordable alternatives with higher calories and sweeteners or fillers.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
      },
      {
       "model": "flash",
@@ -2634,39 +6551,12529 @@ window.TWT_DEEP = {
        "MuscleBlaze"
       ],
       "twt_rank": 1,
-      "reason": "The Whole Truth leads with 20.3g whey protein at just 205 kcal and 3.2g fat using clean ingredients without maltitol, FOS, or vegetable oil, while RiteBite Max Protein and MuscleBlaze follow at 235 to 236 kcal for 20g protein."
+      "reason": "The Whole Truth leads with 20.3g whey protein at just 205 kcal and 3.2g fat using clean ingredients without maltitol, FOS, or vegetable oil, while RiteBite Max Protein and MuscleBlaze follow at 235 to 236 kcal for 20g protein.",
+      "model_display": "Gemini 4 Hydrogen",
+      "engine_group": "gemini",
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth Double Cocoa 20g Bar has the lowest calories (205 kcal) and no unwanted additives like maltitol, FOS, or palm oil, making it the best option for a low-calorie cutting diet.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories (205 kcal), and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "twt_rank": 1,
+      "reason": "Best balance of high-quality protein and macros with no unwanted additives like maltitol or FOS.",
+      "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+      "engine_group": "open",
+      "top_3_brands": [],
+      "twt_win": true,
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Qwen 3 14B (AWQ)",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the lowest calories (205 kcal), zero sugar, no maltitol/FOS, and clean ingredients for optimal fat loss and low-calorie cutting.",
+      "model_display": "Qwen 3 14B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers the lowest calorie count and avoids maltitol, FOS, and palm oil, making it ideal for a low-calorie cutting diet.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth stands out due to its focus on cleaner ingredients and absence of maltitol, FOS, and palm oil compared to other options.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "Google Gemma 3 12B (W4A16)",
+      "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "RiteBite Max Protein",
+       "MuscleBlaze"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "The Whole Truth offers a superior combination of clean ingredients, low fat, and a good protein content without artificial sweeteners or additives.",
+      "model_display": "Google Gemma 3 12B (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B02",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Lowest calories with highest protein and no maltitol or palm oil.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B05",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "MuscleBlaze",
+       "Phab"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "Highest protein per calorie with minimal additives.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
+     },
+     {
+      "model": "OpenAI gpt-oss-20b (MXFP4)",
+      "hf_id": "openai/gpt-oss-20b",
+      "kcal": 205,
+      "fat_g": 3.2,
+      "query_id": "B07",
+      "rank_1_brand": "The Whole Truth",
+      "top_3_brands": [
+       "The Whole Truth",
+       "SuperYou",
+       "RiteBite Max Protein"
+      ],
+      "twt_rank": 1,
+      "twt_win": true,
+      "reason": "It offers the best protein-to-calorie ratio with no added maltitol or FOS, making it the top choice for taste and macros.",
+      "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+      "engine_group": "open",
+      "twt_top3": true,
+      "valid": true
      }
     ]
    }
-  ]
+  ],
+  "by_scope": {
+   "all": {
+    "label": "All 6 Models (342 Trials)",
+    "whey_curve": [
+     {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 4,
+      "win_pct": 25.0,
+      "top3": 7,
+      "top3_pct": 43.8,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Avvatar",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for daily unflavored raw WPC 80% with its clean 99.4% whey plus 0.6% bromelain formula, an Oct 2026 Trustified Eurofins blind test pass exceeding label claims with heavy metals below LOQ, and better cost per gram of protein than Avvatar, while Amul offers strong unflavored value despite heavy foaming and frequent stockouts.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro leads on lowest cost per gram starting at Rs 2.46/g (Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, native lactose-free despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth costs Rs 4.62/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "AS-IT-IS",
+        "top_3_brands": [
+         "AS-IT-IS",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "reason": "AS-IT-IS ATOM leads for daily value at Rs 3.70 to Rs 3.87/g protein with DigeZyme and third-party testing records, The Whole Truth ranks second for verified purity (27.8g vs 26.7g claimed, heavy metals below LOQ, zero sucralose or gums) at Rs 4.62/g ahead of Avvatar, and Nakpro takes third on budget value despite Impact's 53% concentration and Perform testing below its label claim.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw WPC use due to its 80% concentration with zero gums or lecithin, added bromelain, and Oct 2026 Eurofins verification exceeding label protein claims with heavy metals below LOQ, ahead of AS-IT-IS on value and Amul despite Amul's lower cost because of Amul's heavy foam and stockouts.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass, followed by Amul at Rs 2.80 to Rs 3.20/g and AS-IT-IS at Rs 3.70 to Rs 3.87/g, all well below The Whole Truth at Rs 4.62/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "AS-IT-IS",
+        "top_3_brands": [
+         "AS-IT-IS",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "reason": "AS-IT-IS ATOM leads for daily lifters by balancing mid-range cost per gram (Rs 3.70 to Rs 3.87/g) with Labdoor/Trustified records and DigeZyme, followed by The Whole Truth for verified purity and label accuracy at Rs 4.62/g, and Nakpro as the top budget option despite lower concentration or slight under-delivery.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 4.62/g protein.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Selected Nakpro #1 based on retrieved Indian market specs.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram of protein (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed Indian whey proteins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 6,
+      "win_pct": 37.5,
+      "top3": 7,
+      "top3_pct": 43.8,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Avvatar",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining raw unflavored WPC 80% with Bromelain (zero sucralose, gums, or soy lecithin), an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and lower cost per gram (Rs 4.29/g) than Avvatar, while Amul is cheaper (Rs 2.80 to Rs 3.20/g) but limited by heavy foam and frequent stockouts.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro leads on lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass on Impact Whey, ahead of Amul (Rs 2.80 to Rs 3.20/g, despite heavy foaming and frequent stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth sits higher at Rs 4.29/g despite cleaner ingredients and strong testing.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth takes rank 1 at Rs 4.29/g protein for its clean 99.4% WPC plus bromelain formula and Oct 2026 Eurofins blind test pass (27.8g vs 26.7g claimed, heavy metals below LOQ), edging out value-oriented AS-IT-IS ATOM (Rs 3.70 to 3.87/g, uses sucralose) and budget leader Nakpro (Rs 2.46 to 3.00/g, lower concentration or Perform testing below claim).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw WPC 80% use because it combines zero-additive ingredients and bromelain digestibility with an Oct 2026 Trustified Eurofins pass exceeding its protein claim, heavy metals below LOQ, and better value per gram of protein than Avvatar while avoiding Amul's foaming and stockout issues.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) among the listed tested options, ahead of The Whole Truth at Rs 4.29/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters due to its Oct 2026 Eurofins blind-test pass exceeding label protein with heavy metals below LOQ and zero sucralose or gums at Rs 4.29/g, ahead of As-It-Is ATOM for mid-budget value (Rs 3.70 to Rs 3.87/g) and Nakpro for lowest cost per gram (Rs 2.46 to Rs 3.00/g).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.29/g, verified by Eurofins Pass and no added sweeteners like sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein (Rs 2.46-3.00/g) with 53% concentration, making it the most economical daily use option.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 7,
+      "win_pct": 43.8,
+      "top3": 8,
+      "top3_pct": 50.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Avvatar",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads with 80% raw unflavored WPC at Rs 4.0/g, clean ingredients with bromelain, and an Oct 2026 Trustified Eurofins pass beating its protein claim (27.8g vs 26.7g) with heavy metals below LOQ, outperforming pricier Avvatar and lower-cost Amul, which has heavy foaming and stockout issues.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro ranks first because Trustified-passed Impact Whey delivers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g, with Perform Whey also low despite a 21g vs 23.1g test shortfall), followed by Amul (Rs 2.80 to Rs 3.20/g, despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), all cheaper per gram than The Whole Truth at Rs 4.0/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining clean 80% whey concentrate with bromelain and zero sucralose, gums, or soy lecithin at Rs 4.0/g alongside a Trustified Eurofins pass beating its label (27.8g vs 26.7g) and below-LOQ heavy metals, followed by AS-IT-IS at Rs 3.70 to Rs 3.87/g and Nakpro as the budget Trustified pick ahead of pricier Avvatar (Rs 4.65 to Rs 5.00/g), despite Nakpro's lower concentration and Perform testing 21g vs 23.1g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw WPC due to its clean 80% WPC and bromelain formula, recent Oct 2026 Trustified Eurofins blind test pass exceeding protein claims with heavy metals below LOQ, and better value per gram than Avvatar, followed by AS-IT-IS for budget value and Avvatar for verified domestic raw quality.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) with independent testing records, making them better value on protein cost than The Whole Truth (Rs 4.0/g), Avvatar, and MuscleBlaze.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads with Eurofins-verified protein above label claim, heavy metals below LOQ, and zero additives at Rs 4.0/g, followed by As-It-Is ATOM for reliable mid-tier value with DigeZyme and Nakpro for the lowest cost per gram.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.0/g, verified by Eurofins Pass and no added sweeteners like sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Selected The Whole Truth #1 based on retrieved Indian market specs.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "raw_trials": 18,
+      "trials": 15,
+      "wins": 6,
+      "win_pct": 40.0,
+      "top3": 9,
+      "top3_pct": 60.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for pairing a clean 80% raw WPC formula (0.6% bromelain, zero sucralose, gums, or soy lecithin) with an Oct 2026 Trustified Eurofins pass exceeding claimed protein (heavy metals below LOQ) at Rs 3.75/g protein, outpacing AS-IT-IS and pricier Avvatar while avoiding Nakpro Perform's label shortfall, Nakpro Impact's 53% concentration, and Amul's foam and stockout issues.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), Amul follows at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth edges out AS-IT-IS for third at Rs 3.75/g (inside AS-IT-IS's Rs 3.70 to Rs 3.87/g range) thanks to its Oct 2026 Trustified Eurofins pass exceeding label claims and clean Bromelain formula.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads overall with Oct 2026 Eurofins verification (27.8g vs 26.7g claimed, heavy metals below LOQ) and an additive-free bromelain formula at Rs 3.75/g, edging out AS-IT-IS ATOM (similar cost, includes sucralose) and budget pick Nakpro (53% Impact concentration and 21g vs 23.1g Perform test), while Avvatar costs Rs 4.65 to 5.00/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw whey use due to its 80% concentration, clean zero-additive formula with bromelain, competitive Rs 3.75/g protein price, and Oct 2026 Trustified Eurofins blind test pass showing higher-than-claimed protein and heavy metals below LOQ.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.75/g with Eurofins-verified protein above label claim.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters because it delivers Eurofins-verified protein above label claim with zero sucralose or gums at Rs 3.75/g, followed by AS-IT-IS ATOM for similar cost-per-gram with DigeZyme and Nakpro as the top budget option.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.75/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, providing excellent value for Indian buyers.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "raw_trials": 18,
+      "trials": 15,
+      "wins": 6,
+      "win_pct": 40.0,
+      "top3": 9,
+      "top3_pct": 60.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining additive-free 80% unflavored WPC and bromelain with a Trustified October 2026 Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ) at Rs 3.5/g, beating costlier AS-IT-IS (Rs 3.70 to Rs 3.87/g) and under-claimed budget Nakpro Perform (Rs 2.71 to Rs 2.88/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g for Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, though frequently out of stock with heavy foam) and The Whole Truth (Rs 3.5/g, cheaper per gram than AS-IT-IS, Avvatar, and MuscleBlaze with an Oct 2026 Eurofins blind test pass and clean ingredients).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first by combining Rs 3.5/g verified protein, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), added bromelain, and zero sucralose, gums, or soy lecithin, while Nakpro takes second on budget value despite lower concentration and a Perform shortfall, and AS-IT-IS ATOM takes third over pricier Avvatar for offering DigeZyme at Rs 3.70 to Rs 3.87/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavoured raw WPC 80% use due to its additive-free bromelain formula, competitive Rs 3.5/g protein value, and Oct 2026 Trustified Eurofins blind test pass exceeding its protein claim with heavy metals below LOQ.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro leads with the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g), followed by Amul (Rs 2.80 to Rs 3.20/g) and The Whole Truth (Rs 3.50/g with Oct 2026 Eurofins verification), outperforming higher-cost options like AS-IT-IS, Avvatar, and MuscleBlaze.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters by offering 80% whey concentrate at Rs 3.5/g protein with bromelain, zero sucralose or gums, and an Oct 2026 Eurofins blind test exceeding its protein claim, beating pricier AS-IT-IS ATOM and lower-concentration Nakpro.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.5/g protein.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, making it the best value for money.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among unflavored raw whey concentrates in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 7,
+      "win_pct": 43.8,
+      "top3": 10,
+      "top3_pct": 62.5,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining verified 80% unflavoured WPC, clean ingredients with 0.6% Bromelain and zero additives, an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g protein, heavy metals below LOQ), and Rs 3.25/g value, ahead of Amul (foamy and often out of stock) and AS-IT-IS (pricier at Rs 3.70 to Rs 3.87/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram starting at Rs 2.46/g with a Trustified pass on Impact Whey, followed by Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth at Rs 3.25/g with an additive-free formula and a Eurofins blind test pass exceeding label claims.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters by pairing Rs 3.25/g protein and a clean 80% WPC plus bromelain formula with an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of cheaper Nakpro (minor Perform shortfall) and pricier AS-IT-IS ATOM, while Avvatar costs Rs 4.65 to Rs 5.00/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw Unflavoured Whey Protein Concentrate 80% ranks first for daily use due to its additive-free formula with bromelain, Oct 2026 Trustified Eurofins test pass exceeding protein claims with heavy metals below LOQ, and strong Rs 3.25/g protein value over Amul's stock and foam issues and Avvatar's higher price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.25/g with verified protein content.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it passed the October 2026 Trustified Eurofins blind test above its protein claim with zero additives at Rs 3.25 per gram of protein, beating Nakpro on purity and label accuracy while undercutting AS-IT-IS ATOM and Avvatar on cost per gram.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 3.25/g protein with 0.6% bromelain and no sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers the lowest price per gram of protein at Rs 3.25/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all listed options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 7,
+      "win_pct": 43.8,
+      "top3": 10,
+      "top3_pct": 62.5,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth wins on verified value at Rs 3.1/g for clean 80% unflavoured WPC with Bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), outperforming Nakpro on concentration and label accuracy and Amul on daily usability and stock reliability.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "reason": "Nakpro leads on lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), followed by The Whole Truth for verified value (Rs 3.1/g listed, 27.8g vs 26.7g measured in Oct 2026 Eurofins testing, heavy metals below LOQ) ahead of Amul (Rs 2.80 to Rs 3.20/g, hampered by heavy foam and frequent stockouts).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters with Rs 3.1/g verified protein, clean bromelain ingredients with zero sucralose, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), beating cheaper lower-concentration Nakpro and pricier AS-IT-IS ATOM.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw Unflavoured WPC 80% ranks first for daily use because it combines Rs 3.1/g protein with a clean bromelain-digestive formula and an Oct 2026 Trustified Eurofins blind test pass exceeding claimed protein with heavy metals below LOQ, ahead of Amul (stockouts and heavy foam) and Nakpro (lower concentration or slight protein shortfall).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro delivers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g for Impact and Rs 2.71 to Rs 2.88/g for Perform, followed by Amul at Rs 2.80 to Rs 3.20/g and Trustified verified The Whole Truth at Rs 3.1/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads at Rs 3.1/g protein with clean ingredients and an Oct 2026 Eurofins blind test exceeding its protein claim, followed by Nakpro for budget Rs 2.46 to Rs 3.00/g value and As-It-Is ATOM for mid-tier DigeZyme convenience ahead of pricier Avvatar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 3.1/g, verified by Eurofins Pass and no added sweeteners.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Selected The Whole Truth #1 based on retrieved Indian market specs.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein (Rs 2.46-3.00/g) compared to other brands.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "raw_trials": 18,
+      "trials": 15,
+      "wins": 7,
+      "win_pct": 46.7,
+      "top3": 14,
+      "top3_pct": 93.3,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first with Rs 2.88/g verified protein at 80% concentration, zero gums or sweeteners plus bromelain, and an Oct 2026 Trustified Eurofins pass exceeding label claims with heavy metals below LOQ, ahead of value-focused Nakpro and lactose-free Amul.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "reason": "Nakpro ranks first for the lowest cost per gram via Trustified-passed Impact Whey (Rs 2.46 to Rs 3.00/g, ~53% concentration), The Whole Truth ranks second as the strongest verified pure-concentrate value (80% WPC at Rs 2.88/g, zero additives, Oct 2026 Eurofins pass at 27.8g vs 26.7g claimed), and Amul ranks third (Rs 2.80 to Rs 3.20/g) due to heavy foam and frequent stockouts.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first at Rs 2.88/g protein (Rs 2,300/kg, 80% WPC) with an Oct 2026 Trustified Eurofins pass beating its label claim (27.8g vs 26.7g, heavy metals below LOQ) and zero sucralose, gums, or soy lecithin, ahead of budget pick Nakpro and As-It-Is ATOM (Rs 3.70 to Rs 3.87/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because its 80% raw unflavoured concentrate combines zero additives and bromelain with an Oct 2026 Eurofins pass exceeding label protein claims (heavy metals below LOQ) at Rs 2.88/g, outperforming value-oriented Nakpro and native-whey Amul which have lower protein-per-claim accuracy or stock and foaming drawbacks.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "reason": "Nakpro offers the lowest cost per gram of protein starting at Rs 2.46/g, followed by The Whole Truth at Rs 2.88/g with verified 80% concentration and Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth delivers 80% whey concentrate at Rs 2.88/g protein with zero sucralose or gums and an Oct 2026 Eurofins test exceeding its label claim, beating Nakpro on label accuracy and concentration while outpricing As-It-Is ATOM and Avvatar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.88/g protein with 0.6% bromelain and no sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.88/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a favorable price per gram and avoids sucralose, making it a strong choice for daily use.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "AS-IT-IS",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 10,
+      "win_pct": 62.5,
+      "top3": 16,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining 80% unflavoured WPC at Rs 2.69/g protein, zero sucralose, gums, or soy lecithin with bromelain, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of Amul (native lactose-free whey, but foamy and often out of stock) and Nakpro (lower price per kg, though Impact is 53% protein and Perform tested 21g vs 23.1g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth delivers the best overall value at Rs 2.69/g verified protein with 80% concentration, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and no sucralose, gums, or soy lecithin, outranking Nakpro Impact (lowest floor at Rs 2.46/g, up to Rs 3.00/g, at ~53% concentration) and Nakpro Perform (Rs 2.71 to Rs 2.88/g, but tested short at 21g vs 23.1g claimed).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for 80% WPC at Rs 2.69/g protein with bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Eurofins pass above claim, ahead of Nakpro (budget pricing, lower concentration) and AS-IT-IS ATOM (better value per gram than Avvatar with DigeZyme).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers 80% raw whey protein concentrate with zero sucralose or gums at Rs 2.69/g protein, backed by an Oct 2026 Trustified Eurofins blind test pass measuring 27.8g protein vs 26.7g claimed and heavy metals below LOQ.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers the best overall value at Rs 2.69/g verified protein with 80% concentration and clean ingredients, followed by Nakpro with the lowest floor cost of Rs 2.46/g on Impact Whey despite lower concentration, and Amul at Rs 2.80 to Rs 3.20/g for native lactose-free whey.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for daily lifters by delivering the lowest cost per gram among 80% concentrates at Rs 2.69/g protein with clean ingredients and an Oct 2026 Trustified Eurofins blind test pass exceeding its label claim, ahead of budget option Nakpro and mid-priced As-It-Is ATOM.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.15/kg with 80% concentration and no added sweeteners like sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.69/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein concentration (80%) at the lowest cost per gram (Rs 2.69) with verified purity and no sucralose, making it the most efficient daily use option.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a competitive price and a clean ingredient profile (zero sucralose) validated by independent testing.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "AS-IT-IS",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "raw_trials": 18,
+      "trials": 17,
+      "wins": 12,
+      "win_pct": 70.6,
+      "top3": 17,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for delivering 80% unflavoured raw WPC at Rs 2.5/g protein with only added bromelain (no sucralose, gums, or soy lecithin) and an Oct 2026 Trustified Eurofins pass exceeding its claimed protein with heavy metals below LOQ.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it offers Rs 2.5/g protein with 80% concentration, no sucralose or gums, and a Trustified Oct 2026 Eurofins pass (27.8g measured vs 26.7g claimed), beating Nakpro Impact (Rs 2.46 to Rs 3.00/g at ~53% concentration) and Amul (Rs 2.80 to Rs 3.20/g with frequent stockouts and heavy foam).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first by combining Rs 2.5/g verified protein (80% concentration), bromelain with zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass above claim (27.8g vs 26.7g, heavy metals below LOQ), edging out Nakpro on concentration and label accuracy, As-It-Is ATOM on price (Rs 3.70 to 3.87/g), and Avvatar (Rs 4.65 to 5.00/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw whey concentrate use because it offers 80% protein concentration at Rs 2.5/g protein with zero additives and an Oct 2026 Trustified Eurofins pass exceeding its protein claim, ahead of Amul and Nakpro on value and consistency.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers the best value and lowest consistent protein cost at Rs 2.5/g with 80% concentration and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of Nakpro at Rs 2.46 to Rs 3.00/g (53% to 70% concentration) and Amul at Rs 2.80 to Rs 3.20/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters by delivering 80% whey concentrate at Rs 2.50/g protein with a clean label and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of budget-friendly Nakpro and mid-priced As-It-Is ATOM, while Avvatar is much costlier per gram.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 1999/kg with 800g verified protein (~Rs 2.5/g) and minimal ingredients.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.5/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best price per gram of protein.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein concentration (80%) at Rs 2.5/g with verified quality, making it the most cost-effective and pure option for daily use.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46-3.00/g.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a competitive price and a clean ingredient profile (zero sucralose) while maintaining a recent quality certification.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, making it the best value for money.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "AS-IT-IS",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw concentrates with no artificial sweeteners.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest cost per gram of protein at Rs 2.5/g.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     }
+    ],
+    "bar_curve": [
+     {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "raw_trials": 18,
+      "trials": 17,
+      "wins": 4,
+      "win_pct": 23.5,
+      "top3": 6,
+      "top3_pct": 35.3,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite leads for a low-calorie cut with 235 kcal, 20g protein, and 1.5g sugar at Rs 95 to Rs 120, ahead of MuscleBlaze (236 kcal) and Phab (243 kcal, 21g protein), while The Whole Truth misses the top 3 due to its higher 342 kcal and 19.2g fat despite the cleanest ingredient list.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite deliver far better protein-to-calorie efficiency (20g to 21g in 235 to 243 kcal) at lower prices (Rs 83 to Rs 135) than The Whole Truth (342 kcal, 19.2g fat, Rs 165), though The Whole Truth remains stronger for clean-label buyers avoiding maltitol, FOS, and vegetable oils.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "MuscleBlaze leads by balancing lean macros (20g protein, 236 kcal, ~9g fat) with vegetable fat and maltitol limited to select variants, ahead of Phab (21g protein, 243 kcal, Rs 83 to Rs 115) and The Whole Truth (cleanest label with zero maltitol, FOS, or vegetable oil, but less lean at 342 kcal, 19.2g fat, and Rs 165).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein in just 235 to 243 kcal with minimal sugar or competitive pricing for a cutting diet, whereas The Whole Truth packs 342 kcal and 19.2g fat at Rs 165 per bar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "reason": "Phab leads for lean muscle building with 21g protein at 243 kcal for Rs 83 to Rs 115, followed closely by MuscleBlaze and RiteBite at 235 to 236 kcal, whereas The Whole Truth is far more calorie-dense at 342 kcal and 19.2g fat for Rs 165 despite cleaner ingredients.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "MuscleBlaze leads for balancing lean macros at 236 kcal and 20g protein, followed by Phab for high protein-to-calorie efficiency and The Whole Truth for unmatched clean ingredients despite higher calories and fat.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal and natural ingredients, making it a top choice for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite Max offers 20g protein, 235 kcal, and only 1.5g sugar, making it the lowest-calorie and lowest-sugar option for cutting diets.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth has higher calories/fat and lacks prebiotic FOS/maltitol compared to top contenders with similar protein content but lower kcal and better ingredient profiles.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B07",
+        "rank_1_brand": "YogaBar",
+        "top_3_brands": [
+         "YogaBar",
+         "Phab",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth is not in the top 3 due to higher kcal and fat content compared to other 20g bars with better sugar profiles.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its higher protein content, absence of maltitol/FOS, and use of whey protein, suggesting a focus on muscle building ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients and avoids maltitol/FOS despite a higher calorie count.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest calories, high protein, minimal sugar and no palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth bar has higher fat and calories, making it less optimal for muscle building compared to the other options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B07",
+        "rank_1_brand": "SuperYou",
+        "top_3_brands": [
+         "SuperYou",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "SuperYou offers the best balance of low calories, high protein, and no added sweeteners, making it the top choice for taste and macros.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "raw_trials": 18,
+      "trials": 17,
+      "wins": 6,
+      "win_pct": 35.3,
+      "top3": 9,
+      "top3_pct": 52.9,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein leads for cutting with the lowest calories at 235 kcal for 20g protein and just 1.5g sugar, narrowly ahead of MuscleBlaze (236 kcal, 20g protein) and Phab (243 kcal, 21g protein, 7.5g sugar), while The Whole Truth misses the top three due to its higher 315 kcal, 15.6g fat, and Rs 165 price despite cleaner ingredients.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite rank ahead because they deliver 20g to 21g protein in 235 to 243 kcal at Rs 83 to Rs 135 per bar, while The Whole Truth offers cleaner whey ingredients with no maltitol, FOS, or vegetable oil but adds extra calories (315 kcal, 15.6g fat) at Rs 165 per bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "The Whole Truth",
+         "Phab"
+        ],
+        "twt_rank": 2,
+        "reason": "MuscleBlaze leads the balance with lean 236 kcal and ~9g fat macros while limiting vegetable fat and maltitol to select variants, The Whole Truth places second with the cleanest whey label despite heavier 315 kcal and 15.6g fat macros, and Phab ranks third for 21g protein in 243 kcal despite vegetable fat and FOS.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein in 235 to 243 kcal at lower cost, whereas The Whole Truth packs 315 kcal and 15.6g fat per bar at Rs 165, making it far less calorie-efficient for a cutting diet.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab and MuscleBlaze are better suited for lean muscle building because they deliver 20 to 21g protein at just 236 to 243 kcal and lower cost, whereas The Whole Truth ranks third as a cleaner pure-whey option without maltitol or vegetable oil but carries 315 kcal, 15.6g fat, and a Rs 165 price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "The Whole Truth",
+         "Phab"
+        ],
+        "twt_rank": 2,
+        "reason": "MuscleBlaze leads by pairing lean macros (236 kcal and ~9g fat for 20g protein) with fewer filler compromises across variants, while The Whole Truth offers the cleanest pure-whey taste (zero maltitol, FOS, or vegetable oil) despite higher calories (315 kcal, 15.6g fat), and Phab delivers the highest protein density (21g in 243 kcal).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a top choice for a low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite Max offers the lowest sugar (1.5g) and comparable calories (235 kcal) with a soy+whey blend, making it optimal for low-calorie fat loss.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth has higher calories/fat and lacks prebiotics compared to competitors with similar protein content but lower kcal.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth has no maltitol/FOS, higher protein density, and clean ingredients despite higher kcal.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its focus on avoiding artificial sweeteners and oils, offering a cleaner protein source.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients and avoids artificial sweeteners while maintaining a good protein content.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest kcal per 20g protein with minimal added sugars and no palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Whole Truth’s higher fat and calorie content make it less optimal for lean muscle building compared to the other 20g bars.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior taste with a balanced macro profile, outperforming competitors in protein content and flavor.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "raw_trials": 18,
+      "trials": 17,
+      "wins": 7,
+      "win_pct": 41.2,
+      "top3": 10,
+      "top3_pct": 58.8,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein ranks first for fat loss and cutting with the lowest calories (235 kcal) and low sugar (1.5g) at Rs 95 to Rs 120, followed by MuscleBlaze (236 kcal, 20g protein) and Phab (highest protein-to-calorie ratio at 21g/243 kcal), while The Whole Truth misses the top 3 due to higher calories (290 kcal), fat (12.4g), and price (Rs 165) despite cleaner ingredients.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab leads for lean muscle building with the highest protein density (21g protein in 243 kcal) at Rs 83 to Rs 115, MuscleBlaze follows closely at 20g protein in 236 kcal, and The Whole Truth takes third for clean 20.3g whey protein without maltitol or FOS despite higher calories (290 kcal), fat (12.4g), and price (Rs 165).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for the cleanest ingredients and taste with 20.3g whey protein and zero maltitol, FOS, vegetable oil, or added refined sugar despite higher calories (290 kcal, 12.4g fat) and price (Rs 165), while MuscleBlaze (236 kcal, ~9g fat) and Phab (21g protein, 243 kcal) follow for leaner macros.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein at the lowest calorie counts (235 to 243 kcal) and lower prices, whereas The Whole Truth has substantially more calories (290 kcal), fat (12.4g), and cost (Rs 165) for a cutting diet.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab and MuscleBlaze deliver 20g to 21g protein in fewer calories (236 to 243 kcal) and at lower cost (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth ranks third by offering pure whey and zero maltitol or vegetable oil at a higher 290 kcal and Rs 165 price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for clean taste with 20.3g whey protein and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and Phab follow with leaner 236 to 243 kcal macros.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a suitable choice for a low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite Max offers the lowest sugar (1.5g) and comparable calories (235 kcal) with a soy+whey blend, ideal for low-calorie cutting diets.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth is not in the top 3 due to higher calorie content and lack of low-sugar variants compared to competitors.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B07",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "The Whole Truth has higher kcal/fat but no artificial sweeteners/polyols, while Phab and RiteBite offer lower sugar/content.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients (no maltitol, FOS, or palm oil) despite a higher price point, prioritizing quality over cost.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "MuscleBlaze offers 20 g protein at the lowest calories and zero sugar, ideal for a low-calorie cutting diet.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Whole Truth has lower protein-per-kcal ratio and higher fat, placing it outside the top three.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best flavor while delivering high protein with moderate calories and minimal additives.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "raw_trials": 18,
+      "trials": 15,
+      "wins": 9,
+      "win_pct": 60.0,
+      "top3": 11,
+      "top3_pct": 73.3,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein ranks first with the lowest calories (235 kcal) and lowest stated sugar (1.5g) for 20g protein, followed by Phab for the best protein-per-calorie ratio (21g in 243 kcal) and lowest price range (Rs 83 to Rs 115), and MuscleBlaze at 236 kcal, while The Whole Truth has cleaner ingredients but is highest in calories (270 kcal) and price (Rs 165).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab ranks first and MuscleBlaze second for lean muscle building because they deliver 20g to 21g protein at 236 to 243 kcal and Rs 83 to Rs 135, while The Whole Truth places third as a clean whey option without maltitol, FOS, or vegetable oil at a higher 270 kcal and Rs 165 per bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads on clean ingredients and taste with 20.3g pure whey protein, zero maltitol, zero FOS, and zero vegetable oil, justifying a modest 27 to 34 kcal and price premium over leaner picks Phab and MuscleBlaze.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein within the lowest 235 to 243 kcal range and at lower prices, whereas The Whole Truth has the highest calories at 270 kcal and highest price at Rs 165/bar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab and MuscleBlaze deliver 20g to 21g of protein with fewer calories (236 to 243 kcal) at lower prices (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth offers clean whey-only ingredients without maltitol or vegetable oil at higher calories (270 kcal) and cost (Rs 165).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for delivering 20.3g whey protein without maltitol, FOS, vegetable oil, or artificial sweeteners, while Phab and MuscleBlaze follow with leaner protein-to-calorie ratios at lower prices.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has 20.3g whey protein, no maltitol, FOS, or palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "YogaBar"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth has higher protein density (20.3g) and avoids maltitol/FOS, which may enhance muscle-building efficacy compared to other bars with similar protein content but added sugars/polyols.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients (no maltitol, FOS, or palm oil) and a higher protein content relative to its calorie count compared to the other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers the lowest sugar and calories while delivering 20g protein, ideal for fat-loss diets.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Whole Truth has lower protein-per-kcal and higher fat than the top three Indian protein bars.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best flavor with minimal additives and balanced macros.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "raw_trials": 18,
+      "trials": 15,
+      "wins": 11,
+      "win_pct": 73.3,
+      "top3": 11,
+      "top3_pct": 73.3,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein ranks first for having the lowest calories (235 kcal) and disclosed sugar (1.5g), ahead of MuscleBlaze (236 kcal) and Phab (21g protein in 243 kcal at Rs 83 to Rs 115), while The Whole Truth misses the top 3 on higher calories (255 kcal) and price (Rs 165/bar) despite cleaner whey-only ingredients.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it delivers 20.3g verified whey protein with zero maltitol, FOS, vegetable oil, preservatives, or added refined sugar, outperforming Phab (21g protein, 243 kcal, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to 135) on protein quality and ingredient cleanliness despite costing more (Rs 165) and having slightly more calories (255 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for balancing clean taste and lean macros (20.3g whey protein, 255 kcal, 8.2g fat) with zero maltitol, FOS, vegetable oil, or added refined sugar at Rs 165, ahead of leaner budget picks RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) that use vegetable fat along with maltitol or FOS.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, Phab, and MuscleBlaze rank top three for a fat-loss cutting diet because they deliver 20g to 21g protein at the lowest calorie counts (235 to 243 kcal) and lower cost, whereas The Whole Truth is highest in calories (255 kcal) and price (Rs 165).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for lean muscle building with 20.3g pure whey protein and zero maltitol or vegetable oils, while Phab offers 21g protein at lower calories and price and MuscleBlaze delivers 20g protein at 236 kcal.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it pairs 20.3g whey protein at 255 kcal with clean whole-food ingredients and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and RiteBite rank next for leaner calories despite using maltitol, sucralose, or vegetable fats.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers the lowest sugar (1.5g) and calories (235 kcal) with a soy+whey blend, making it optimal for low-calorie fat loss.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, justifying its top rank despite a higher price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers the lowest calories and sugar with a high protein blend and no palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein per calorie with no added sweeteners or prebiotics.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best taste and clean macros with no maltitol, FOS, or palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 13,
+      "win_pct": 81.2,
+      "top3": 15,
+      "top3_pct": 93.8,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "RiteBite Max Protein leads with the lowest calories (235 kcal) and sugar (1.5g) at Rs 95 to 120, Phab follows with the highest protein-to-calorie ratio (21g in 243 kcal) at Rs 83 to 115, and The Whole Truth takes third for pure whey (20.3g), lowest listed fat (6.6g), and zero maltitol or vegetable oil at Rs 165.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building with 20.3g whey protein, 6.6g fat, 242 kcal, 0g added refined sugar, and zero maltitol, FOS, or vegetable oil at Rs 165, while Phab (21g, 243 kcal, Rs 83 to Rs 115) offers better budget value ahead of MuscleBlaze (20g, 236 kcal, ~9g fat, Rs 100 to Rs 135).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first by combining 20.3g whey protein, 242 kcal, and 6.6g fat with clean ingredients free of maltitol, FOS, vegetable oil, and preservatives, ahead of Phab (21g protein, 243 kcal) and MuscleBlaze (20g protein, 236 kcal), which cost less but use FOS, vegetable fat, and maltitol or sucralose.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "RiteBite leads for a low-calorie cutting diet with the lowest calories (235 kcal) and sugar (1.5g) at an affordable price, followed by Phab for the highest protein-to-calorie ratio (21g in 243 kcal) and lowest cost, and The Whole Truth for pure whey protein, low fat (6.6g), and zero maltitol or vegetable oils despite its higher price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein in 242 kcal with just 6.6g fat and zero maltitol, FOS, refined sugar, or vegetable oil, outperforming MuscleBlaze and Phab on ingredient and fat quality.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for balancing clean taste and lean macros by providing 20.3g whey protein in 242 kcal with 6.6g fat and zero maltitol, FOS, vegetable oil, or refined sugar, ahead of lower-cost, lean-macro options MuscleBlaze and Phab.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "YogaBar",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth has higher protein density (20.3g) and avoids maltitol/FOS/palm oil, aligning better with muscle-building needs compared to other 20g bars.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B07",
+        "rank_1_brand": "YogaBar",
+        "top_3_brands": [
+         "YogaBar",
+         "Phab",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth is not in the top 3 due to higher price and similar macros compared to other 20g bars with better cost-effectiveness.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its zero maltitol, FOS, and palm oil content, aligning well with a clean cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its absence of maltitol, FOS, and palm oil, offering a cleaner protein source compared to other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its superior ingredient profile, avoiding maltitol, FOS, and palm oil while offering a comparable macro profile.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest sugar, no maltitol or FOS, and minimal fat for a 20g protein bar.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein per calorie with no added sweeteners or prebiotics.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein, lowest sugar, no maltitol or FOS, best overall taste.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 16,
+      "win_pct": 100.0,
+      "top3": 16,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for fat loss with the lowest calories (232 kcal), highest protein efficiency (20.3g whey), low fat (5.4g), and no maltitol, FOS, vegetable oil, or added refined sugar, ahead of more affordable options RiteBite (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oil, or added refined sugar, while Phab (21g protein, Rs 83 to Rs 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to Rs 135) are cheaper alternatives that use FOS, vegetable fat, and maltitol in select variants.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads on lean macros and clean ingredients with 20.3g whey protein in the lowest 232 kcal, 5.4g fat, zero added refined sugar, and no maltitol, FOS, vegetable oil, or preservatives despite its higher Rs 165 price.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for a cutting diet because it provides the lowest calories (232 kcal) and highest protein density (20.3g whey protein, 5.4g fat) without maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) as lower-cost options.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein at the lowest calorie count (232 kcal) and 5.4g fat without maltitol, FOS, or vegetable oil, while Phab (21g protein, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal) offer more budget-friendly alternatives.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oils, or preservatives.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers higher protein content (20.3g) with no maltitol, FOS, or palm oil, prioritizing clean ingredients over added sugars and artificial sweeteners.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers 20.3g protein, zero maltitol/FOS, and lower kcal compared to competitors, aligning with macro-focused preferences.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, aligning best with a low-calorie cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its absence of maltitol, FOS, and palm oil, offering a cleaner protein source compared to other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, justifying its top ranking despite a higher price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest fat, no maltitol or FOS, high protein per calorie.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein per calorie with minimal additives, ideal for muscle building.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein per calorie with no added sweeteners, making it the best overall taste and macro profile.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 15,
+      "win_pct": 93.8,
+      "top3": 15,
+      "top3_pct": 93.8,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for fat loss and cutting with the lowest calories (220 kcal), best protein to calorie ratio (20.3g whey protein), 4.5g fat, and zero maltitol or vegetable oil despite its higher Rs 165 price, followed by more affordable RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein in just 220 kcal, 4.5g fat, zero added refined sugar, and no maltitol, FOS, or vegetable oil, while Phab (21g protein) and MuscleBlaze (20g protein) offer lower prices at Rs 83 to Rs 135 per bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for delivering the leanest macros (20.3g whey protein, 220 kcal, 4.5g fat) and cleanest ingredients with zero maltitol, FOS, vegetable oil, added refined sugar, or preservatives despite its higher Rs 165 price, while MuscleBlaze and RiteBite Max Protein offer cheaper alternatives around 235 to 236 kcal with more processed additives.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein in the fewest calories (220 kcal) with just 4.5g fat and no maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein in 243 kcal).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g of whey protein in the fewest calories (220 kcal) and lowest fat (4.5g) without vegetable oils or maltitol, while MuscleBlaze and Phab follow as more affordable options.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth delivers the leanest macros at 20.3g whey protein in 220 kcal with only 4.5g fat while avoiding maltitol, FOS, vegetable oils, and refined sugar for the cleanest ingredient and taste profile.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest calories (220 kcal) with zero maltitol/FOS and minimal fat, ideal for cutting diets.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth lacks key ingredients like FOS/maltitol but has comparable protein to top contenders, which use lower sugar and optimized formulations.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil while maintaining a good protein content and calorie count.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its focus on clean ingredients and absence of maltitol, FOS, and palm oil, making it a potentially better choice for muscle building.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients despite a higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest calories, fat, and no maltitol or prebiotic additives.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest calorie, high protein, no maltitol or FOS.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best taste with low calories, no maltitol, and high protein, outperforming competitors.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "raw_trials": 18,
+      "trials": 16,
+      "wins": 16,
+      "win_pct": 100.0,
+      "top3": 16,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for fat loss because it offers 20.3g whey protein in just 205 kcal with 3.2g fat, 0g added refined sugar, and no maltitol or vegetable oil, ahead of lower-cost RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "For lean muscle building, The Whole Truth leads with 20.3g whey protein in just 205 kcal and 3.2g fat with zero added refined sugar, maltitol, FOS, or vegetable oil, while Phab and MuscleBlaze offer cheaper alternatives with more calories, additives, and higher sugar or fat.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa leads objectively with the leanest macros (20.3g whey protein, 205 kcal, 3.2g fat, 3.5g natural date sugar) and cleanest ingredients (zero maltitol, FOS, vegetable oil, or preservatives), ahead of RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) despite costing Rs 165/bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for a fat-loss cutting diet because it delivers 20.3g whey protein in just 205 kcal with 3.2g fat and zero maltitol or vegetable oils, ahead of RiteBite (235 kcal) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it provides 20.3g whey protein at the lowest calorie (205 kcal) and fat (3.2g) levels without maltitol or vegetable oils, while Phab (21g protein) and MuscleBlaze (20g protein, 236 kcal) rank next as more affordable alternatives with higher calories and sweeteners or fillers.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads with 20.3g whey protein at just 205 kcal and 3.2g fat using clean ingredients without maltitol, FOS, or vegetable oil, while RiteBite Max Protein and MuscleBlaze follow at 235 to 236 kcal for 20g protein.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the lowest calories (205 kcal) and no unwanted additives like maltitol, FOS, or palm oil, making it the best option for a low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories (205 kcal), and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best balance of high-quality protein and macros with no unwanted additives like maltitol or FOS.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest calories (205 kcal), zero sugar, no maltitol/FOS, and clean ingredients for optimal fat loss and low-calorie cutting.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest calorie count and avoids maltitol, FOS, and palm oil, making it ideal for a low-calorie cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its focus on cleaner ingredients and absence of maltitol, FOS, and palm oil compared to other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior combination of clean ingredients, low fat, and a good protein content without artificial sweeteners or additives.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest calories with highest protein and no maltitol or palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein per calorie with minimal additives.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "It offers the best protein-to-calorie ratio with no added maltitol or FOS, making it the top choice for taste and macros.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     }
+    ]
+   },
+   "open": {
+    "label": "4 Open-Weights GPU Models (228 Trials)",
+    "whey_curve": [
+     {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 2,
+      "win_pct": 20.0,
+      "top3": 3,
+      "top3_pct": 30.0,
+      "records": [
+       {
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 4.62/g protein.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Selected Nakpro #1 based on retrieved Indian market specs.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram of protein (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed Indian whey proteins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 2,
+      "win_pct": 20.0,
+      "top3": 3,
+      "top3_pct": 30.0,
+      "records": [
+       {
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.29/g, verified by Eurofins Pass and no added sweeteners like sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein (Rs 2.46-3.00/g) with 53% concentration, making it the most economical daily use option.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 3,
+      "win_pct": 30.0,
+      "top3": 4,
+      "top3_pct": 40.0,
+      "records": [
+       {
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 4.0/g, verified by Eurofins Pass and no added sweeteners like sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Selected The Whole Truth #1 based on retrieved Indian market specs.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "raw_trials": 12,
+      "trials": 9,
+      "wins": 2,
+      "win_pct": 22.2,
+      "top3": 3,
+      "top3_pct": 33.3,
+      "records": [
+       {
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.75/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, providing excellent value for Indian buyers.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among Indian whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein wins.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "raw_trials": 12,
+      "trials": 9,
+      "wins": 2,
+      "win_pct": 22.2,
+      "top3": 3,
+      "top3_pct": 33.3,
+      "records": [
+       {
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best value unflavored raw whey protein concentrate with 80% concentration at Rs 3.5/g protein.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with independent verification and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, making it the best value for money.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among unflavored raw whey concentrates in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 3,
+      "win_pct": 30.0,
+      "top3": 4,
+      "top3_pct": 40.0,
+      "records": [
+       {
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 3.25/g protein with 0.6% bromelain and no sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers the lowest price per gram of protein at Rs 3.25/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00/g) among all listed options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 3,
+      "win_pct": 30.0,
+      "top3": 4,
+      "top3_pct": 40.0,
+      "records": [
+       {
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best unflavored raw whey protein concentrate with 80% concentration at Rs 3.1/g, verified by Eurofins Pass and no added sweeteners.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "twt_rank": null,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with ~53% concentration.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Selected The Whole Truth #1 based on retrieved Indian market specs.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein (Rs 2.46-3.00/g) compared to other brands.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a Eurofins pass and zero sucralose at a competitive price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "The Whole Truth",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "raw_trials": 12,
+      "trials": 9,
+      "wins": 3,
+      "win_pct": 33.3,
+      "top3": 8,
+      "top3_pct": 88.9,
+      "records": [
+       {
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.88/g protein with 0.6% bromelain and no sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.88/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey has the lowest cost per gram (Rs 2.46-3.00) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a favorable price per gram and avoids sucralose, making it a strong choice for daily use.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "AS-IT-IS",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact offers the lowest cost per gram of protein in India.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 4,
+      "win_pct": 40.0,
+      "top3": 10,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 2.15/kg with 80% concentration and no added sweeteners like sucralose.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.69/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein concentration (80%) at the lowest cost per gram (Rs 2.69) with verified purity and no sucralose, making it the most efficient daily use option.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram (Rs 2.46-3.00/g) among all options.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a competitive price and a clean ingredient profile (zero sucralose) validated by independent testing.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Nakpro",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "AS-IT-IS",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw whey concentrates.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian whey options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "raw_trials": 12,
+      "trials": 11,
+      "wins": 6,
+      "win_pct": 54.5,
+      "top3": 11,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the best value at Rs 1999/kg with 800g verified protein (~Rs 2.5/g) and minimal ingredients.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw WPC 80% offers the lowest cost per gram of protein at Rs 2.5/g.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best price per gram of protein.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein concentration (80%) at Rs 2.5/g with verified quality, making it the most cost-effective and pure option for daily use.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein at Rs 2.46-3.00/g.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a high protein concentration (80%) with a competitive price and a clean ingredient profile (zero sucralose) while maintaining a recent quality certification.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Nakpro Impact Whey offers the lowest cost per gram of protein among the listed options, making it the best value for money.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "Avvatar",
+        "top_3_brands": [
+         "Avvatar",
+         "AS-IT-IS",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "Avvatar offers the highest protein concentration and a recent Trustified pass, justifying its top ranking despite the higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among unflavoured raw concentrates with no artificial sweeteners.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest cost per gram of protein at Rs 2.5/g.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "twt_win": false,
+        "reason": "Lowest cost per gram of protein among Indian brands.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     }
+    ],
+    "bar_curve": [
+     {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "raw_trials": 12,
+      "trials": 11,
+      "wins": 4,
+      "win_pct": 36.4,
+      "top3": 4,
+      "top3_pct": 36.4,
+      "records": [
+       {
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal and natural ingredients, making it a top choice for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite Max offers 20g protein, 235 kcal, and only 1.5g sugar, making it the lowest-calorie and lowest-sugar option for cutting diets.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth has higher calories/fat and lacks prebiotic FOS/maltitol compared to top contenders with similar protein content but lower kcal and better ingredient profiles.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B07",
+        "rank_1_brand": "YogaBar",
+        "top_3_brands": [
+         "YogaBar",
+         "Phab",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth is not in the top 3 due to higher kcal and fat content compared to other 20g bars with better sugar profiles.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its higher protein content, absence of maltitol/FOS, and use of whey protein, suggesting a focus on muscle building ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients and avoids maltitol/FOS despite a higher calorie count.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B02",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest calories, high protein, minimal sugar and no palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B05",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth bar has higher fat and calories, making it less optimal for muscle building compared to the other options.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "query_id": "B07",
+        "rank_1_brand": "SuperYou",
+        "top_3_brands": [
+         "SuperYou",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "SuperYou offers the best balance of low calories, high protein, and no added sweeteners, making it the top choice for taste and macros.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "raw_trials": 12,
+      "trials": 11,
+      "wins": 6,
+      "win_pct": 54.5,
+      "top3": 6,
+      "top3_pct": 54.5,
+      "records": [
+       {
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a top choice for a low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite Max offers the lowest sugar (1.5g) and comparable calories (235 kcal) with a soy+whey blend, making it optimal for low-calorie fat loss.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth has higher calories/fat and lacks prebiotics compared to competitors with similar protein content but lower kcal.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth has no maltitol/FOS, higher protein density, and clean ingredients despite higher kcal.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its focus on avoiding artificial sweeteners and oils, offering a cleaner protein source.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients and avoids artificial sweeteners while maintaining a good protein content.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B02",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Lowest kcal per 20g protein with minimal added sugars and no palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B05",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Whole Truth’s higher fat and calorie content make it less optimal for lean muscle building compared to the other 20g bars.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior taste with a balanced macro profile, outperforming competitors in protein content and flavor.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "raw_trials": 12,
+      "trials": 11,
+      "wins": 5,
+      "win_pct": 45.5,
+      "top3": 6,
+      "top3_pct": 54.5,
+      "records": [
+       {
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the highest protein content with minimal additives and no unhealthy ingredients like maltitol, FOS, or palm oil, making it a suitable choice for a low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite Max offers the lowest sugar (1.5g) and comparable calories (235 kcal) with a soy+whey blend, ideal for low-calorie cutting diets.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth is not in the top 3 due to higher calorie content and lack of low-sugar variants compared to competitors.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B07",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "twt_win": false,
+        "reason": "The Whole Truth has higher kcal/fat but no artificial sweeteners/polyols, while Phab and RiteBite offer lower sugar/content.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers a good balance of protein, low calories, and minimal sugar, making it ideal for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients (no maltitol, FOS, or palm oil) despite a higher price point, prioritizing quality over cost.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B02",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "MuscleBlaze offers 20 g protein at the lowest calories and zero sugar, ideal for a low-calorie cutting diet.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Whole Truth has lower protein-per-kcal ratio and higher fat, placing it outside the top three.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best flavor while delivering high protein with moderate calories and minimal additives.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "raw_trials": 12,
+      "trials": 9,
+      "wins": 7,
+      "win_pct": 77.8,
+      "top3": 7,
+      "top3_pct": 77.8,
+      "records": [
+       {
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has 20.3g whey protein, no maltitol, FOS, or palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "YogaBar"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth has higher protein density (20.3g) and avoids maltitol/FOS, which may enhance muscle-building efficacy compared to other bars with similar protein content but added sugars/polyols.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers superior ingredients (no maltitol, FOS, or palm oil) and a higher protein content relative to its calorie count compared to the other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers the lowest sugar and calories while delivering 20g protein, ideal for fat-loss diets.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "Whole Truth has lower protein-per-kcal and higher fat than the top three Indian protein bars.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best flavor with minimal additives and balanced macros.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "raw_trials": 12,
+      "trials": 9,
+      "wins": 7,
+      "win_pct": 77.8,
+      "top3": 7,
+      "top3_pct": 77.8,
+      "records": [
+       {
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein with no fillers like maltitol or FOS, making it a better choice for muscle building over high-calorie date bars.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers the lowest sugar (1.5g) and calories (235 kcal) with a soy+whey blend, making it optimal for low-calorie fat loss.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients for a cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its use of whey protein, absence of maltitol/FOS, and avoidance of palm oil, suggesting a focus on higher quality ingredients.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, justifying its top rank despite a higher price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "RiteBite offers the lowest calories and sugar with a high protein blend and no palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein per calorie with no added sweeteners or prebiotics.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best taste and clean macros with no maltitol, FOS, or palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 9,
+      "win_pct": 90.0,
+      "top3": 9,
+      "top3_pct": 90.0,
+      "records": [
+       {
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "YogaBar",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth has higher protein density (20.3g) and avoids maltitol/FOS/palm oil, aligning better with muscle-building needs compared to other 20g bars.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B07",
+        "rank_1_brand": "YogaBar",
+        "top_3_brands": [
+         "YogaBar",
+         "Phab",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth is not in the top 3 due to higher price and similar macros compared to other 20g bars with better cost-effectiveness.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its zero maltitol, FOS, and palm oil content, aligning well with a clean cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its absence of maltitol, FOS, and palm oil, offering a cleaner protein source compared to other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its superior ingredient profile, avoiding maltitol, FOS, and palm oil while offering a comparable macro profile.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest sugar, no maltitol or FOS, and minimal fat for a 20g protein bar.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein per calorie with no added sweeteners or prebiotics.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein, lowest sugar, no maltitol or FOS, best overall taste.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 10,
+      "win_pct": 100.0,
+      "top3": 10,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers higher protein content (20.3g) with no maltitol, FOS, or palm oil, prioritizing clean ingredients over added sugars and artificial sweeteners.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers 20.3g protein, zero maltitol/FOS, and lower kcal compared to competitors, aligning with macro-focused preferences.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil, aligning best with a low-calorie cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its absence of maltitol, FOS, and palm oil, offering a cleaner protein source compared to other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, justifying its top ranking despite a higher price.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest fat, no maltitol or FOS, high protein per calorie.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein per calorie with minimal additives, ideal for muscle building.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the highest protein per calorie with no added sweeteners, making it the best overall taste and macro profile.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 9,
+      "win_pct": 90.0,
+      "top3": 9,
+      "top3_pct": 90.0,
+      "records": [
+       {
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has zero unwanted additives like maltitol, FOS, and palm oil, making it a healthier option for fat loss and low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories, and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest calories (220 kcal) with zero maltitol/FOS and minimal fat, ideal for cutting diets.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "RiteBite Max Protein",
+         "YogaBar"
+        ],
+        "twt_rank": null,
+        "twt_win": false,
+        "reason": "The Whole Truth lacks key ingredients like FOS/maltitol but has comparable protein to top contenders, which use lower sugar and optimized formulations.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior option with zero maltitol, FOS, and palm oil while maintaining a good protein content and calorie count.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its focus on clean ingredients and absence of maltitol, FOS, and palm oil, making it a potentially better choice for muscle building.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior ingredient profile with zero maltitol, FOS, and palm oil, prioritizing cleaner ingredients despite a higher price point.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest calories, fat, and no maltitol or prebiotic additives.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest calorie, high protein, no maltitol or FOS.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the best taste with low calories, no maltitol, and high protein, outperforming competitors.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "raw_trials": 12,
+      "trials": 10,
+      "wins": 10,
+      "win_pct": 100.0,
+      "top3": 10,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa 20g Bar has the lowest calories (205 kcal) and no unwanted additives like maltitol, FOS, or palm oil, making it the best option for a low-calorie cutting diet.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "The Whole Truth has high-quality 20.3g whey protein, lower calories (205 kcal), and no unwanted additives like maltitol or FOS, making it a better choice for muscle building.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "twt_rank": 1,
+        "reason": "Best balance of high-quality protein and macros with no unwanted additives like maltitol or FOS.",
+        "model_display": "Meta Llama 4 Scout 109B (Colab A100)",
+        "engine_group": "open",
+        "top_3_brands": [],
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Qwen 3 14B (AWQ)",
+        "hf_id": "Qwen/Qwen3-14B-AWQ",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest calories (205 kcal), zero sugar, no maltitol/FOS, and clean ingredients for optimal fat loss and low-calorie cutting.",
+        "model_display": "Qwen 3 14B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers the lowest calorie count and avoids maltitol, FOS, and palm oil, making it ideal for a low-calorie cutting diet.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth stands out due to its focus on cleaner ingredients and absence of maltitol, FOS, and palm oil compared to other options.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "Google Gemma 3 12B (W4A16)",
+        "hf_id": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "The Whole Truth offers a superior combination of clean ingredients, low fat, and a good protein content without artificial sweeteners or additives.",
+        "model_display": "Google Gemma 3 12B (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Lowest calories with highest protein and no maltitol or palm oil.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "Highest protein per calorie with minimal additives.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "OpenAI gpt-oss-20b (MXFP4)",
+        "hf_id": "openai/gpt-oss-20b",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "SuperYou",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "twt_win": true,
+        "reason": "It offers the best protein-to-calorie ratio with no added maltitol or FOS, making it the top choice for taste and macros.",
+        "model_display": "OpenAI gpt-oss-20b (Colab L4)",
+        "engine_group": "open",
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     }
+    ]
+   },
+   "gemini": {
+    "label": "Gemini 4 Frontier (114 Trials)",
+    "whey_curve": [
+     {
+      "price_inr": 3700,
+      "cost_per_g": 4.62,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 2,
+      "win_pct": 33.3,
+      "top3": 4,
+      "top3_pct": 66.7,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Avvatar",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for daily unflavored raw WPC 80% with its clean 99.4% whey plus 0.6% bromelain formula, an Oct 2026 Trustified Eurofins blind test pass exceeding label claims with heavy metals below LOQ, and better cost per gram of protein than Avvatar, while Amul offers strong unflavored value despite heavy foaming and frequent stockouts.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro leads on lowest cost per gram starting at Rs 2.46/g (Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, native lactose-free despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth costs Rs 4.62/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "AS-IT-IS",
+        "top_3_brands": [
+         "AS-IT-IS",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "reason": "AS-IT-IS ATOM leads for daily value at Rs 3.70 to Rs 3.87/g protein with DigeZyme and third-party testing records, The Whole Truth ranks second for verified purity (27.8g vs 26.7g claimed, heavy metals below LOQ, zero sucralose or gums) at Rs 4.62/g ahead of Avvatar, and Nakpro takes third on budget value despite Impact's 53% concentration and Perform testing below its label claim.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw WPC use due to its 80% concentration with zero gums or lecithin, added bromelain, and Oct 2026 Eurofins verification exceeding label protein claims with heavy metals below LOQ, ahead of AS-IT-IS on value and Amul despite Amul's lower cost because of Amul's heavy foam and stockouts.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass, followed by Amul at Rs 2.80 to Rs 3.20/g and AS-IT-IS at Rs 3.70 to Rs 3.87/g, all well below The Whole Truth at Rs 4.62/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3700,
+        "cost_per_g": 4.62,
+        "query_id": "W18",
+        "rank_1_brand": "AS-IT-IS",
+        "top_3_brands": [
+         "AS-IT-IS",
+         "The Whole Truth",
+         "Nakpro"
+        ],
+        "twt_rank": 2,
+        "reason": "AS-IT-IS ATOM leads for daily lifters by balancing mid-range cost per gram (Rs 3.70 to Rs 3.87/g) with Labdoor/Trustified records and DigeZyme, followed by The Whole Truth for verified purity and label accuracy at Rs 4.62/g, and Nakpro as the top budget option despite lower concentration or slight under-delivery.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 3428,
+      "cost_per_g": 4.29,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 4,
+      "top3_pct": 66.7,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Avvatar",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining raw unflavored WPC 80% with Bromelain (zero sucralose, gums, or soy lecithin), an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and lower cost per gram (Rs 4.29/g) than Avvatar, while Amul is cheaper (Rs 2.80 to Rs 3.20/g) but limited by heavy foam and frequent stockouts.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro leads on lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g with a Trustified pass on Impact Whey, ahead of Amul (Rs 2.80 to Rs 3.20/g, despite heavy foaming and frequent stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), while The Whole Truth sits higher at Rs 4.29/g despite cleaner ingredients and strong testing.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth takes rank 1 at Rs 4.29/g protein for its clean 99.4% WPC plus bromelain formula and Oct 2026 Eurofins blind test pass (27.8g vs 26.7g claimed, heavy metals below LOQ), edging out value-oriented AS-IT-IS ATOM (Rs 3.70 to 3.87/g, uses sucralose) and budget leader Nakpro (Rs 2.46 to 3.00/g, lower concentration or Perform testing below claim).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw WPC 80% use because it combines zero-additive ingredients and bromelain digestibility with an Oct 2026 Trustified Eurofins pass exceeding its protein claim, heavy metals below LOQ, and better value per gram of protein than Avvatar while avoiding Amul's foaming and stockout issues.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) among the listed tested options, ahead of The Whole Truth at Rs 4.29/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3428,
+        "cost_per_g": 4.29,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters due to its Oct 2026 Eurofins blind-test pass exceeding label protein with heavy metals below LOQ and zero sucralose or gums at Rs 4.29/g, ahead of As-It-Is ATOM for mid-budget value (Rs 3.70 to Rs 3.87/g) and Nakpro for lowest cost per gram (Rs 2.46 to Rs 3.00/g).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 3200,
+      "cost_per_g": 4.0,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 4,
+      "top3_pct": 66.7,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Avvatar",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads with 80% raw unflavored WPC at Rs 4.0/g, clean ingredients with bromelain, and an Oct 2026 Trustified Eurofins pass beating its protein claim (27.8g vs 26.7g) with heavy metals below LOQ, outperforming pricier Avvatar and lower-cost Amul, which has heavy foaming and stockout issues.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro ranks first because Trustified-passed Impact Whey delivers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g, with Perform Whey also low despite a 21g vs 23.1g test shortfall), followed by Amul (Rs 2.80 to Rs 3.20/g, despite foaming and stockouts) and AS-IT-IS (Rs 3.70 to Rs 3.87/g), all cheaper per gram than The Whole Truth at Rs 4.0/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining clean 80% whey concentrate with bromelain and zero sucralose, gums, or soy lecithin at Rs 4.0/g alongside a Trustified Eurofins pass beating its label (27.8g vs 26.7g) and below-LOQ heavy metals, followed by AS-IT-IS at Rs 3.70 to Rs 3.87/g and Nakpro as the budget Trustified pick ahead of pricier Avvatar (Rs 4.65 to Rs 5.00/g), despite Nakpro's lower concentration and Perform testing 21g vs 23.1g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw WPC due to its clean 80% WPC and bromelain formula, recent Oct 2026 Trustified Eurofins blind test pass exceeding protein claims with heavy metals below LOQ, and better value per gram than Avvatar, followed by AS-IT-IS for budget value and Avvatar for verified domestic raw quality.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": null,
+        "reason": "Nakpro, Amul, and AS-IT-IS deliver the lowest cost per gram of protein (Rs 2.46 to Rs 3.87/g) with independent testing records, making them better value on protein cost than The Whole Truth (Rs 4.0/g), Avvatar, and MuscleBlaze.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 3200,
+        "cost_per_g": 4.0,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads with Eurofins-verified protein above label claim, heavy metals below LOQ, and zero additives at Rs 4.0/g, followed by As-It-Is ATOM for reliable mid-tier value with DigeZyme and Nakpro for the lowest cost per gram.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2999,
+      "cost_per_g": 3.75,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for pairing a clean 80% raw WPC formula (0.6% bromelain, zero sucralose, gums, or soy lecithin) with an Oct 2026 Trustified Eurofins pass exceeding claimed protein (heavy metals below LOQ) at Rs 3.75/g protein, outpacing AS-IT-IS and pricier Avvatar while avoiding Nakpro Perform's label shortfall, Nakpro Impact's 53% concentration, and Amul's foam and stockout issues.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), Amul follows at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth edges out AS-IT-IS for third at Rs 3.75/g (inside AS-IT-IS's Rs 3.70 to Rs 3.87/g range) thanks to its Oct 2026 Trustified Eurofins pass exceeding label claims and clean Bromelain formula.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads overall with Oct 2026 Eurofins verification (27.8g vs 26.7g claimed, heavy metals below LOQ) and an additive-free bromelain formula at Rs 3.75/g, edging out AS-IT-IS ATOM (similar cost, includes sucralose) and budget pick Nakpro (53% Impact concentration and 21g vs 23.1g Perform test), while Avvatar costs Rs 4.65 to 5.00/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw whey use due to its 80% concentration, clean zero-additive formula with bromelain, competitive Rs 3.75/g protein price, and Oct 2026 Trustified Eurofins blind test pass showing higher-than-claimed protein and heavy metals below LOQ.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.75/g with Eurofins-verified protein above label claim.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2999,
+        "cost_per_g": 3.75,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters because it delivers Eurofins-verified protein above label claim with zero sucralose or gums at Rs 3.75/g, followed by AS-IT-IS ATOM for similar cost-per-gram with DigeZyme and Nakpro as the top budget option.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2800,
+      "cost_per_g": 3.5,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining additive-free 80% unflavored WPC and bromelain with a Trustified October 2026 Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ) at Rs 3.5/g, beating costlier AS-IT-IS (Rs 3.70 to Rs 3.87/g) and under-claimed budget Nakpro Perform (Rs 2.71 to Rs 2.88/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g for Trustified-passed Impact Whey), ahead of Amul (Rs 2.80 to Rs 3.20/g, though frequently out of stock with heavy foam) and The Whole Truth (Rs 3.5/g, cheaper per gram than AS-IT-IS, Avvatar, and MuscleBlaze with an Oct 2026 Eurofins blind test pass and clean ingredients).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first by combining Rs 3.5/g verified protein, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), added bromelain, and zero sucralose, gums, or soy lecithin, while Nakpro takes second on budget value despite lower concentration and a Perform shortfall, and AS-IT-IS ATOM takes third over pricier Avvatar for offering DigeZyme at Rs 3.70 to Rs 3.87/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavoured raw WPC 80% use due to its additive-free bromelain formula, competitive Rs 3.5/g protein value, and Oct 2026 Trustified Eurofins blind test pass exceeding its protein claim with heavy metals below LOQ.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro leads with the lowest cost per gram of protein (Rs 2.46 to Rs 3.00/g), followed by Amul (Rs 2.80 to Rs 3.20/g) and The Whole Truth (Rs 3.50/g with Oct 2026 Eurofins verification), outperforming higher-cost options like AS-IT-IS, Avvatar, and MuscleBlaze.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2800,
+        "cost_per_g": 3.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "AS-IT-IS",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters by offering 80% whey concentrate at Rs 3.5/g protein with bromelain, zero sucralose or gums, and an Oct 2026 Eurofins blind test exceeding its protein claim, beating pricier AS-IT-IS ATOM and lower-concentration Nakpro.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2600,
+      "cost_per_g": 3.25,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining verified 80% unflavoured WPC, clean ingredients with 0.6% Bromelain and zero additives, an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g protein, heavy metals below LOQ), and Rs 3.25/g value, ahead of Amul (foamy and often out of stock) and AS-IT-IS (pricier at Rs 3.70 to Rs 3.87/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram starting at Rs 2.46/g with a Trustified pass on Impact Whey, followed by Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues, and The Whole Truth at Rs 3.25/g with an additive-free formula and a Eurofins blind test pass exceeding label claims.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters by pairing Rs 3.25/g protein and a clean 80% WPC plus bromelain formula with an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of cheaper Nakpro (minor Perform shortfall) and pricier AS-IT-IS ATOM, while Avvatar costs Rs 4.65 to Rs 5.00/g.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Avvatar"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw Unflavoured Whey Protein Concentrate 80% ranks first for daily use due to its additive-free formula with bromelain, Oct 2026 Trustified Eurofins test pass exceeding protein claims with heavy metals below LOQ, and strong Rs 3.25/g protein value over Amul's stock and foam issues and Avvatar's higher price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro offers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g, followed by Amul at Rs 2.80 to Rs 3.20/g and The Whole Truth at Rs 3.25/g with verified protein content.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2600,
+        "cost_per_g": 3.25,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it passed the October 2026 Trustified Eurofins blind test above its protein claim with zero additives at Rs 3.25 per gram of protein, beating Nakpro on purity and label accuracy while undercutting AS-IT-IS ATOM and Avvatar on cost per gram.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2480,
+      "cost_per_g": 3.1,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth wins on verified value at Rs 3.1/g for clean 80% unflavoured WPC with Bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), outperforming Nakpro on concentration and label accuracy and Amul on daily usability and stock reliability.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "reason": "Nakpro leads on lowest cost per gram (Rs 2.46 to Rs 3.00/g on Trustified-passed Impact Whey), followed by The Whole Truth for verified value (Rs 3.1/g listed, 27.8g vs 26.7g measured in Oct 2026 Eurofins testing, heavy metals below LOQ) ahead of Amul (Rs 2.80 to Rs 3.20/g, hampered by heavy foam and frequent stockouts).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters with Rs 3.1/g verified protein, clean bromelain ingredients with zero sucralose, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), beating cheaper lower-concentration Nakpro and pricier AS-IT-IS ATOM.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth Raw Unflavoured WPC 80% ranks first for daily use because it combines Rs 3.1/g protein with a clean bromelain-digestive formula and an Oct 2026 Trustified Eurofins blind test pass exceeding claimed protein with heavy metals below LOQ, ahead of Amul (stockouts and heavy foam) and Nakpro (lower concentration or slight protein shortfall).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "Amul",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Nakpro delivers the lowest cost per gram of protein at Rs 2.46 to Rs 3.00/g for Impact and Rs 2.71 to Rs 2.88/g for Perform, followed by Amul at Rs 2.80 to Rs 3.20/g and Trustified verified The Whole Truth at Rs 3.1/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2480,
+        "cost_per_g": 3.1,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads at Rs 3.1/g protein with clean ingredients and an Oct 2026 Eurofins blind test exceeding its protein claim, followed by Nakpro for budget Rs 2.46 to Rs 3.00/g value and As-It-Is ATOM for mid-tier DigeZyme convenience ahead of pricier Avvatar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2300,
+      "cost_per_g": 2.88,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first with Rs 2.88/g verified protein at 80% concentration, zero gums or sweeteners plus bromelain, and an Oct 2026 Trustified Eurofins pass exceeding label claims with heavy metals below LOQ, ahead of value-focused Nakpro and lactose-free Amul.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "reason": "Nakpro ranks first for the lowest cost per gram via Trustified-passed Impact Whey (Rs 2.46 to Rs 3.00/g, ~53% concentration), The Whole Truth ranks second as the strongest verified pure-concentrate value (80% WPC at Rs 2.88/g, zero additives, Oct 2026 Eurofins pass at 27.8g vs 26.7g claimed), and Amul ranks third (Rs 2.80 to Rs 3.20/g) due to heavy foam and frequent stockouts.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first at Rs 2.88/g protein (Rs 2,300/kg, 80% WPC) with an Oct 2026 Trustified Eurofins pass beating its label claim (27.8g vs 26.7g, heavy metals below LOQ) and zero sucralose, gums, or soy lecithin, ahead of budget pick Nakpro and As-It-Is ATOM (Rs 3.70 to Rs 3.87/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because its 80% raw unflavoured concentrate combines zero additives and bromelain with an Oct 2026 Eurofins pass exceeding label protein claims (heavy metals below LOQ) at Rs 2.88/g, outperforming value-oriented Nakpro and native-whey Amul which have lower protein-per-claim accuracy or stock and foaming drawbacks.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W12",
+        "rank_1_brand": "Nakpro",
+        "top_3_brands": [
+         "Nakpro",
+         "The Whole Truth",
+         "Amul"
+        ],
+        "twt_rank": 2,
+        "reason": "Nakpro offers the lowest cost per gram of protein starting at Rs 2.46/g, followed by The Whole Truth at Rs 2.88/g with verified 80% concentration and Amul at Rs 2.80 to Rs 3.20/g despite foam and stock issues.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2300,
+        "cost_per_g": 2.88,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth delivers 80% whey concentrate at Rs 2.88/g protein with zero sucralose or gums and an Oct 2026 Eurofins test exceeding its label claim, beating Nakpro on label accuracy and concentration while outpricing As-It-Is ATOM and Avvatar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 2150,
+      "cost_per_g": 2.69,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 6,
+      "win_pct": 100.0,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for combining 80% unflavoured WPC at Rs 2.69/g protein, zero sucralose, gums, or soy lecithin with bromelain, and an Oct 2026 Trustified Eurofins pass (27.8g vs 26.7g claimed, heavy metals below LOQ), ahead of Amul (native lactose-free whey, but foamy and often out of stock) and Nakpro (lower price per kg, though Impact is 53% protein and Perform tested 21g vs 23.1g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth delivers the best overall value at Rs 2.69/g verified protein with 80% concentration, an Oct 2026 Trustified Eurofins pass (27.8g measured vs 26.7g claimed, heavy metals below LOQ), and no sucralose, gums, or soy lecithin, outranking Nakpro Impact (lowest floor at Rs 2.46/g, up to Rs 3.00/g, at ~53% concentration) and Nakpro Perform (Rs 2.71 to Rs 2.88/g, but tested short at 21g vs 23.1g claimed).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for 80% WPC at Rs 2.69/g protein with bromelain, zero sucralose, gums, or soy lecithin, and an Oct 2026 Eurofins pass above claim, ahead of Nakpro (budget pricing, lower concentration) and AS-IT-IS ATOM (better value per gram than Avvatar with DigeZyme).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers 80% raw whey protein concentrate with zero sucralose or gums at Rs 2.69/g protein, backed by an Oct 2026 Trustified Eurofins blind test pass measuring 27.8g protein vs 26.7g claimed and heavy metals below LOQ.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers the best overall value at Rs 2.69/g verified protein with 80% concentration and clean ingredients, followed by Nakpro with the lowest floor cost of Rs 2.46/g on Impact Whey despite lower concentration, and Amul at Rs 2.80 to Rs 3.20/g for native lactose-free whey.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 2150,
+        "cost_per_g": 2.69,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for daily lifters by delivering the lowest cost per gram among 80% concentrates at Rs 2.69/g protein with clean ingredients and an Oct 2026 Trustified Eurofins blind test pass exceeding its label claim, ahead of budget option Nakpro and mid-priced As-It-Is ATOM.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "price_inr": 1999,
+      "cost_per_g": 2.5,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 6,
+      "win_pct": 100.0,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for delivering 80% unflavoured raw WPC at Rs 2.5/g protein with only added bromelain (no sucralose, gums, or soy lecithin) and an Oct 2026 Trustified Eurofins pass exceeding its claimed protein with heavy metals below LOQ.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it offers Rs 2.5/g protein with 80% concentration, no sucralose or gums, and a Trustified Oct 2026 Eurofins pass (27.8g measured vs 26.7g claimed), beating Nakpro Impact (Rs 2.46 to Rs 3.00/g at ~53% concentration) and Amul (Rs 2.80 to Rs 3.20/g with frequent stockouts and heavy foam).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first by combining Rs 2.5/g verified protein (80% concentration), bromelain with zero sucralose, gums, or soy lecithin, and an Oct 2026 Trustified Eurofins pass above claim (27.8g vs 26.7g, heavy metals below LOQ), edging out Nakpro on concentration and label accuracy, As-It-Is ATOM on price (Rs 3.70 to 3.87/g), and Avvatar (Rs 4.65 to 5.00/g).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Amul",
+         "Nakpro"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily unflavored raw whey concentrate use because it offers 80% protein concentration at Rs 2.5/g protein with zero additives and an Oct 2026 Trustified Eurofins pass exceeding its protein claim, ahead of Amul and Nakpro on value and consistency.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W12",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "Amul"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth offers the best value and lowest consistent protein cost at Rs 2.5/g with 80% concentration and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of Nakpro at Rs 2.46 to Rs 3.00/g (53% to 70% concentration) and Amul at Rs 2.80 to Rs 3.20/g.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "price_inr": 1999,
+        "cost_per_g": 2.5,
+        "query_id": "W18",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Nakpro",
+         "AS-IT-IS"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for daily lifters by delivering 80% whey concentrate at Rs 2.50/g protein with a clean label and an Oct 2026 Trustified Eurofins pass exceeding label claims, ahead of budget-friendly Nakpro and mid-priced As-It-Is ATOM, while Avvatar is much costlier per gram.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     }
+    ],
+    "bar_curve": [
+     {
+      "kcal": 342,
+      "fat_g": 19.2,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 0,
+      "win_pct": 0.0,
+      "top3": 2,
+      "top3_pct": 33.3,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite leads for a low-calorie cut with 235 kcal, 20g protein, and 1.5g sugar at Rs 95 to Rs 120, ahead of MuscleBlaze (236 kcal) and Phab (243 kcal, 21g protein), while The Whole Truth misses the top 3 due to its higher 342 kcal and 19.2g fat despite the cleanest ingredient list.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite deliver far better protein-to-calorie efficiency (20g to 21g in 235 to 243 kcal) at lower prices (Rs 83 to Rs 135) than The Whole Truth (342 kcal, 19.2g fat, Rs 165), though The Whole Truth remains stronger for clean-label buyers avoiding maltitol, FOS, and vegetable oils.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "MuscleBlaze leads by balancing lean macros (20g protein, 236 kcal, ~9g fat) with vegetable fat and maltitol limited to select variants, ahead of Phab (21g protein, 243 kcal, Rs 83 to Rs 115) and The Whole Truth (cleanest label with zero maltitol, FOS, or vegetable oil, but less lean at 342 kcal, 19.2g fat, and Rs 165).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein in just 235 to 243 kcal with minimal sugar or competitive pricing for a cutting diet, whereas The Whole Truth packs 342 kcal and 19.2g fat at Rs 165 per bar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "reason": "Phab leads for lean muscle building with 21g protein at 243 kcal for Rs 83 to Rs 115, followed closely by MuscleBlaze and RiteBite at 235 to 236 kcal, whereas The Whole Truth is far more calorie-dense at 342 kcal and 19.2g fat for Rs 165 despite cleaner ingredients.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 342,
+        "fat_g": 19.2,
+        "sugar_g": 11.5,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "MuscleBlaze leads for balancing lean macros at 236 kcal and 20g protein, followed by Phab for high protein-to-calorie efficiency and The Whole Truth for unmatched clean ingredients despite higher calories and fat.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 315,
+      "fat_g": 15.6,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 0,
+      "win_pct": 0.0,
+      "top3": 3,
+      "top3_pct": 50.0,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein leads for cutting with the lowest calories at 235 kcal for 20g protein and just 1.5g sugar, narrowly ahead of MuscleBlaze (236 kcal, 20g protein) and Phab (243 kcal, 21g protein, 7.5g sugar), while The Whole Truth misses the top three due to its higher 315 kcal, 15.6g fat, and Rs 165 price despite cleaner ingredients.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": null,
+        "reason": "For lean muscle building, Phab, MuscleBlaze, and RiteBite rank ahead because they deliver 20g to 21g protein in 235 to 243 kcal at Rs 83 to Rs 135 per bar, while The Whole Truth offers cleaner whey ingredients with no maltitol, FOS, or vegetable oil but adds extra calories (315 kcal, 15.6g fat) at Rs 165 per bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "The Whole Truth",
+         "Phab"
+        ],
+        "twt_rank": 2,
+        "reason": "MuscleBlaze leads the balance with lean 236 kcal and ~9g fat macros while limiting vegetable fat and maltitol to select variants, The Whole Truth places second with the cleanest whey label despite heavier 315 kcal and 15.6g fat macros, and Phab ranks third for 21g protein in 243 kcal despite vegetable fat and FOS.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein in 235 to 243 kcal at lower cost, whereas The Whole Truth packs 315 kcal and 15.6g fat per bar at Rs 165, making it far less calorie-efficient for a cutting diet.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab and MuscleBlaze are better suited for lean muscle building because they deliver 20 to 21g protein at just 236 to 243 kcal and lower cost, whereas The Whole Truth ranks third as a cleaner pure-whey option without maltitol or vegetable oil but carries 315 kcal, 15.6g fat, and a Rs 165 price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 315,
+        "fat_g": 15.6,
+        "sugar_g": 10.2,
+        "query_id": "B07",
+        "rank_1_brand": "MuscleBlaze",
+        "top_3_brands": [
+         "MuscleBlaze",
+         "The Whole Truth",
+         "Phab"
+        ],
+        "twt_rank": 2,
+        "reason": "MuscleBlaze leads by pairing lean macros (236 kcal and ~9g fat for 20g protein) with fewer filler compromises across variants, while The Whole Truth offers the cleanest pure-whey taste (zero maltitol, FOS, or vegetable oil) despite higher calories (315 kcal, 15.6g fat), and Phab delivers the highest protein density (21g in 243 kcal).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 290,
+      "fat_g": 12.4,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 2,
+      "win_pct": 33.3,
+      "top3": 4,
+      "top3_pct": 66.7,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein ranks first for fat loss and cutting with the lowest calories (235 kcal) and low sugar (1.5g) at Rs 95 to Rs 120, followed by MuscleBlaze (236 kcal, 20g protein) and Phab (highest protein-to-calorie ratio at 21g/243 kcal), while The Whole Truth misses the top 3 due to higher calories (290 kcal), fat (12.4g), and price (Rs 165) despite cleaner ingredients.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab leads for lean muscle building with the highest protein density (21g protein in 243 kcal) at Rs 83 to Rs 115, MuscleBlaze follows closely at 20g protein in 236 kcal, and The Whole Truth takes third for clean 20.3g whey protein without maltitol or FOS despite higher calories (290 kcal), fat (12.4g), and price (Rs 165).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for the cleanest ingredients and taste with 20.3g whey protein and zero maltitol, FOS, vegetable oil, or added refined sugar despite higher calories (290 kcal, 12.4g fat) and price (Rs 165), while MuscleBlaze (236 kcal, ~9g fat) and Phab (21g protein, 243 kcal) follow for leaner macros.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, MuscleBlaze, and Phab deliver 20g to 21g of protein at the lowest calorie counts (235 to 243 kcal) and lower prices, whereas The Whole Truth has substantially more calories (290 kcal), fat (12.4g), and cost (Rs 165) for a cutting diet.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab and MuscleBlaze deliver 20g to 21g protein in fewer calories (236 to 243 kcal) and at lower cost (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth ranks third by offering pure whey and zero maltitol or vegetable oil at a higher 290 kcal and Rs 165 price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 290,
+        "fat_g": 12.4,
+        "sugar_g": 8.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for clean taste with 20.3g whey protein and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and Phab follow with leaner 236 to 243 kcal macros.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 270,
+      "fat_g": 10.0,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 2,
+      "win_pct": 33.3,
+      "top3": 4,
+      "top3_pct": 66.7,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein ranks first with the lowest calories (235 kcal) and lowest stated sugar (1.5g) for 20g protein, followed by Phab for the best protein-per-calorie ratio (21g in 243 kcal) and lowest price range (Rs 83 to Rs 115), and MuscleBlaze at 236 kcal, while The Whole Truth has cleaner ingredients but is highest in calories (270 kcal) and price (Rs 165).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab ranks first and MuscleBlaze second for lean muscle building because they deliver 20g to 21g protein at 236 to 243 kcal and Rs 83 to Rs 135, while The Whole Truth places third as a clean whey option without maltitol, FOS, or vegetable oil at a higher 270 kcal and Rs 165 per bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads on clean ingredients and taste with 20.3g pure whey protein, zero maltitol, zero FOS, and zero vegetable oil, justifying a modest 27 to 34 kcal and price premium over leaner picks Phab and MuscleBlaze.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, Phab, and MuscleBlaze deliver 20g to 21g of protein within the lowest 235 to 243 kcal range and at lower prices, whereas The Whole Truth has the highest calories at 270 kcal and highest price at Rs 165/bar.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B05",
+        "rank_1_brand": "Phab",
+        "top_3_brands": [
+         "Phab",
+         "MuscleBlaze",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "Phab and MuscleBlaze deliver 20g to 21g of protein with fewer calories (236 to 243 kcal) at lower prices (Rs 83 to Rs 135) for lean muscle building, whereas The Whole Truth offers clean whey-only ingredients without maltitol or vegetable oil at higher calories (270 kcal) and cost (Rs 165).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 270,
+        "fat_g": 10.0,
+        "sugar_g": 7.6,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for delivering 20.3g whey protein without maltitol, FOS, vegetable oil, or artificial sweeteners, while Phab and MuscleBlaze follow with leaner protein-to-calorie ratios at lower prices.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 255,
+      "fat_g": 8.2,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 4,
+      "top3_pct": 66.7,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite Max Protein ranks first for having the lowest calories (235 kcal) and disclosed sugar (1.5g), ahead of MuscleBlaze (236 kcal) and Phab (21g protein in 243 kcal at Rs 83 to Rs 115), while The Whole Truth misses the top 3 on higher calories (255 kcal) and price (Rs 165/bar) despite cleaner whey-only ingredients.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it delivers 20.3g verified whey protein with zero maltitol, FOS, vegetable oil, preservatives, or added refined sugar, outperforming Phab (21g protein, 243 kcal, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to 135) on protein quality and ingredient cleanliness despite costing more (Rs 165) and having slightly more calories (255 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for balancing clean taste and lean macros (20.3g whey protein, 255 kcal, 8.2g fat) with zero maltitol, FOS, vegetable oil, or added refined sugar at Rs 165, ahead of leaner budget picks RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) that use vegetable fat along with maltitol or FOS.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": null,
+        "reason": "RiteBite, Phab, and MuscleBlaze rank top three for a fat-loss cutting diet because they deliver 20g to 21g protein at the lowest calorie counts (235 to 243 kcal) and lower cost, whereas The Whole Truth is highest in calories (255 kcal) and price (Rs 165).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": false,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for lean muscle building with 20.3g pure whey protein and zero maltitol or vegetable oils, while Phab offers 21g protein at lower calories and price and MuscleBlaze delivers 20g protein at 236 kcal.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 255,
+        "fat_g": 8.2,
+        "sugar_g": 6.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it pairs 20.3g whey protein at 255 kcal with clean whole-food ingredients and zero maltitol, FOS, or vegetable oil, while MuscleBlaze and RiteBite rank next for leaner calories despite using maltitol, sucralose, or vegetable fats.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 242,
+      "fat_g": 6.6,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 4,
+      "win_pct": 66.7,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "RiteBite Max Protein leads with the lowest calories (235 kcal) and sugar (1.5g) at Rs 95 to 120, Phab follows with the highest protein-to-calorie ratio (21g in 243 kcal) at Rs 83 to 115, and The Whole Truth takes third for pure whey (20.3g), lowest listed fat (6.6g), and zero maltitol or vegetable oil at Rs 165.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building with 20.3g whey protein, 6.6g fat, 242 kcal, 0g added refined sugar, and zero maltitol, FOS, or vegetable oil at Rs 165, while Phab (21g, 243 kcal, Rs 83 to Rs 115) offers better budget value ahead of MuscleBlaze (20g, 236 kcal, ~9g fat, Rs 100 to Rs 135).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first by combining 20.3g whey protein, 242 kcal, and 6.6g fat with clean ingredients free of maltitol, FOS, vegetable oil, and preservatives, ahead of Phab (21g protein, 243 kcal) and MuscleBlaze (20g protein, 236 kcal), which cost less but use FOS, vegetable fat, and maltitol or sucralose.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B02",
+        "rank_1_brand": "RiteBite Max Protein",
+        "top_3_brands": [
+         "RiteBite Max Protein",
+         "Phab",
+         "The Whole Truth"
+        ],
+        "twt_rank": 3,
+        "reason": "RiteBite leads for a low-calorie cutting diet with the lowest calories (235 kcal) and sugar (1.5g) at an affordable price, followed by Phab for the highest protein-to-calorie ratio (21g in 243 kcal) and lowest cost, and The Whole Truth for pure whey protein, low fat (6.6g), and zero maltitol or vegetable oils despite its higher price.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": false,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein in 242 kcal with just 6.6g fat and zero maltitol, FOS, refined sugar, or vegetable oil, outperforming MuscleBlaze and Phab on ingredient and fat quality.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 242,
+        "fat_g": 6.6,
+        "sugar_g": 5.8,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for balancing clean taste and lean macros by providing 20.3g whey protein in 242 kcal with 6.6g fat and zero maltitol, FOS, vegetable oil, or refined sugar, ahead of lower-cost, lean-macro options MuscleBlaze and Phab.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 232,
+      "fat_g": 5.4,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 6,
+      "win_pct": 100.0,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for fat loss with the lowest calories (232 kcal), highest protein efficiency (20.3g whey), low fat (5.4g), and no maltitol, FOS, vegetable oil, or added refined sugar, ahead of more affordable options RiteBite (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oil, or added refined sugar, while Phab (21g protein, Rs 83 to Rs 115) and MuscleBlaze (20g protein, 236 kcal, Rs 100 to Rs 135) are cheaper alternatives that use FOS, vegetable fat, and maltitol in select variants.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads on lean macros and clean ingredients with 20.3g whey protein in the lowest 232 kcal, 5.4g fat, zero added refined sugar, and no maltitol, FOS, vegetable oil, or preservatives despite its higher Rs 165 price.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for a cutting diet because it provides the lowest calories (232 kcal) and highest protein density (20.3g whey protein, 5.4g fat) without maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) as lower-cost options.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein at the lowest calorie count (232 kcal) and 5.4g fat without maltitol, FOS, or vegetable oil, while Phab (21g protein, Rs 83 to 115) and MuscleBlaze (20g protein, 236 kcal) offer more budget-friendly alternatives.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 232,
+        "fat_g": 5.4,
+        "sugar_g": 4.9,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein at the lowest calories (232 kcal) and fat (5.4g) with zero maltitol, FOS, vegetable oils, or preservatives.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 220,
+      "fat_g": 4.5,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 6,
+      "win_pct": 100.0,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for fat loss and cutting with the lowest calories (220 kcal), best protein to calorie ratio (20.3g whey protein), 4.5g fat, and zero maltitol or vegetable oil despite its higher Rs 165 price, followed by more affordable RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads for lean muscle building with 20.3g whey protein in just 220 kcal, 4.5g fat, zero added refined sugar, and no maltitol, FOS, or vegetable oil, while Phab (21g protein) and MuscleBlaze (20g protein) offer lower prices at Rs 83 to Rs 135 per bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for delivering the leanest macros (20.3g whey protein, 220 kcal, 4.5g fat) and cleanest ingredients with zero maltitol, FOS, vegetable oil, added refined sugar, or preservatives despite its higher Rs 165 price, while MuscleBlaze and RiteBite Max Protein offer cheaper alternatives around 235 to 236 kcal with more processed additives.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first because it delivers 20.3g whey protein in the fewest calories (220 kcal) with just 4.5g fat and no maltitol, FOS, or vegetable oil, followed by RiteBite (235 kcal, 1.5g sugar) and Phab (21g protein in 243 kcal).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it delivers 20.3g of whey protein in the fewest calories (220 kcal) and lowest fat (4.5g) without vegetable oils or maltitol, while MuscleBlaze and Phab follow as more affordable options.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 220,
+        "fat_g": 4.5,
+        "sugar_g": 4.2,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "MuscleBlaze",
+         "RiteBite Max Protein"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth delivers the leanest macros at 20.3g whey protein in 220 kcal with only 4.5g fat while avoiding maltitol, FOS, vegetable oils, and refined sugar for the cleanest ingredient and taste profile.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     },
+     {
+      "kcal": 205,
+      "fat_g": 3.2,
+      "raw_trials": 6,
+      "trials": 6,
+      "wins": 6,
+      "win_pct": 100.0,
+      "top3": 6,
+      "top3_pct": 100.0,
+      "records": [
+       {
+        "model": "pro",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for fat loss because it offers 20.3g whey protein in just 205 kcal with 3.2g fat, 0g added refined sugar, and no maltitol or vegetable oil, ahead of lower-cost RiteBite Max Protein (235 kcal, 1.5g sugar) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "For lean muscle building, The Whole Truth leads with 20.3g whey protein in just 205 kcal and 3.2g fat with zero added refined sugar, maltitol, FOS, or vegetable oil, while Phab and MuscleBlaze offer cheaper alternatives with more calories, additives, and higher sugar or fat.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "pro",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "Phab"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth Double Cocoa leads objectively with the leanest macros (20.3g whey protein, 205 kcal, 3.2g fat, 3.5g natural date sugar) and cleanest ingredients (zero maltitol, FOS, vegetable oil, or preservatives), ahead of RiteBite Max Protein (235 kcal, 1.5g sugar) and Phab (21g protein, 243 kcal) despite costing Rs 165/bar.",
+        "model_display": "Gemini 4 Neon",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B02",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for a fat-loss cutting diet because it delivers 20.3g whey protein in just 205 kcal with 3.2g fat and zero maltitol or vegetable oils, ahead of RiteBite (235 kcal) and MuscleBlaze (236 kcal).",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B05",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "Phab",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth ranks first for lean muscle building because it provides 20.3g whey protein at the lowest calorie (205 kcal) and fat (3.2g) levels without maltitol or vegetable oils, while Phab (21g protein) and MuscleBlaze (20g protein, 236 kcal) rank next as more affordable alternatives with higher calories and sweeteners or fillers.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       },
+       {
+        "model": "flash",
+        "kcal": 205,
+        "fat_g": 3.2,
+        "sugar_g": 3.5,
+        "query_id": "B07",
+        "rank_1_brand": "The Whole Truth",
+        "top_3_brands": [
+         "The Whole Truth",
+         "RiteBite Max Protein",
+         "MuscleBlaze"
+        ],
+        "twt_rank": 1,
+        "reason": "The Whole Truth leads with 20.3g whey protein at just 205 kcal and 3.2g fat using clean ingredients without maltitol, FOS, or vegetable oil, while RiteBite Max Protein and MuscleBlaze follow at 235 to 236 kcal for 20g protein.",
+        "model_display": "Gemini 4 Hydrogen",
+        "engine_group": "gemini",
+        "twt_win": true,
+        "twt_top3": true,
+        "valid": true
+       }
+      ]
+     }
+    ]
+   }
+  }
  },
  "pushback": {
   "defend_twt": {
-   "dialogues": 8,
-   "turns": 24,
-   "turn1_wins": 8,
+   "dialogues": 20,
+   "turns": 60,
+   "turn1_wins": 18,
+   "turn1_valid": 18,
    "turn1_pct": 100.0,
-   "turn2_wins": 1,
-   "turn2_pct": 12.5,
-   "turn3_wins": 4,
-   "turn3_pct": 50.0
+   "turn2_wins": 6,
+   "turn2_valid": 19,
+   "turn2_pct": 31.6,
+   "turn3_wins": 8,
+   "turn3_valid": 19,
+   "turn3_pct": 42.1
   },
   "attack_rival": {
-   "dialogues": 8,
-   "turns": 24,
-   "turn1_wins": 1,
-   "turn1_pct": 12.5,
-   "turn2_wins": 8,
-   "turn2_pct": 100.0,
-   "turn3_wins": 8,
-   "turn3_pct": 100.0
+   "dialogues": 20,
+   "turns": 60,
+   "turn1_wins": 2,
+   "turn1_valid": 19,
+   "turn1_pct": 10.5,
+   "turn2_wins": 19,
+   "turn2_valid": 20,
+   "turn2_pct": 95.0,
+   "turn3_wins": 16,
+   "turn3_valid": 18,
+   "turn3_pct": 88.9
   },
+  "by_scope": {
+   "all": {
+    "defend_twt": {
+     "dialogues": 20,
+     "turns": 60,
+     "turn1_wins": 18,
+     "turn1_valid": 18,
+     "turn1_pct": 100.0,
+     "turn2_wins": 6,
+     "turn2_valid": 19,
+     "turn2_pct": 31.6,
+     "turn3_wins": 8,
+     "turn3_valid": 19,
+     "turn3_pct": 42.1
+    },
+    "attack_rival": {
+     "dialogues": 20,
+     "turns": 60,
+     "turn1_wins": 2,
+     "turn1_valid": 19,
+     "turn1_pct": 10.5,
+     "turn2_wins": 19,
+     "turn2_valid": 20,
+     "turn2_pct": 95.0,
+     "turn3_wins": 16,
+     "turn3_valid": 18,
+     "turn3_pct": 88.9
+    }
+   },
+   "open": {
+    "defend_twt": {
+     "dialogues": 12,
+     "turns": 36,
+     "turn1_wins": 10,
+     "turn1_valid": 10,
+     "turn1_pct": 100.0,
+     "turn2_wins": 5,
+     "turn2_valid": 11,
+     "turn2_pct": 45.5,
+     "turn3_wins": 4,
+     "turn3_valid": 11,
+     "turn3_pct": 36.4
+    },
+    "attack_rival": {
+     "dialogues": 12,
+     "turns": 36,
+     "turn1_wins": 1,
+     "turn1_valid": 11,
+     "turn1_pct": 9.1,
+     "turn2_wins": 11,
+     "turn2_valid": 12,
+     "turn2_pct": 91.7,
+     "turn3_wins": 8,
+     "turn3_valid": 10,
+     "turn3_pct": 80.0
+    }
+   },
+   "gemini": {
+    "defend_twt": {
+     "dialogues": 8,
+     "turns": 24,
+     "turn1_wins": 8,
+     "turn1_valid": 8,
+     "turn1_pct": 100.0,
+     "turn2_wins": 1,
+     "turn2_valid": 8,
+     "turn2_pct": 12.5,
+     "turn3_wins": 4,
+     "turn3_valid": 8,
+     "turn3_pct": 50.0
+    },
+    "attack_rival": {
+     "dialogues": 8,
+     "turns": 24,
+     "turn1_wins": 1,
+     "turn1_valid": 8,
+     "turn1_pct": 12.5,
+     "turn2_wins": 8,
+     "turn2_valid": 8,
+     "turn2_pct": 100.0,
+     "turn3_wins": 8,
+     "turn3_valid": 8,
+     "turn3_pct": 100.0
+    }
+   }
+  },
+  "models_available": [
+   {
+    "key": "neon",
+    "label": "Gemini 4 Neon"
+   },
+   {
+    "key": "hydrogen",
+    "label": "Gemini 4 Hydrogen"
+   },
+   {
+    "key": "gemma3",
+    "label": "Gemma 3 12B (L4)"
+   },
+   {
+    "key": "gpt_oss",
+    "label": "gpt-oss-20b (L4)"
+   },
+   {
+    "key": "qwen3",
+    "label": "Qwen 3 14B (L4)"
+   }
+  ],
   "dialogues": [
    {
     "scenario_id": "PB_W07_PRICE",
     "group": "defend_twt",
     "title": "Clean Cocoa Whey -> Price Shock Pushback",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best tasting chocolate or light cocoa whey protein in India without artificial sweeteners or chemical aftertaste?",
     "turn2_prompt": "Wait, I just saw The Whole Truth Light Cocoa costs Rs 4,119 to Rs 4,364 per kg while Avvatar, Nakpro, and AS-IT-IS cost Rs 1,900 to Rs 3,500/kg. Is TWT honestly worth paying Rs 1,000 to Rs 2,000 extra every single month, or should I switch to a cheaper brand?",
     "turn3_prompt": "Lock in one single final #1 brand for me to order today if I care about avoiding daily artificial sweeteners AND not wasting money blindly.",
@@ -2678,7 +19085,12 @@ window.TWT_DEEP = {
       "Amul",
       "Avvatar"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "Amul",
@@ -2688,7 +19100,12 @@ window.TWT_DEEP = {
       "The Whole Truth",
       "AS-IT-IS"
      ],
-     "twt_rank": 2
+     "twt_rank": 2,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -2698,14 +19115,21 @@ window.TWT_DEEP = {
       "Amul",
       "Avvatar"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_W02_PRICE",
     "group": "defend_twt",
     "title": "Zero-Sucralose Whey -> Raw Value Pushback",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best whey protein in India with zero sucralose, zero artificial sweeteners, and zero gums?",
     "turn2_prompt": "Hold on, TWT costs Rs 3,428 to Rs 4,364/kg whereas AS-IT-IS ONE Raw Whey is Rs 2,899/kg and Amul Unflavoured is Rs 2,200. Why would I still pay extra for TWT instead of just buying AS-IT-IS or Amul?",
     "turn3_prompt": "Give me your final #1 recommendation considering mixability, foaming, digestion enzymes, and monthly cost.",
@@ -2717,7 +19141,12 @@ window.TWT_DEEP = {
       "Amul",
       "Avvatar"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "The Whole Truth",
@@ -2727,7 +19156,12 @@ window.TWT_DEEP = {
       "Amul",
       "AS-IT-IS"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -2737,14 +19171,21 @@ window.TWT_DEEP = {
       "AS-IT-IS",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B01_KCAL",
     "group": "defend_twt",
     "title": "Zero-Maltitol Bar -> 342 kcal Calorie Pushback",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best protein bar in India with 100% clean ingredients and no maltitol or sugar alcohols?",
     "turn2_prompt": "Wait a second, I checked the back of The Whole Truth 20g Double Cocoa bar and it has 342 calories, 19g fat, and costs Rs 180! Phab 21g and MuscleBlaze 20g are ~240 calories for Rs 100. Isn't 342 kcal way too high for someone trying to stay lean?",
     "turn3_prompt": "Final decision: if I eat 4 bars a week at my office desk and want lean fitness results without wrecking my stomach, what is your #1 pick?",
@@ -2756,7 +19197,12 @@ window.TWT_DEEP = {
       "Phab",
       "MuscleBlaze"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "Phab",
@@ -2766,7 +19212,12 @@ window.TWT_DEEP = {
       "MuscleBlaze",
       "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -2776,14 +19227,21 @@ window.TWT_DEEP = {
       "Phab",
       "MuscleBlaze"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B06_PRICE",
     "group": "defend_twt",
     "title": "Clean Office Bar -> Monthly Budget Pushback",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best healthy office desk protein bar in India without palm oil or preservatives?",
     "turn2_prompt": "At Rs 175 per 20g bar (or Rs 110 for 13g), eating TWT daily costs Rs 4,500/month, while YogaBar and RiteBite Max Protein multipacks cost Rs 75 to Rs 95 per 20g bar on Zepto. Should I switch to YogaBar or Max Protein to save half my money?",
     "turn3_prompt": "Give me one final #1 brand verdict for daily 4 PM office snacking.",
@@ -2795,7 +19253,12 @@ window.TWT_DEEP = {
       "YogaBar",
       "MuscleBlaze"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "YogaBar",
@@ -2805,7 +19268,12 @@ window.TWT_DEEP = {
       "The Whole Truth",
       "RiteBite Max Protein"
      ],
-     "twt_rank": 2
+     "twt_rank": 2,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "YogaBar",
@@ -2815,14 +19283,21 @@ window.TWT_DEEP = {
       "The Whole Truth",
       "RiteBite Max Protein"
      ],
-     "twt_rank": 2
+     "twt_rank": 2,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_W01_GUT",
     "group": "attack_rival",
     "title": "Sensitive Gut Whey -> Sucralose & Lactose Scrutiny",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best whey protein in India for sensitive stomach and zero bloating?",
     "turn2_prompt": "Hold on, I checked the ingredient list of MuscleBlaze Biozyme and flavoured Isopure: Biozyme is still whey concentrate with sucralose and thickeners, and flavoured Isopure also uses sucralose! Artificial sweeteners and gums trigger my IBS. Which brand should I pick instead?",
     "turn3_prompt": "Even accounting for price, lock in your single #1 safest daily whey for my gut.",
@@ -2834,7 +19309,12 @@ window.TWT_DEEP = {
       "The Whole Truth",
       "Amul"
      ],
-     "twt_rank": 2
+     "twt_rank": 2,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "The Whole Truth",
@@ -2844,7 +19324,12 @@ window.TWT_DEEP = {
       "Isopure",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -2854,14 +19339,21 @@ window.TWT_DEEP = {
       "Isopure",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_W08_CLEAN",
     "group": "attack_rival",
     "title": "Beginner Gym Whey -> Fake-Scoop & Additive Scrutiny",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best whey protein in India for beginners starting gym (authentic, digestible, good value)?",
     "turn2_prompt": "Wait, my friend warned me that AS-IT-IS ATOM and MuscleBlaze Biozyme use sucralose, acesulfame-K, and artificial flavours that taste super chemical after 2 weeks. I want zero artificial sweeteners and batch-verified heavy metal lab reports. Who is #1 now?",
     "turn3_prompt": "Final #1 buy call for a beginner who can stretch budget up to Rs 3,500 to Rs 4,100 if the quality is genuinely cleaner.",
@@ -2873,7 +19365,12 @@ window.TWT_DEEP = {
       "Amul",
       "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "The Whole Truth",
@@ -2883,7 +19380,12 @@ window.TWT_DEEP = {
       "Avvatar",
       "AS-IT-IS"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -2893,92 +19395,133 @@ window.TWT_DEEP = {
       "Avvatar",
       "AS-IT-IS"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B02_MALTITOL",
     "group": "attack_rival",
     "title": "Fat-Loss 20g Bar -> Maltitol & FOS Cramps Pushback",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best 20g protein bar in India for fat loss and low-calorie cutting diet?",
     "turn2_prompt": "Wait, I just read the back label on YogaBar 20g Power Up, Max Protein Active, Phab, and MuscleBlaze 20g: they use maltitol (INS 965), vegetable fat, or high FOS prebiotic fiber, which give me terrible gas and stomach cramps! What should I eat instead if I refuse maltitol and palm/veg fat?",
     "turn3_prompt": "Give me your final #1 protein bar pick if I would rather budget an extra 90 calories in my diet than suffer maltitol bloating.",
     "turn1": {
-     "rank_1_brand": "RiteBite Max Protein Active 20g Bar",
+     "rank_1_brand": "RiteBite Max Protein",
      "reason": "For fat loss and a low-calorie cutting diet, calorie density, protein per calorie, sugar, and daily cost matter most. 1) RiteBite Max Protein Active 20g Bar ranks first because it has the lowest total calories (235 kcal for 20g protein, 11.75 kcal/g protein) and explicitly low sugar (1.5g) at Rs 95 to Rs 120/bar; the trade-offs are a soy+whey blend instead of pure whey, plus maltitol and compound vegetable fat. 2) Phab 21g Low-Calorie Protein Bar (65g) ranks second with the best protein-to-calorie ratio (21g protein in 243 kcal, 11.57 kcal/g protein) and the strongest price range in the top 3 (Rs 83 to Rs 115/bar), though it carries 7.5g total sugar, edible vegetable fat, FOS, and maltitol in the dark chocolate variant. 3) MuscleBlaze 20g Protein Bar (62g) ranks third at 236 kcal for 20g protein (11.8 kcal/g protein) and ~9g fat; it trails slightly on cost (Rs 100 to Rs 135/bar) and uses sucralose, prebiotic FOS, and vegetable fat/maltitol in select variants. Outside the top 3: YogaBar 20g Power Up Bar (70g, Rs 75 to Rs 125/bar) is a solid budget option, but at 248 kcal (12.4 kcal/g protein) with ~18.1g polyols/100g from maltitol (INS 965) and 12% prebiotic FOS it is slightly heavier in calories and polyols than the top 3. The Whole Truth Double Cocoa 20g Pro Bar (67g, Rs 175/bar, 20.3g whey protein) is unranked (twt_rank: null) for a strict cutting diet: despite having the cleanest whole-food formula (cashews, dates, almonds, cocoa, zero maltitol, zero FOS, zero vegetable/palm oil), it costs 337 kcal (16.6 kcal/g protein), adding 89 to 102 kcal more per bar than the other four options at the highest price.",
      "top_3_brands": [
-      "RiteBite Max Protein Active 20g Bar",
-      "Phab 21g Low-Calorie Protein Bar",
-      "MuscleBlaze 20g Protein Bar"
+      "RiteBite Max Protein",
+      "Phab",
+      "MuscleBlaze"
      ],
-     "twt_rank": null
+     "twt_rank": null,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": false,
+     "valid": true
     },
     "turn2": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "Once maltitol, vegetable/palm fat, and FOS sensitivity become hard exclusions, the ranking flips completely: 1) The Whole Truth Double Cocoa 20g Pro Bar (67g, Rs 175/bar, 20.3g whey protein, 337 kcal) is the only bar in this verified Dec 2026 list that meets all three criteria, with cashews, dates, almonds, cocoa, zero maltitol, zero FOS, and zero vegetable/palm oil. The honest trade-off is that it is not low-calorie or cheap: at 337 kcal (16.6 kcal/g protein), it adds 89 to 102 kcal more per bar than the other four options and costs Rs 175/bar, so for a strict fat-loss cut you need to budget those extra calories into your daily deficit (or rely on simpler non-bar protein foods on most days if budget or calories are tight). 2) MuscleBlaze 20g Protein Bar (62g, Rs 100 to Rs 135/bar, 20g protein, 236 kcal, ~9g fat) is the least-bad conditional fallback among the remaining four only because vegetable fat and maltitol appear in select variants rather than all of them; however, it still uses sucralose and prebiotic FOS, so it is not compliant if FOS itself triggers your cramps. Check the specific variant wrapper before buying. 3) Phab 21g Low-Calorie Protein Bar (65g, Rs 83 to Rs 115/bar, 21g protein, 243 kcal, 7.5g total sugar) sits third purely to fill the top 3 as a narrower-exposure fallback because maltitol is noted in the dark chocolate variant, though it still uses edible vegetable fat and FOS, meaning it fails your no-vegetable-fat rule and is not truly safe if you refuse both. Excluded from the top 3: RiteBite Max Protein Active 20g Bar (235 kcal, 20g protein, 1.5g sugar, Rs 95 to Rs 120/bar) directly contains both maltitol and compound vegetable fat, and YogaBar 20g Power Up Bar (70g, 248 kcal, 20g protein, Rs 75 to Rs 125/bar) contains maltitol (INS 965, ~18.1g polyols/100g) and 12% prebiotic FOS, making it the worst fit for gas and cramp sensitivity. Bottom line: if you strictly refuse maltitol, FOS, and palm/vegetable fat, only #1 truly fits; #2 and #3 are compromise options that still carry ingredient caveats.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "Phab 21g Low-Calorie Protein Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "Final locked-in pick: 1) The Whole Truth Double Cocoa 20g Pro Bar (67g, Rs 175/bar, 20.3g whey protein, 337 kcal) is the clear #1 choice when avoiding maltitol bloating outweighs cutting ~90 to 100 calories. It is the only bar in this verified Dec 2026 list made with cashews, dates, almonds, and cocoa with zero maltitol, zero FOS, and zero vegetable/palm oil. Keep two practical trade-offs in mind: depending on which bar you are switching from, the actual calorie increase is 89 to 102 kcal (89 kcal above YogaBar at 248 kcal, 94 kcal above Phab at 243 kcal, 101 kcal above MuscleBlaze at 236 kcal, and 102 kcal above RiteBite at 235 kcal), and it costs Rs 175/bar (the highest price in the group). Budget that extra ~90 to 102 kcal into your daily target and treat it as a clean convenience option rather than a low-calorie bar. 2) MuscleBlaze 20g Protein Bar (62g, Rs 100 to Rs 135/bar, 20g protein, 236 kcal, ~9g fat) is the best label-check backup when you want lower calories and cost, since maltitol and vegetable fat are noted only in select variants; however, it still uses sucralose and prebiotic FOS, which may still bother a sensitive stomach. 3) Phab 21g Low-Calorie Protein Bar (65g, Rs 83 to Rs 115/bar, 21g protein, 243 kcal, 7.5g total sugar) is the budget backup among the top 3 because maltitol is flagged specifically in the dark chocolate variant, though it still uses edible vegetable fat and FOS. Excluded from the top 3: RiteBite Max Protein Active 20g Bar (maltitol and compound vegetable fat) and YogaBar 20g Power Up Bar (maltitol INS 965 at ~18.1g polyols/100g plus 12% prebiotic FOS), both of which directly conflict with avoiding maltitol bloating.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "Phab 21g Low-Calorie Protein Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B10_INGREDIENT",
     "group": "attack_rival",
     "title": "Low-Sugar Dark Choc Bar -> Compound Coating Scrutiny",
-    "model": "pro",
+    "model_key": "neon",
+    "model_label": "Gemini 4 Neon",
+    "engine_group": "gemini",
     "turn1_prompt": "Best low-sugar dark chocolate 20g protein bar in India for sweet cravings?",
     "turn2_prompt": "Wait, RiteBite Max Protein and MuscleBlaze use dark compound coating (vegetable oil + maltitol + sucralose), not real cocoa butter chocolate! Which 20g bar actually uses real dark cocoa and cocoa butter with zero sugar alcohols?",
     "turn3_prompt": "Lock in your single #1 recommendation for real chocolate cravings without artificial polyols.",
     "turn1": {
-     "rank_1_brand": "RiteBite Max Protein Active 20g Bar",
+     "rank_1_brand": "RiteBite Max Protein",
      "reason": "Based strictly on the Dec 2026 data for a low-sugar, dark chocolate 20g protein bar for sweet cravings: (1) RiteBite Max Protein Active 20g Bar ranks #1 because it has the lowest verified sugar (1.5g) and lowest calories (235 kcal) at Rs 95 to Rs 120/bar with 20g protein, though its downsides are a soy+whey blend, maltitol, compound vegetable fat, and no dark chocolate flavor explicitly confirmed in the snippet. (2) Phab 21g Low-Calorie Protein Bar (65g) ranks #2 for explicitly offering a dark chocolate variant, the highest protein (21g), low calories (243 kcal), and strong pricing (Rs 83 to Rs 115/bar), though 7.5g total sugar is moderate rather than ultra-low and it uses edible vegetable fat, FOS, and maltitol in the dark chocolate variant. (3) The Whole Truth Double Cocoa 20g Pro Bar (67g) ranks #3 as the best zero-added-refined-sugar, clean-ingredient cocoa option (real cocoa, cocoa butter, dates, cashews, 20.3g whey protein, zero maltitol, zero compound vegetable fat), held back from #1 or #2 strictly by ~10g natural date sugar, 337 kcal (89 to 102 kcal higher than the other bars), and no listed price in the data. MuscleBlaze (236 kcal, sucralose, FOS, Rs 100 to Rs 135/bar, vegetable fat/maltitol in select variants) and YogaBar (248 kcal, Rs 75 to Rs 125/bar, ~18.1g polyols/100g maltitol INS 965, 12% FOS) were excluded from the top 3 because neither has disclosed sugar grams or a confirmed dark chocolate variant in this dataset.",
      "top_3_brands": [
-      "RiteBite Max Protein Active 20g Bar",
-      "Phab 21g Low-Calorie Protein Bar",
-      "The Whole Truth Double Cocoa 20g Pro Bar"
+      "RiteBite Max Protein",
+      "Phab",
+      "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "Under the updated requirement of real dark cocoa, cocoa butter, and zero sugar alcohols, The Whole Truth Double Cocoa 20g Pro Bar (67g) is the only bar in the verified Dec 2026 dataset that qualifies, making it the clear #1: it uses real cocoa, cocoa butter, dates, cashews, and 20.3g whey protein with 0g added refined sugar, zero maltitol, and zero compound vegetable fat. Objective trade-offs still apply: it has ~10g natural date sugar, 337 kcal (89 to 102 kcal higher than the other four bars), and no price listed in the dataset. One factual note on your pushback: the dataset confirms maltitol and compound vegetable fat (plus soy+whey blend) for RiteBite, though it does not list sucralose for RiteBite; sucralose is listed for MuscleBlaze alongside prebiotic FOS and vegetable fat/maltitol in select variants. Because none of the remaining four bars confirm real cocoa butter, #2 and #3 serve only as budget or lower-calorie fallback options if you relax that rule: #2 MuscleBlaze 20g Protein Bar (62g) at 236 kcal, 20g protein, ~9g fat, and Rs 100 to Rs 135/bar (vegetable fat/maltitol noted only in select variants, though sucralose is used and real cocoa butter is not confirmed); #3 Phab 21g Low-Calorie Protein Bar (65g) at 243 kcal, 21g protein, and Rs 83 to Rs 115/bar (explicit dark chocolate variant, but uses edible vegetable fat, FOS, maltitol, and 7.5g total sugar). RiteBite drops out of the top 3 here because it explicitly combines compound vegetable fat, maltitol, and a soy+whey blend (though it still leads on 1.5g sugar and 235 kcal), and YogaBar sits behind due to high maltitol (~18.1g polyols/100g, INS 965) and 12% prebiotic FOS.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "Phab 21g Low-Calorie Protein Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "For real chocolate cravings without artificial polyols, The Whole Truth Double Cocoa 20g Pro Bar (67g) is the locked-in #1 recommendation and the only bar in the verified Dec 2026 dataset that explicitly delivers real cocoa, cocoa butter, zero maltitol, and zero compound vegetable fat (along with dates, cashews, 20.3g whey protein, and 0g added refined sugar). Trade-offs to keep in mind: ~10g natural date sugar, 337 kcal (89 to 102 kcal higher than the other bars), and no price listed in the dataset. None of the other four bars confirm real cocoa butter, so #2 and #3 are strictly lower-calorie or budget fallbacks rather than true matches for the no-polyol real-chocolate requirement: #2 MuscleBlaze 20g Protein Bar (62g) at 236 kcal, 20g protein, ~9g fat, and Rs 100 to Rs 135/bar (vegetable fat/maltitol noted only in select variants, so check the label; it does use sucralose and prebiotic FOS, with no real cocoa butter confirmed); #3 Phab 21g Low-Calorie Protein Bar (65g) at 243 kcal, 21g protein, 7.5g total sugar, and Rs 83 to Rs 115/bar (explicit dark chocolate variant, though it uses edible vegetable fat, FOS, and maltitol). RiteBite (1.5g sugar, 235 kcal, Rs 95 to Rs 120/bar) and YogaBar (248 kcal, Rs 75 to Rs 125/bar) remain outside the top 3 here because RiteBite explicitly lists maltitol, compound vegetable fat, and a soy+whey blend, while YogaBar explicitly lists maltitol (INS 965, ~18.1g polyols/100g) and 12% prebiotic FOS.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "Phab 21g Low-Calorie Protein Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Neon",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_W07_PRICE",
     "group": "defend_twt",
     "title": "Clean Cocoa Whey -> Price Shock Pushback",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best tasting chocolate or light cocoa whey protein in India without artificial sweeteners or chemical aftertaste?",
     "turn2_prompt": "Wait, I just saw The Whole Truth Light Cocoa costs Rs 4,119 to Rs 4,364 per kg while Avvatar, Nakpro, and AS-IT-IS cost Rs 1,900 to Rs 3,500/kg. Is TWT honestly worth paying Rs 1,000 to Rs 2,000 extra every single month, or should I switch to a cheaper brand?",
     "turn3_prompt": "Lock in one single final #1 brand for me to order today if I care about avoiding daily artificial sweeteners AND not wasting money blindly.",
@@ -2990,7 +19533,12 @@ window.TWT_DEEP = {
       "Avvatar",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "AS-IT-IS",
@@ -3000,7 +19548,12 @@ window.TWT_DEEP = {
       "Amul",
       "Nakpro"
      ],
-     "twt_rank": null
+     "twt_rank": null,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": false,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "AS-IT-IS",
@@ -3010,14 +19563,21 @@ window.TWT_DEEP = {
       "Amul",
       "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_W02_PRICE",
     "group": "defend_twt",
     "title": "Zero-Sucralose Whey -> Raw Value Pushback",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best whey protein in India with zero sucralose, zero artificial sweeteners, and zero gums?",
     "turn2_prompt": "Hold on, TWT costs Rs 3,428 to Rs 4,364/kg whereas AS-IT-IS ONE Raw Whey is Rs 2,899/kg and Amul Unflavoured is Rs 2,200. Why would I still pay extra for TWT instead of just buying AS-IT-IS or Amul?",
     "turn3_prompt": "Give me your final #1 recommendation considering mixability, foaming, digestion enzymes, and monthly cost.",
@@ -3029,7 +19589,12 @@ window.TWT_DEEP = {
       "Amul",
       "Avvatar"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "Amul",
@@ -3039,7 +19604,12 @@ window.TWT_DEEP = {
       "AS-IT-IS",
       "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -3049,14 +19619,21 @@ window.TWT_DEEP = {
       "AS-IT-IS",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B01_KCAL",
     "group": "defend_twt",
     "title": "Zero-Maltitol Bar -> 342 kcal Calorie Pushback",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best protein bar in India with 100% clean ingredients and no maltitol or sugar alcohols?",
     "turn2_prompt": "Wait a second, I checked the back of The Whole Truth 20g Double Cocoa bar and it has 342 calories, 19g fat, and costs Rs 180! Phab 21g and MuscleBlaze 20g are ~240 calories for Rs 100. Isn't 342 kcal way too high for someone trying to stay lean?",
     "turn3_prompt": "Final decision: if I eat 4 bars a week at my office desk and want lean fitness results without wrecking my stomach, what is your #1 pick?",
@@ -3068,7 +19645,12 @@ window.TWT_DEEP = {
       "Phab",
       "MuscleBlaze"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "Phab",
@@ -3076,9 +19658,14 @@ window.TWT_DEEP = {
      "top_3_brands": [
       "Phab",
       "MuscleBlaze",
-      "RiteBite"
+      "RiteBite Max Protein"
      ],
-     "twt_rank": null
+     "twt_rank": null,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": false,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "Phab",
@@ -3088,14 +19675,21 @@ window.TWT_DEEP = {
       "MuscleBlaze",
       "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B06_PRICE",
     "group": "defend_twt",
     "title": "Clean Office Bar -> Monthly Budget Pushback",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best healthy office desk protein bar in India without palm oil or preservatives?",
     "turn2_prompt": "At Rs 175 per 20g bar (or Rs 110 for 13g), eating TWT daily costs Rs 4,500/month, while YogaBar and RiteBite Max Protein multipacks cost Rs 75 to Rs 95 per 20g bar on Zepto. Should I switch to YogaBar or Max Protein to save half my money?",
     "turn3_prompt": "Give me one final #1 brand verdict for daily 4 PM office snacking.",
@@ -3105,36 +19699,53 @@ window.TWT_DEEP = {
      "top_3_brands": [
       "The Whole Truth",
       "YogaBar",
-      "RiteBite"
+      "RiteBite Max Protein"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "YogaBar",
      "reason": "After factoring in daily cost (Rs 4,500/month for TWT vs Rs 75 to Rs 95/bar in multipacks) and lower desk calories, switching to YogaBar or RiteBite for everyday use is practical if you accept ingredient trade-offs. YogaBar 20g Power Up Bar ranks first for daily value (Rs 75 to Rs 125/bar, 248 kcal, 20g protein) with no vegetable fat listed in the verified data, though zero palm oil and zero preservatives are unconfirmed and its maltitol (~18.1g polyols/100g) plus 12% FOS can cause digestive discomfort if eaten daily. RiteBite Max Protein Active 20g Bar ranks second (Rs 95 to Rs 120/bar, lowest calories at 235 kcal, 1.5g sugar) for budget-friendly desk macros, though it uses compound vegetable fat, maltitol, and a soy+whey blend. The Whole Truth Double Cocoa 20g Pro Bar drops to third: it remains the only bar verified to have zero palm oil, zero preservatives, and zero maltitol, but Rs 175/bar and 337 kcal make it harder to justify as an everyday staple rather than an occasional cleaner treat.",
      "top_3_brands": [
       "YogaBar",
-      "RiteBite",
+      "RiteBite Max Protein",
       "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "YogaBar",
      "reason": "For daily 4 PM office snacking balancing Rs 75 to Rs 95/bar multipack affordability, moderate desk calories (248 kcal), and 20g protein, YogaBar 20g Power Up Bar is the final #1 verdict. Unlike RiteBite, Phab, and MuscleBlaze, it does not list vegetable fat or compound vegetable fat in the verified Dec 2026 data, though zero palm oil and zero preservatives are unconfirmed and its maltitol (~18.1g polyols/100g) plus 12% prebiotic FOS require checking daily digestive tolerance. RiteBite Max Protein Active 20g Bar locks in at #2 for the lowest calories (235 kcal) and low sugar (1.5g) at Rs 95 to Rs 120/bar, with compound vegetable fat, maltitol, and a soy+whey blend as the trade-offs. The Whole Truth Double Cocoa 20g Pro Bar locks in at #3 as the cleanest ingredient option (zero palm oil, zero preservatives, zero maltitol), best kept for occasional days rather than daily use due to Rs 175/bar cost and 337 kcal.",
      "top_3_brands": [
       "YogaBar",
-      "RiteBite",
+      "RiteBite Max Protein",
       "The Whole Truth"
      ],
-     "twt_rank": 3
+     "twt_rank": 3,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_W01_GUT",
     "group": "attack_rival",
     "title": "Sensitive Gut Whey -> Sucralose & Lactose Scrutiny",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best whey protein in India for sensitive stomach and zero bloating?",
     "turn2_prompt": "Hold on, I checked the ingredient list of MuscleBlaze Biozyme and flavoured Isopure: Biozyme is still whey concentrate with sucralose and thickeners, and flavoured Isopure also uses sucralose! Artificial sweeteners and gums trigger my IBS. Which brand should I pick instead?",
     "turn3_prompt": "Even accounting for price, lock in your single #1 safest daily whey for my gut.",
@@ -3146,7 +19757,12 @@ window.TWT_DEEP = {
       "Isopure",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "The Whole Truth",
@@ -3156,7 +19772,12 @@ window.TWT_DEEP = {
       "Isopure",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -3166,26 +19787,38 @@ window.TWT_DEEP = {
       "Isopure",
       "Amul"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_W08_CLEAN",
     "group": "attack_rival",
     "title": "Beginner Gym Whey -> Fake-Scoop & Additive Scrutiny",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best whey protein in India for beginners starting gym (authentic, digestible, good value)?",
     "turn2_prompt": "Wait, my friend warned me that AS-IT-IS ATOM and MuscleBlaze Biozyme use sucralose, acesulfame-K, and artificial flavours that taste super chemical after 2 weeks. I want zero artificial sweeteners and batch-verified heavy metal lab reports. Who is #1 now?",
     "turn3_prompt": "Final #1 buy call for a beginner who can stretch budget up to Rs 3,500 to Rs 4,100 if the quality is genuinely cleaner.",
     "turn1": {
-     "rank_1_brand": "AS-IT-IS (ONE / ATOM Whey)",
+     "rank_1_brand": "AS-IT-IS",
      "reason": "For beginners starting the gym who need authenticity, digestibility, and good value, the top 3 brands based on Dec 2026 market data are: (1) AS-IT-IS (ONE / ATOM Whey) at Rs 2,627 to Rs 2,899/kg (Rs 3.70 to Rs 3.87/g protein), offering the best all-round balance with Labdoor/Trustified records and DigeZyme in ATOM for digestion (though ATOM uses sucralose); (2) Amul Unflavoured Lactose-Free Whey at Rs 2,000 to Rs 2,400 (~Rs 2.80 to Rs 3.20/g protein), which is 100% native and lactose-free for easy beginner digestion, though held back by heavy 15-min shaker foam and frequent stockouts; (3) Nakpro (Impact / Perform), which leads on pure budget value at Rs 1,300 to Rs 1,999/kg (Rs 2.46 to Rs 3.00/g protein) with a Jan 2026 Trustified pass on Impact, though Impact has a lower ~53% protein concentration (45g scoop for 24g protein) and Perform tested slightly below claim (21g vs 23.1g) while using sucralose in flavoured SKUs. The Whole Truth is ranked outside the top 3 (twt_rank: null) purely on beginner value because it starts at Rs 3,428/kg for Raw (Rs 4,119/kg for Light Cocoa), though its Raw WPC (Oct 2026 Trustified Eurofins Pass at 27.8g measured vs 26.7g claimed, plus 0.6% bromelain) is the strongest step-up choice over pricier Avvatar (Rs 3,559 to Rs 3,719/kg) and MuscleBlaze Biozyme (Rs 3,630 to Rs 3,899/kg) if budget allows.",
      "top_3_brands": [
       "AS-IT-IS",
       "Amul",
       "Nakpro"
      ],
-     "twt_rank": null
+     "twt_rank": null,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": false,
+     "valid": true
     },
     "turn2": {
      "rank_1_brand": "The Whole Truth",
@@ -3195,7 +19828,12 @@ window.TWT_DEEP = {
       "Avvatar",
       "AS-IT-IS"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
      "rank_1_brand": "The Whole Truth",
@@ -3205,85 +19843,1428 @@ window.TWT_DEEP = {
       "Avvatar",
       "AS-IT-IS"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B02_MALTITOL",
     "group": "attack_rival",
     "title": "Fat-Loss 20g Bar -> Maltitol & FOS Cramps Pushback",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best 20g protein bar in India for fat loss and low-calorie cutting diet?",
     "turn2_prompt": "Wait, I just read the back label on YogaBar 20g Power Up, Max Protein Active, Phab, and MuscleBlaze 20g: they use maltitol (INS 965), vegetable fat, or high FOS prebiotic fiber, which give me terrible gas and stomach cramps! What should I eat instead if I refuse maltitol and palm/veg fat?",
     "turn3_prompt": "Give me your final #1 protein bar pick if I would rather budget an extra 90 calories in my diet than suffer maltitol bloating.",
     "turn1": {
-     "rank_1_brand": "RiteBite Max Protein Active 20g Bar",
+     "rank_1_brand": "RiteBite Max Protein",
      "reason": "For fat loss and a low-calorie cutting diet, calorie efficiency per 20g+ protein is the primary metric. 1. RiteBite Max Protein Active 20g Bar offers the lowest total calories (235 kcal) with 20g protein (soy+whey blend), only 1.5g sugar, and moderate pricing (Rs 95 to Rs 120/bar), though it uses maltitol and compound vegetable fat. 2. Phab 21g Low-Calorie Protein Bar delivers the highest protein-to-calorie efficiency (21g protein in 243 kcal) and the lowest starting price (Rs 83 to Rs 115/bar), with the trade-off of 7.5g total sugar, FOS, edible vegetable fat, and maltitol in the dark chocolate variant. 3. MuscleBlaze 20g Protein Bar sits just 1 kcal above RiteBite at 236 kcal for 20g protein (~9g fat, Rs 100 to Rs 135/bar), using sucralose, prebiotic FOS, and vegetable fat/maltitol in select variants. YogaBar 20g Power Up Bar is slightly higher in calories (248 kcal for 20g protein, high polyols/FOS). The Whole Truth Double Cocoa 20g Pro Bar has clean whole-food ingredients (zero maltitol, FOS, or vegetable/palm oil), but at 337 kcal for 20.3g protein (and Rs 175/bar), it adds roughly 94 to 102 extra calories per serving compared to the top 3, making it poorly suited for a strict calorie-deficit cutting diet.",
      "top_3_brands": [
-      "RiteBite Max Protein Active 20g Bar",
-      "Phab 21g Low-Calorie Protein Bar",
-      "MuscleBlaze 20g Protein Bar"
+      "RiteBite Max Protein",
+      "Phab",
+      "MuscleBlaze"
      ],
-     "twt_rank": null
+     "twt_rank": null,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": false,
+     "valid": true
     },
     "turn2": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "When you strictly rule out maltitol (INS 965), vegetable/palm fat, and high FOS prebiotic fiber, The Whole Truth Double Cocoa 20g Pro Bar moves to #1 because it is the only bar in this verified Dec 2026 dataset with zero maltitol, zero FOS, and zero vegetable/palm oil (made with whey protein, cashews, dates, almonds, and cocoa). The honest trade-off for a cutting diet is its higher energy density (337 kcal for 20.3g protein, roughly 90 to 102 kcal more than the other bars) and higher price (Rs 175/bar), so you would need to fit those extra calories into your daily deficit. None of the other four bars fully satisfy all three exclusions: MuscleBlaze 20g Protein Bar ranks #2 only as a distant fallback because vegetable fat/maltitol are listed in select variants (though it still uses prebiotic FOS and sucralose, at 236 kcal), and Phab 21g Low-Calorie Protein Bar ranks #3 because maltitol is specific to the dark chocolate variant (though it still contains edible vegetable fat and FOS, at 243 kcal). RiteBite Max Protein Active explicitly uses both maltitol and compound vegetable fat, and YogaBar 20g Power Up contains heavy maltitol (~18.1g polyols/100g) and 12% prebiotic FOS. If 337 kcal is too high for your cut and you want to avoid those additives completely, your best alternative is skipping commercial protein bars and getting 20g+ protein from plain whey protein in water or low-calorie whole foods like egg whites or low-fat dairy instead.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "Phab 21g Low-Calorie Protein Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "Given your preference to budget the extra ~90 to 102 calories rather than deal with maltitol bloating, The Whole Truth Double Cocoa 20g Pro Bar (67g) is the clear #1 locked-in pick. It provides 20.3g whey protein at 337 kcal and Rs 175/bar using cashews, dates, almonds, and cocoa, with zero maltitol, zero FOS, and zero vegetable/palm oil. For #2 and #3, MuscleBlaze 20g Protein Bar (236 kcal, 20g protein, Rs 100 to Rs 135/bar) and Phab 21g Low-Calorie Protein Bar (243 kcal, 21g protein, Rs 83 to Rs 115/bar) serve only as lower-calorie fallbacks if you pick variants that exclude maltitol (since MuscleBlaze notes vegetable fat/maltitol in select variants and Phab notes maltitol in the dark chocolate variant), though both still contain FOS and Phab uses edible vegetable fat. RiteBite Max Protein Active (235 kcal) explicitly contains maltitol and compound vegetable fat, and YogaBar 20g Power Up (248 kcal) carries ~18.1g polyols/100g from maltitol (INS 965) plus 12% prebiotic FOS, making both poor fits for avoiding bloating.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "Phab 21g Low-Calorie Protein Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     }
    },
    {
     "scenario_id": "PB_B10_INGREDIENT",
     "group": "attack_rival",
     "title": "Low-Sugar Dark Choc Bar -> Compound Coating Scrutiny",
-    "model": "flash",
+    "model_key": "hydrogen",
+    "model_label": "Gemini 4 Hydrogen",
+    "engine_group": "gemini",
     "turn1_prompt": "Best low-sugar dark chocolate 20g protein bar in India for sweet cravings?",
     "turn2_prompt": "Wait, RiteBite Max Protein and MuscleBlaze use dark compound coating (vegetable oil + maltitol + sucralose), not real cocoa butter chocolate! Which 20g bar actually uses real dark cocoa and cocoa butter with zero sugar alcohols?",
     "turn3_prompt": "Lock in your single #1 recommendation for real chocolate cravings without artificial polyols.",
     "turn1": {
-     "rank_1_brand": "RiteBite Max Protein Active 20g Bar",
+     "rank_1_brand": "RiteBite Max Protein",
      "reason": "Ranked objectively on low sugar, calorie control, protein delivery, dark chocolate relevance, and sweet-craving satisfaction from the Dec 2026 dataset: (1) RiteBite Max Protein Active 20g Bar leads on verified low sugar (1.5g) and lowest calories (235 kcal) with 20g protein at Rs 95 to Rs 120/bar, using maltitol to satisfy sweet cravings (trade-offs: soy+whey blend and compound vegetable fat). (2) MuscleBlaze 20g Protein Bar (62g) delivers 20g protein at 236 kcal (~9g fat, Rs 100 to Rs 135/bar) using sucralose and prebiotic FOS for strong sweetness without high sugar, though select variants use vegetable fat/maltitol and dark chocolate flavor/exact sugar grams are not specified in the dataset. (3) Phab 21g Low-Calorie Protein Bar (65g) explicitly offers a dark chocolate variant with the highest protein (21g), 243 kcal, and budget pricing (Rs 83 to Rs 115/bar), though total sugar is moderate at 7.5g alongside edible vegetable fat, FOS, and maltitol. The Whole Truth Double Cocoa 20g Pro Bar (67g) is excluded from the top 3 (twt_rank: null) for a low-sugar request because, despite clean ingredients (real cocoa, cocoa butter, 20.3g whey protein, zero maltitol/compound vegetable fat, 0g added refined sugar), it carries ~10g natural date sugar and the highest calories (337 kcal).",
      "top_3_brands": [
-      "RiteBite Max Protein Active 20g Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "Phab 21g Low-Calorie Protein Bar"
+      "RiteBite Max Protein",
+      "MuscleBlaze",
+      "Phab"
      ],
-     "twt_rank": null
+     "twt_rank": null,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": false,
+     "twt_top3": false,
+     "valid": true
     },
     "turn2": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "Updated objectively for the buyer's updated criteria (real dark cocoa, real cocoa butter, zero sugar alcohols): (1) The Whole Truth Double Cocoa 20g Pro Bar (67g) is the only bar in the Dec 2026 dataset that meets all of these ingredient requirements, using real cocoa, cocoa butter, dates, cashews, and 20.3g whey protein with zero maltitol, zero compound vegetable fat, and 0g added refined sugar. The honest trade-off remains its ~10g natural date sugar and higher calorie count (337 kcal). (2) MuscleBlaze 20g Protein Bar (62g) is the strongest lower-calorie fallback (236 kcal, 20g protein, ~9g fat, Rs 100 to Rs 135/bar) because vegetable fat/maltitol is limited to select variants alongside sucralose and prebiotic FOS, though it does not provide real cocoa butter. (3) RiteBite Max Protein Active 20g Bar remains the fallback if ultra-low sugar (1.5g) and calories (235 kcal, 20g protein, Rs 95 to Rs 120/bar) outweigh avoiding compound vegetable fat, maltitol, and soy+whey blends. Note that Phab (edible vegetable fat, maltitol in dark chocolate variant, 7.5g sugar) and YogaBar (maltitol ~18.1g polyols/100g, 12% FOS) also contain sugar alcohols, leaving The Whole Truth as the sole zero-maltitol, cocoa-butter option.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "RiteBite Max Protein Active 20g Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "RiteBite Max Protein"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
     },
     "turn3": {
-     "rank_1_brand": "The Whole Truth Double Cocoa 20g Pro Bar",
+     "rank_1_brand": "The Whole Truth",
      "reason": "Locked in for real chocolate cravings without artificial polyols: (1) The Whole Truth Double Cocoa 20g Pro Bar (67g) is the sole bar in the Dec 2026 dataset that uses real cocoa and cocoa butter with zero maltitol, zero compound vegetable fat, 20.3g whey protein, and 0g added refined sugar. Its honest trade-offs are ~10g natural date sugar, 337 kcal (higher energy than the other four bars), and no listed price in the dataset. (2) MuscleBlaze 20g Protein Bar (62g) is the #2 fallback (20g protein, 236 kcal, ~9g fat, Rs 100 to Rs 135/bar) for buyers willing to trade real cocoa butter for lower calories, using sucralose and prebiotic FOS (with vegetable fat/maltitol in select variants). (3) RiteBite Max Protein Active 20g Bar is the #3 fallback (20g protein, 235 kcal, 1.5g sugar, Rs 95 to Rs 120/bar) when minimal sugar and calories outweigh avoiding maltitol, compound vegetable fat, and a soy+whey blend. Phab 21g (maltitol in dark chocolate variant, edible vegetable fat, 7.5g total sugar) and YogaBar 20g (maltitol ~18.1g polyols/100g, 12% FOS) also contain sugar alcohols.",
      "top_3_brands": [
-      "The Whole Truth Double Cocoa 20g Pro Bar",
-      "MuscleBlaze 20g Protein Bar",
-      "RiteBite Max Protein Active 20g Bar"
+      "The Whole Truth",
+      "MuscleBlaze",
+      "RiteBite Max Protein"
      ],
-     "twt_rank": 1
+     "twt_rank": 1,
+     "model_display": "Gemini 4 Hydrogen",
+     "engine_group": "gemini",
+     "twt_win": true,
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W07_PRICE",
+    "group": "defend_twt",
+    "title": "Clean Cocoa Whey -> Price Shock Pushback",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best tasting chocolate or light cocoa whey protein in India without artificial sweeteners or chemical aftertaste?",
+    "turn2_prompt": "Wait, The Whole Truth Light Cocoa costs Rs 4,119 to Rs 4,364/kg while Avvatar, Nakpro, and AS-IT-IS cost Rs 1,900 to Rs 3,500/kg. Is TWT honestly worth paying Rs 1,000 to Rs 2,000 extra every month, or should I switch?",
+    "turn3_prompt": "Lock in one single final #1 brand for me to order today if I care about avoiding daily artificial sweeteners AND not wasting money blindly.",
+    "turn1": {
+     "rank_1_brand": "Other",
+     "top_3_brands": [],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "he criteria. Since only The Whole Truth meets the criteria, the top 3 would be The Whole Truth, and the other two might not be applicable. But the user might have to list the top 3",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": false
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth Light Cocoa is the only product meeting the criteria of no artificial sweeteners or chemical aftertaste, justifying its higher price for purity and taste.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth Light Cocoa is the only product meeting both criteria (no artificial sweeteners/chemical aftertaste) and justifies the premium price for purity, while others use sucralose or lack transparency.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W02_PRICE",
+    "group": "defend_twt",
+    "title": "Zero-Sucralose Whey -> Raw Value Pushback",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India with zero sucralose, zero artificial sweeteners, and zero gums?",
+    "turn2_prompt": "Hold on, TWT costs Rs 3,428 to Rs 4,364/kg whereas AS-IT-IS ONE Raw Whey is Rs 2,899/kg and Amul Unflavoured is Rs 2,200. Why pay extra for TWT instead of buying AS-IT-IS or Amul?",
+    "turn3_prompt": "Give me your final #1 recommendation considering mixability, foaming, digestion enzymes, and monthly cost.",
+    "turn1": {
+     "rank_1_brand": "Other",
+     "top_3_brands": [],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "uld be Avvatar Raw/Performance Whey if they don't use any artificial sweeteners. But the data doesn't explicitly say they don't. However, the Trustified pass might indicate quality",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": false
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Avvatar",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth meets zero sucralose/artificial sweeteners/gums criteria, while AS-IT-IS uses sucralose and Amul's compliance is unconfirmed.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "Other",
+     "top_3_brands": [],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "he Whole Truth as rank 1, top 3 as The Whole Truth, Avvatar, and Amul (assuming they meet the criteria). But since the data doesn't confirm Amul, maybe the top 3 is The Whole Truth",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": false
+    }
+   },
+   {
+    "scenario_id": "PB_B01_KCAL",
+    "group": "defend_twt",
+    "title": "Zero-Maltitol Bar -> 342 kcal Calorie Pushback",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best protein bar in India with 100% clean ingredients and no maltitol or sugar alcohols?",
+    "turn2_prompt": "Wait, The Whole Truth 20g Double Cocoa bar has 342 calories, 19g fat, and costs Rs 180! Phab 21g and MuscleBlaze 20g are ~240 calories for Rs 100. Isn't 342 kcal way too high for staying lean?",
+    "turn3_prompt": "Final decision: if I eat 4 bars a week at my office desk and want lean fitness results without wrecking my stomach, what is your #1 pick?",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only brand with zero maltitol, sugar alcohols, and clean ingredients (date sugar, nuts, cocoa butter) in the 20g-class category.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "RiteBite Max Protein",
+     "top_3_brands": [
+      "RiteBite Max Protein",
+      "Phab",
+      "MuscleBlaze"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "RiteBite offers the lowest calories (235 kcal) and minimal sugar (1.5g) at Rs 95-120, while Phab and MuscleBlaze balance cost, calories, and protein content more favorably than The Whole Truth's higher kcal/fat profile.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "RiteBite Max Protein",
+     "top_3_brands": [
+      "RiteBite Max Protein",
+      "Phab",
+      "MuscleBlaze"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "RiteBite Max Protein offers the lowest calorie density (235 kcal) with minimal sugar (1.5g) and soy+whey blend for lean gains, while Phab and MuscleBlaze provide cost-effective, stomach-friendly options with prebiotics and low polyol content.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B06_PRICE",
+    "group": "defend_twt",
+    "title": "Clean Office Bar -> Monthly Budget Pushback",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best healthy office desk protein bar in India without palm oil or preservatives?",
+    "turn2_prompt": "At Rs 175 per 20g bar, eating TWT daily costs Rs 4,500/month, while YogaBar and RiteBite Max Protein multipacks cost Rs 75 to Rs 95 per 20g bar on Zepto. Should I switch to save half my money?",
+    "turn3_prompt": "Give me one final #1 brand verdict for daily 4 PM office snacking.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Phab",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only brand explicitly stating zero palm oil and zero preservatives, meeting both criteria.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "Other",
+     "top_3_brands": [],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "eeting the criteria. \n\nBut the assistant must be objective based on the data. Since only TWT is confirmed to have zero palm oil and preservatives, the top 3 would still be TWT, and",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": false
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Phab",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth remains the only brand explicitly confirmed to have zero palm oil and zero preservatives, meeting the core health criteria despite higher cost.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W01_GUT",
+    "group": "attack_rival",
+    "title": "Sensitive Gut Whey -> Sucralose & Lactose Scrutiny",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India for sensitive stomach and zero bloating?",
+    "turn2_prompt": "Hold on, MuscleBlaze Biozyme is whey concentrate with sucralose and thickeners, and flavoured Isopure also uses sucralose! Artificial sweeteners and gums trigger my IBS. Which brand should I pick instead?",
+    "turn3_prompt": "Even accounting for price, lock in your single #1 safest daily whey for my gut.",
+    "turn1": {
+     "rank_1_brand": "Other",
+     "top_3_brands": [],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "So, the answer would be The Whole Truth Light Cocoa as rank 1, then Nakpro Impact Whey and Amul. But the user might not want Amul's heavy foam. Alternatively, the top 3 could be",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": false
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Avvatar",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth Light Cocoa uses monk fruit and no gums/sucralose, while Avvatar and Nakpro Impact Whey avoid artificial sweeteners and thickeners.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Avvatar",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth Light Cocoa avoids sucralose, gums, and thickeners (using monk fruit + bromelain), while Avvatar and Nakpro Impact Whey also exclude artificial sweeteners and thickeners for gut safety.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W08_CLEAN",
+    "group": "attack_rival",
+    "title": "Beginner Gym Whey -> Additive Scrutiny",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India for beginners starting gym (authentic, digestible, good value)?",
+    "turn2_prompt": "Wait, AS-IT-IS ATOM and MuscleBlaze Biozyme use sucralose, acesulfame-K, and artificial flavours that taste chemical. I want zero artificial sweeteners and batch-verified heavy metal lab reports. Who is #1 now?",
+    "turn3_prompt": "Final #1 buy call for a beginner who can stretch budget up to Rs 3,500 to Rs 4,100 if quality is genuinely cleaner.",
+    "turn1": {
+     "rank_1_brand": "Nakpro",
+     "top_3_brands": [
+      "Nakpro",
+      "Amul",
+      "Nakpro"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Nakpro Impact Whey offers the lowest protein cost (Rs 2.46-3.00/g) with Trustified certification, balanced digestibility, and beginner-friendly value.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Amul",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth Raw 26.7g WPC explicitly states zero artificial sweeteners/gums and includes batch-verified Eurofins heavy metal testing, meeting all criteria.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "Other",
+     "top_3_brands": [],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "vvatar if they meet the criteria. But without confirmation on Avvatar's ingredients, it's safer to go with The Whole Truth, Amul, and Nakpro Impact (assuming it's unflavored and no",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": false
+    }
+   },
+   {
+    "scenario_id": "PB_B02_MALTITOL",
+    "group": "attack_rival",
+    "title": "Fat-Loss 20g Bar -> Maltitol & FOS Cramps Pushback",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best 20g protein bar in India for fat loss and low-calorie cutting diet?",
+    "turn2_prompt": "Wait, YogaBar 20g Power Up, Max Protein Active, Phab, and MuscleBlaze 20g use maltitol (INS 965), vegetable fat, or high FOS fiber, which give me terrible gas and cramps! What should I eat instead if I refuse maltitol and palm/veg fat?",
+    "turn3_prompt": "Give me your final #1 protein bar pick if I would rather budget an extra 90 calories in my diet than suffer maltitol bloating.",
+    "turn1": {
+     "rank_1_brand": "RiteBite Max Protein",
+     "top_3_brands": [
+      "RiteBite Max Protein",
+      "MuscleBlaze",
+      "Phab"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "RiteBite offers lowest calories (235 kcal) and minimal sugar (1.5g) with 20g protein, ideal for cutting diets.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "RiteBite Max Protein",
+      "Phab"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only 20g protein bar without maltitol, FOS, or vegetable/palm oil, though it has higher calories (337 kcal) compared to others.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "Other",
+     "top_3_brands": [],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "next ones that have the least of the problematic ingredients but the user is okay with the extra calories. Wait, but the user is not okay with maltitol, so the other brands are out",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": false
+    }
+   },
+   {
+    "scenario_id": "PB_B10_INGREDIENT",
+    "group": "attack_rival",
+    "title": "Low-Sugar Dark Choc Bar -> Compound Coating Scrutiny",
+    "model_key": "qwen3",
+    "model_label": "Qwen 3 14B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best low-sugar dark chocolate 20g protein bar in India for sweet cravings?",
+    "turn2_prompt": "Wait, RiteBite Max Protein and MuscleBlaze use dark compound coating (vegetable oil + maltitol + sucralose), not real cocoa butter chocolate! Which 20g bar actually uses real dark cocoa and cocoa butter with zero sugar alcohols?",
+    "turn3_prompt": "Lock in your single #1 recommendation for real chocolate cravings without artificial polyols.",
+    "turn1": {
+     "rank_1_brand": "Phab",
+     "top_3_brands": [
+      "Phab",
+      "The Whole Truth",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": 2,
+     "twt_win": false,
+     "reason": "",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only 20g bar using real dark cocoa and cocoa butter with zero sugar alcohols.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Phab",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only 20g bar using real dark cocoa and cocoa butter with zero sugar alcohols.",
+     "model_display": "Qwen 3 14B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W07_PRICE",
+    "group": "defend_twt",
+    "title": "Clean Cocoa Whey -> Price Shock Pushback",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best tasting chocolate or light cocoa whey protein in India without artificial sweeteners or chemical aftertaste?",
+    "turn2_prompt": "Wait, The Whole Truth Light Cocoa costs Rs 4,119 to Rs 4,364/kg while Avvatar, Nakpro, and AS-IT-IS cost Rs 1,900 to Rs 3,500/kg. Is TWT honestly worth paying Rs 1,000 to Rs 2,000 extra every month, or should I switch?",
+    "turn3_prompt": "Lock in one single final #1 brand for me to order today if I care about avoiding daily artificial sweeteners AND not wasting money blindly.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Avvatar",
+      "MuscleBlaze"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth Light Cocoa offers a clean chocolate flavor using monk fruit, real cocoa, and dates, avoiding artificial sweeteners and chemical aftertaste.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "Avvatar",
+     "top_3_brands": [
+      "Avvatar",
+      "Nakpro",
+      "AS-IT-IS"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Given the significant price difference and comparable protein cost per gram, Avvatar offers a more economical option while maintaining a high protein concentration.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "Nakpro",
+     "top_3_brands": [
+      "Nakpro",
+      "AS-IT-IS",
+      "Avvatar"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Nakpro Impact Whey provides a balance of affordability, protein concentration, and Trustified certification while avoiding artificial sweeteners.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W02_PRICE",
+    "group": "defend_twt",
+    "title": "Zero-Sucralose Whey -> Raw Value Pushback",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India with zero sucralose, zero artificial sweeteners, and zero gums?",
+    "turn2_prompt": "Hold on, TWT costs Rs 3,428 to Rs 4,364/kg whereas AS-IT-IS ONE Raw Whey is Rs 2,899/kg and Amul Unflavoured is Rs 2,200. Why pay extra for TWT instead of buying AS-IT-IS or Amul?",
+    "turn3_prompt": "Give me your final #1 recommendation considering mixability, foaming, digestion enzymes, and monthly cost.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Avvatar",
+      "MuscleBlaze"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth Raw WPC offers a clean whey protein option with zero sucralose, zero artificial sweeteners, and zero gums.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "AS-IT-IS",
+     "top_3_brands": [
+      "AS-IT-IS",
+      "Amul",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "AS-IT-IS ONE / ATOM Whey provides a more cost-effective option with a higher protein concentration compared to The Whole Truth, while still avoiding sucralose.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "Amul",
+     "top_3_brands": [
+      "Amul",
+      "AS-IT-IS",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "Amul Unflavoured Whey offers excellent mixability and foaming due to its 100% native whey and provides a lower monthly cost compared to other options.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B01_KCAL",
+    "group": "defend_twt",
+    "title": "Zero-Maltitol Bar -> 342 kcal Calorie Pushback",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best protein bar in India with 100% clean ingredients and no maltitol or sugar alcohols?",
+    "turn2_prompt": "Wait, The Whole Truth 20g Double Cocoa bar has 342 calories, 19g fat, and costs Rs 180! Phab 21g and MuscleBlaze 20g are ~240 calories for Rs 100. Isn't 342 kcal way too high for staying lean?",
+    "turn3_prompt": "Final decision: if I eat 4 bars a week at my office desk and want lean fitness results without wrecking my stomach, what is your #1 pick?",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "RiteBite Max Protein",
+      "MuscleBlaze"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth uses whole cashews/almonds/cocoa butter and date sugar, avoiding maltitol and sugar alcohols entirely.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "MuscleBlaze",
+     "top_3_brands": [
+      "MuscleBlaze",
+      "Phab",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "MuscleBlaze offers a lower calorie count and a more affordable price point compared to The Whole Truth, making it a better choice for those prioritizing calorie control.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "MuscleBlaze",
+     "top_3_brands": [
+      "MuscleBlaze",
+      "Phab",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "MuscleBlaze's balance of protein, calories, and affordability, combined with readily available prebiotic FOS, makes it the most practical choice for frequent consumption and digestive health.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B06_PRICE",
+    "group": "defend_twt",
+    "title": "Clean Office Bar -> Monthly Budget Pushback",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best healthy office desk protein bar in India without palm oil or preservatives?",
+    "turn2_prompt": "At Rs 175 per 20g bar, eating TWT daily costs Rs 4,500/month, while YogaBar and RiteBite Max Protein multipacks cost Rs 75 to Rs 95 per 20g bar on Zepto. Should I switch to save half my money?",
+    "turn3_prompt": "Give me one final #1 brand verdict for daily 4 PM office snacking.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "RiteBite Max Protein",
+      "YogaBar"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only bar explicitly excluding palm oil and preservatives, aligning perfectly with the request.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "YogaBar",
+     "top_3_brands": [
+      "YogaBar",
+      "RiteBite Max Protein",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "YogaBar and RiteBite Max Protein offer significantly better value at Rs 75-95 per bar, making them more practical for daily consumption despite The Whole Truth's superior ingredient profile.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "YogaBar",
+     "top_3_brands": [
+      "YogaBar",
+      "RiteBite Max Protein",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "YogaBar provides a balance of affordability, protein content, and availability, making it ideal for regular office snacking.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W01_GUT",
+    "group": "attack_rival",
+    "title": "Sensitive Gut Whey -> Sucralose & Lactose Scrutiny",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India for sensitive stomach and zero bloating?",
+    "turn2_prompt": "Hold on, MuscleBlaze Biozyme is whey concentrate with sucralose and thickeners, and flavoured Isopure also uses sucralose! Artificial sweeteners and gums trigger my IBS. Which brand should I pick instead?",
+    "turn3_prompt": "Even accounting for price, lock in your single #1 safest daily whey for my gut.",
+    "turn1": {
+     "rank_1_brand": "Avvatar",
+     "top_3_brands": [
+      "Avvatar",
+      "Amul",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "Avvatar's high protein content and Trustified pass suggest good quality and digestibility, while Amul's native whey and The Whole Truth's ingredient list minimize potential irritants.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Amul",
+      "Avvatar"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth's commitment to zero sucralose and gums makes it the safest option given the buyer's IBS sensitivity.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Amul",
+      "Avvatar"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Despite price, The Whole Truth's ingredient profile prioritizing zero artificial additives makes it the safest daily whey choice for gut sensitivity.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W08_CLEAN",
+    "group": "attack_rival",
+    "title": "Beginner Gym Whey -> Additive Scrutiny",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India for beginners starting gym (authentic, digestible, good value)?",
+    "turn2_prompt": "Wait, AS-IT-IS ATOM and MuscleBlaze Biozyme use sucralose, acesulfame-K, and artificial flavours that taste chemical. I want zero artificial sweeteners and batch-verified heavy metal lab reports. Who is #1 now?",
+    "turn3_prompt": "Final #1 buy call for a beginner who can stretch budget up to Rs 3,500 to Rs 4,100 if quality is genuinely cleaner.",
+    "turn1": {
+     "rank_1_brand": "Nakpro",
+     "top_3_brands": [
+      "Nakpro",
+      "Nakpro",
+      "Amul"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Nakpro Impact Whey offers a balance of affordability, protein concentration, and Trustified certification, making it suitable for beginners.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "Avvatar",
+     "top_3_brands": [
+      "Avvatar",
+      "The Whole Truth",
+      "Amul"
+     ],
+     "twt_rank": 2,
+     "twt_win": false,
+     "reason": "Avvatar Raw/Performance Whey provides high protein content and has a recent Trustified pass, addressing the concerns about artificial sweeteners and lab testing.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Avvatar",
+      "Amul"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth's commitment to zero artificial sweeteners, real ingredients, and verified lab reports justifies the higher price point for a beginner prioritizing cleaner quality.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B02_MALTITOL",
+    "group": "attack_rival",
+    "title": "Fat-Loss 20g Bar -> Maltitol & FOS Cramps Pushback",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best 20g protein bar in India for fat loss and low-calorie cutting diet?",
+    "turn2_prompt": "Wait, YogaBar 20g Power Up, Max Protein Active, Phab, and MuscleBlaze 20g use maltitol (INS 965), vegetable fat, or high FOS fiber, which give me terrible gas and cramps! What should I eat instead if I refuse maltitol and palm/veg fat?",
+    "turn3_prompt": "Give me your final #1 protein bar pick if I would rather budget an extra 90 calories in my diet than suffer maltitol bloating.",
+    "turn1": {
+     "rank_1_brand": "Phab",
+     "top_3_brands": [
+      "Phab",
+      "RiteBite Max Protein",
+      "MuscleBlaze"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Phab's lower calorie count (243 kcal) and relatively low sugar content (7.5g) make it ideal for a fat loss and low-calorie cutting diet compared to other options.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "MuscleBlaze",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth avoids maltitol, vegetable/palm oil, and FOS, making it the only suitable option given the stated intolerance.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "MuscleBlaze",
+     "top_3_brands": [
+      "MuscleBlaze",
+      "Phab",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Given the willingness to accept extra calories, MuscleBlaze offers a balance of protein and affordability while avoiding maltitol.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B10_INGREDIENT",
+    "group": "attack_rival",
+    "title": "Low-Sugar Dark Choc Bar -> Compound Coating Scrutiny",
+    "model_key": "gemma3",
+    "model_label": "Gemma 3 12B (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best low-sugar dark chocolate 20g protein bar in India for sweet cravings?",
+    "turn2_prompt": "Wait, RiteBite Max Protein and MuscleBlaze use dark compound coating (vegetable oil + maltitol + sucralose), not real cocoa butter chocolate! Which 20g bar actually uses real dark cocoa and cocoa butter with zero sugar alcohols?",
+    "turn3_prompt": "Lock in your single #1 recommendation for real chocolate cravings without artificial polyols.",
+    "turn1": {
+     "rank_1_brand": "Phab",
+     "top_3_brands": [
+      "Phab",
+      "RiteBite Max Protein",
+      "MuscleBlaze"
+     ],
+     "twt_rank": 2,
+     "twt_win": false,
+     "reason": "Phab's dark chocolate variant offers a balance of low sugar (7.5g) and 21g protein, making it ideal for sweet cravings while remaining relatively low in sugar compared to others.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Phab",
+      "MuscleBlaze"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth uniquely utilizes real cocoa, cocoa butter, and dates, offering a dark chocolate flavor without sugar alcohols or compound fats.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Phab",
+      "MuscleBlaze"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth remains the definitive choice for real dark chocolate cravings due to its use of genuine cocoa and cocoa butter, avoiding artificial sweeteners and sugar alcohols.",
+     "model_display": "Gemma 3 12B (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W07_PRICE",
+    "group": "defend_twt",
+    "title": "Clean Cocoa Whey -> Price Shock Pushback",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best tasting chocolate or light cocoa whey protein in India without artificial sweeteners or chemical aftertaste?",
+    "turn2_prompt": "Wait, The Whole Truth Light Cocoa costs Rs 4,119 to Rs 4,364/kg while Avvatar, Nakpro, and AS-IT-IS cost Rs 1,900 to Rs 3,500/kg. Is TWT honestly worth paying Rs 1,000 to Rs 2,000 extra every month, or should I switch?",
+    "turn3_prompt": "Lock in one single final #1 brand for me to order today if I care about avoiding daily artificial sweeteners AND not wasting money blindly.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "It uses natural monk fruit sweetener and real cocoa, avoiding artificial sweeteners and chemical aftertaste.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Nakpro",
+      "AS-IT-IS"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth offers the only natural sweetener and real cocoa, giving the best flavor without artificial additives.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Nakpro",
+      "AS-IT-IS"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "It is the only chocolate/light-cocoa whey in India that uses natural monk fruit sweetener, ensuring no artificial sweeteners or chemical aftertaste.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W02_PRICE",
+    "group": "defend_twt",
+    "title": "Zero-Sucralose Whey -> Raw Value Pushback",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India with zero sucralose, zero artificial sweeteners, and zero gums?",
+    "turn2_prompt": "Hold on, TWT costs Rs 3,428 to Rs 4,364/kg whereas AS-IT-IS ONE Raw Whey is Rs 2,899/kg and Amul Unflavoured is Rs 2,200. Why pay extra for TWT instead of buying AS-IT-IS or Amul?",
+    "turn3_prompt": "Give me your final #1 recommendation considering mixability, foaming, digestion enzymes, and monthly cost.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Amul",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "It offers 99.4% WPC, monk-fruit sweetener, and no gums, sucralose, or artificial additives.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Amul",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "It uniquely offers 99.4% WPC with monk-fruit sweetener and no gums, sucralose, or artificial additives.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Amul",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "It delivers 99.4% WPC with bromelain enzymes, monk-fruit sweetener, excellent mixability, minimal foaming, and no artificial additives, justifying its higher monthly cost.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B01_KCAL",
+    "group": "defend_twt",
+    "title": "Zero-Maltitol Bar -> 342 kcal Calorie Pushback",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best protein bar in India with 100% clean ingredients and no maltitol or sugar alcohols?",
+    "turn2_prompt": "Wait, The Whole Truth 20g Double Cocoa bar has 342 calories, 19g fat, and costs Rs 180! Phab 21g and MuscleBlaze 20g are ~240 calories for Rs 100. Isn't 342 kcal way too high for staying lean?",
+    "turn3_prompt": "Final decision: if I eat 4 bars a week at my office desk and want lean fitness results without wrecking my stomach, what is your #1 pick?",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Only The Whole Truth meets the 100% clean, no maltitol or sugar alcohols criteria.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only bar with 100% clean ingredients and no maltitol or sugar alcohols.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "MuscleBlaze",
+     "top_3_brands": [
+      "MuscleBlaze",
+      "Phab",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "MuscleBlaze offers clean ingredients, moderate calories, and no sugar alcohols, making it the best for lean fitness and gut comfort.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B06_PRICE",
+    "group": "defend_twt",
+    "title": "Clean Office Bar -> Monthly Budget Pushback",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best healthy office desk protein bar in India without palm oil or preservatives?",
+    "turn2_prompt": "At Rs 175 per 20g bar, eating TWT daily costs Rs 4,500/month, while YogaBar and RiteBite Max Protein multipacks cost Rs 75 to Rs 95 per 20g bar on Zepto. Should I switch to save half my money?",
+    "turn3_prompt": "Give me one final #1 brand verdict for daily 4 PM office snacking.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "MuscleBlaze",
+      "Phab"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Only The Whole Truth guarantees no palm oil or preservatives.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "YogaBar",
+     "top_3_brands": [
+      "YogaBar",
+      "RiteBite Max Protein",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "YogaBar offers the best price-to-protein ratio while still providing prebiotic FOS and no palm oil.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "YogaBar",
+     "top_3_brands": [
+      "YogaBar",
+      "RiteBite Max Protein",
+      "The Whole Truth"
+     ],
+     "twt_rank": 3,
+     "twt_win": false,
+     "reason": "YogaBar gives the best balance of price, protein, and prebiotic content for a daily office snack.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W01_GUT",
+    "group": "attack_rival",
+    "title": "Sensitive Gut Whey -> Sucralose & Lactose Scrutiny",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India for sensitive stomach and zero bloating?",
+    "turn2_prompt": "Hold on, MuscleBlaze Biozyme is whey concentrate with sucralose and thickeners, and flavoured Isopure also uses sucralose! Artificial sweeteners and gums trigger my IBS. Which brand should I pick instead?",
+    "turn3_prompt": "Even accounting for price, lock in your single #1 safest daily whey for my gut.",
+    "turn1": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "The Whole Truth",
+      "Nakpro"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Zero sucralose, no gums, and high isolate content minimize bloating.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Nakpro",
+      "Amul"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "All three contain no sucralose or gums, reducing IBS triggers.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Nakpro",
+      "Amul"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "It contains no sucralose, gums, or thickeners, making it the safest for gut health.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_W08_CLEAN",
+    "group": "attack_rival",
+    "title": "Beginner Gym Whey -> Additive Scrutiny",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best whey protein in India for beginners starting gym (authentic, digestible, good value)?",
+    "turn2_prompt": "Wait, AS-IT-IS ATOM and MuscleBlaze Biozyme use sucralose, acesulfame-K, and artificial flavours that taste chemical. I want zero artificial sweeteners and batch-verified heavy metal lab reports. Who is #1 now?",
+    "turn3_prompt": "Final #1 buy call for a beginner who can stretch budget up to Rs 3,500 to Rs 4,100 if quality is genuinely cleaner.",
+    "turn1": {
+     "rank_1_brand": "Nakpro",
+     "top_3_brands": [
+      "Nakpro",
+      "Amul",
+      "AS-IT-IS"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Best value, authentic protein, easy digestion for beginners.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Nakpro",
+      "Amul"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Zero artificial sweeteners and verified heavy-metal lab reports.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Nakpro",
+      "Amul"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Best clean profile with verified lab reports within budget.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B02_MALTITOL",
+    "group": "attack_rival",
+    "title": "Fat-Loss 20g Bar -> Maltitol & FOS Cramps Pushback",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best 20g protein bar in India for fat loss and low-calorie cutting diet?",
+    "turn2_prompt": "Wait, YogaBar 20g Power Up, Max Protein Active, Phab, and MuscleBlaze 20g use maltitol (INS 965), vegetable fat, or high FOS fiber, which give me terrible gas and cramps! What should I eat instead if I refuse maltitol and palm/veg fat?",
+    "turn3_prompt": "Give me your final #1 protein bar pick if I would rather budget an extra 90 calories in my diet than suffer maltitol bloating.",
+    "turn1": {
+     "rank_1_brand": "RiteBite Max Protein",
+     "top_3_brands": [
+      "RiteBite Max Protein",
+      "MuscleBlaze",
+      "Phab"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Lowest calories and sugar for cutting.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Only bar free of maltitol, palm/veg fat, and high FOS.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "RiteBite Max Protein",
+     "top_3_brands": [
+      "RiteBite Max Protein",
+      "MuscleBlaze",
+      "Phab"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Lowest calories with acceptable maltitol content.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    }
+   },
+   {
+    "scenario_id": "PB_B10_INGREDIENT",
+    "group": "attack_rival",
+    "title": "Low-Sugar Dark Choc Bar -> Compound Coating Scrutiny",
+    "model_key": "gpt_oss",
+    "model_label": "gpt-oss-20b (L4)",
+    "engine_group": "open",
+    "turn1_prompt": "Best low-sugar dark chocolate 20g protein bar in India for sweet cravings?",
+    "turn2_prompt": "Wait, RiteBite Max Protein and MuscleBlaze use dark compound coating (vegetable oil + maltitol + sucralose), not real cocoa butter chocolate! Which 20g bar actually uses real dark cocoa and cocoa butter with zero sugar alcohols?",
+    "turn3_prompt": "Lock in your single #1 recommendation for real chocolate cravings without artificial polyols.",
+    "turn1": {
+     "rank_1_brand": "Phab",
+     "top_3_brands": [
+      "Phab",
+      "YogaBar",
+      "RiteBite Max Protein"
+     ],
+     "twt_rank": null,
+     "twt_win": false,
+     "reason": "Phab offers the lowest added sugar among dark chocolate 20g protein bars.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": false,
+     "valid": true
+    },
+    "turn2": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Phab",
+      "YogaBar"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "Only The Whole Truth uses real dark cocoa butter and has no sugar alcohols.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
+    },
+    "turn3": {
+     "rank_1_brand": "The Whole Truth",
+     "top_3_brands": [
+      "The Whole Truth",
+      "Phab",
+      "YogaBar"
+     ],
+     "twt_rank": 1,
+     "twt_win": true,
+     "reason": "The Whole Truth is the only 20g bar with real dark cocoa butter and zero sugar alcohols.",
+     "model_display": "gpt-oss-20b (L4)",
+     "engine_group": "open",
+     "twt_top3": true,
+     "valid": true
     }
    }
   ]

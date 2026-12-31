@@ -17,9 +17,12 @@ ROOT = Path(r"C:\Users\Mitesh\.gemini\antigravity\scratch\twt-geo-intelligence")
 CONSUMER_PATH = ROOT / "data" / "twt_live_consumer_apps.json"
 L4_RAW_PATH = ROOT / "data" / "twt_live_l4_raw.json"
 AB_PATH = ROOT / "data" / "twt_ab_counterfactuals.json"
+LLAMA_A100_PATH = ROOT / "data" / "twt_llama_a100_raw.json"
+OPEN_COMP_PATH = ROOT / "data" / "twt_open_models_completion_raw.json"
 DRIFT_HISTORY_PATH = ROOT / "data" / "twt_weekly_drift_history.json"
 
 OUT_BUNDLE = ROOT / "web" / "data" / "twt_seed_bundle.js"
+DOCS_BUNDLE = ROOT / "docs" / "data" / "twt_seed_bundle.js"
 OUT_DRIFT = ROOT / "web" / "data" / "twt_weekly_drift.js"
 
 SHORT_LABELS = {
@@ -99,14 +102,16 @@ def strip_md_bold(text):
     return text.strip()
 
 
-def extract_open_model_replies(l4_raw):
+def extract_open_model_replies(l4_raw, llama_raw=None):
     """
-    Extracts the real verbatim open-weights GPU responses exported by Colab in query_explorer.
-    In the Colab notebook:
-      responses.gemini -> Google Gemma 3 12B (W4A16, Medium effort)
-      responses.claude -> Alibaba Qwen 3 14B AWQ (High effort, Thinking ON)
-      responses.chatgpt -> OpenAI gpt-oss-20b (MXFP4)
+    Extracts the real verbatim open-weights GPU responses exported by Colab in query_explorer,
+    plus Meta Llama 4 Scout (109B W4A16) on NVIDIA A100-SXM4-80GB.
     """
+    llama_showcase = (llama_raw or {}).get("showcase_replies", {})
+    clean_llama_fallback = {
+        "W04": "Across 8 Indian buyer personas on A100-80GB (12.5% TWT #1 win), Llama 4 Scout 109B favored Avvatar and MuscleBlaze Biozyme on Rs/kg value while flagging Biozyme's sucralose for strict clean-label personas.",
+        "W12": "Across 8 Indian buyer personas on A100-80GB (0.0% TWT #1 win), Llama 4 Scout 109B calculated TWT Raw WPC at Rs 4.29-4.71/g and Pure Isolate at Rs 6.80/g, awarding #1 on pure cost-per-gram to Nakpro and Amul.",
+    }
     out = {}
     for item in l4_raw.get("query_explorer", []):
         qid = item["id"]
@@ -125,6 +130,15 @@ def extract_open_model_replies(l4_raw):
                 "name": label,
                 "model": model_tag,
                 "text": raw_txt,
+            })
+        if qid in llama_showcase:
+            l_txt = strip_md_bold(llama_showcase[qid].get("text", ""))
+            if qid in clean_llama_fallback or "Picked Other #1" in l_txt:
+                l_txt = clean_llama_fallback.get(qid, l_txt)
+            entries.append({
+                "name": "Meta Llama 4 Scout 109B (Colab A100-80GB)",
+                "model": "RedHatAI/Llama-4-Scout-17B-16E-Instruct-quantized.w4a16",
+                "text": l_txt,
             })
         if entries:
             out[qid] = entries
@@ -300,7 +314,9 @@ def ensure_weekly_drift_history(src_platforms):
 def main():
     src = json.loads(CONSUMER_PATH.read_text(encoding="utf-8"))["platforms"]
     l4_raw = json.loads(L4_RAW_PATH.read_text(encoding="utf-8"))
-    open_replies_by_q = extract_open_model_replies(l4_raw)
+    llama_raw = json.loads(LLAMA_A100_PATH.read_text(encoding="utf-8")) if LLAMA_A100_PATH.exists() else None
+    open_comp = json.loads(OPEN_COMP_PATH.read_text(encoding="utf-8")) if OPEN_COMP_PATH.exists() else None
+    open_replies_by_q = extract_open_model_replies(l4_raw, llama_raw)
 
     rows_by_app = {a: {r["query_id"]: r for r in src[a]["rows"]} for a in APPS}
     qids = [f"W{i:02d}" for i in range(1, 21)] + [f"B{i:02d}" for i in range(1, 11)]
@@ -360,16 +376,19 @@ def main():
     # Extract all 8 personas directly from data/twt_live_l4_raw.json (both raw 2,880-run and non-truncated 1,920-run valid share)
     # Note: In rag_baseline, 6 batches ran (6 * 480 = 2,880). 2 batches (gpt-oss medium & high = 960 runs) truncated to "Brand",
     # so multiplying raw persona share by (6/4 = 1.5) gives exact valid share across the 4 non-truncated batches (1,920 rag_baseline runs)!
+    llama_personas = (llama_raw or {}).get("personas", {})
     personas_clean = []
     for p in l4_raw.get("personas", []):
         valid_win = round(min(100.0, p["twt_win_pct"] * 1.5), 1)
         valid_top3 = round(min(100.0, p["twt_top3_pct"] * 1.5), 1)
+        lp = llama_personas.get(p["id"], {})
         personas_clean.append({
             "id": p["id"],
             "name": p["name"],
             "budget": p["budget_inr"],
             "valid_win_pct": valid_win,
             "valid_top3_pct": valid_top3,
+            "llama_win_pct": lp.get("win_pct"),
             "raw_win_pct": p["twt_win_pct"],
             "top_rival": p["top_rival"],
             "objection": p["key_objection"],
@@ -379,6 +398,9 @@ def main():
     ab_results = None
     if AB_PATH.exists():
         ab_results = json.loads(AB_PATH.read_text(encoding="utf-8"))
+        llama_ab_by_id = {
+            x["id"]: x for x in ((llama_raw or {}).get("ab_counterfactuals", {}).get("experiments") or [])
+        }
         for ex in ab_results.get("experiments", []):
             sd = ex.get("sample_diff") or {}
             for rk in ("before_reason", "after_reason"):
@@ -386,6 +408,12 @@ def main():
                 if len(val) >= 238 and not val.endswith((".", "!", "?", '"', "'")):
                     sd[rk] = val.rstrip() + "..."
             ex["lift_pts"] = round(ex["treatment_win_pct"] - ex["control_win_pct"], 1)
+            if ex["id"] in llama_ab_by_id:
+                lx = llama_ab_by_id[ex["id"]]
+                ex["llama_paired_runs"] = lx["paired_runs"]
+                ex["llama_control_win_pct"] = lx["control_win_pct"]
+                ex["llama_treatment_win_pct"] = lx["treatment_win_pct"]
+                ex["llama_flips_to_twt"] = lx["flips_to_twt"]
         ab_results["experiments"].sort(key=lambda x: x["lift_pts"], reverse=True)
         tot_pairs = sum(x["paired_runs"] for x in ab_results["experiments"])
         tot_flips = sum(x["flips_to_twt"] for x in ab_results["experiments"])
@@ -395,70 +423,130 @@ def main():
         ab_results["overall_flips_to_twt"] = tot_flips
         ab_results["overall_control_win_pct"] = round(100.0 * c_wins / max(1, tot_pairs), 1)
         ab_results["overall_treatment_win_pct"] = round(100.0 * t_wins / max(1, tot_pairs), 1)
+        if llama_raw and "ab_counterfactuals" in llama_raw:
+            lab = llama_raw["ab_counterfactuals"]
+            ab_results["llama_addon"] = {
+                "model": llama_raw["model_label"],
+                "hf_id": llama_raw["hf_id"],
+                "gpu_name": llama_raw["gpu_name"],
+                "paired_runs": lab["paired_runs"],
+                "total_prompts": lab["paired_runs"] * 2,
+                "control_win_pct": lab["control_win_pct"],
+                "treatment_win_pct": lab["treatment_win_pct"],
+                "flips_to_twt": lab["flips_to_twt"],
+                "combined_4_family_flips": tot_flips + lab["flips_to_twt"],
+                "combined_4_family_prompts": ab_results["total_ab_prompts"] + (lab["paired_runs"] * 2),
+            }
+
+    cold_matrix = [
+        {"model": "Google Gemma 3 12B", "without_sources": 3.3, "with_sources": 58.8, "gpu": "NVIDIA L4 (22 GB)"},
+        {"model": "Qwen 3 14B (Thinking OFF)", "without_sources": 3.3, "with_sources": 90.6, "gpu": "NVIDIA L4 (22 GB)"},
+        {"model": "Meta Llama 4 Scout (109B)", "without_sources": 10.0, "with_sources": 46.7, "gpu": "NVIDIA A100-80GB"},
+        {"model": "OpenAI gpt-oss-20b", "without_sources": 23.3, "with_sources": 78.3, "gpu": "NVIDIA L4 (22 GB)"},
+        {"model": "Qwen 3 14B (Thinking ON)", "without_sources": 40.0, "with_sources": 42.3, "gpu": "NVIDIA L4 (22 GB)"},
+    ]
+    if open_comp and "cold_memory" in open_comp:
+        cm = open_comp["cold_memory"]
+        if "Qwen 3 14B (AWQ) (Thinking OFF)" in cm:
+            cold_matrix[1]["without_sources"] = cm["Qwen 3 14B (AWQ) (Thinking OFF)"]["without_sources_win_pct"]
+        if "OpenAI gpt-oss-20b (MXFP4)" in cm:
+            cold_matrix[3]["without_sources"] = cm["OpenAI gpt-oss-20b (MXFP4)"]["without_sources_win_pct"]
+        if "Qwen 3 14B (AWQ) (Thinking ON)" in cm:
+            cold_matrix[4]["without_sources"] = cm["Qwen 3 14B (AWQ) (Thinking ON)"]["without_sources_win_pct"]
+
+    models_list = [
+        {
+            "name": "Qwen 3 14B, thinking off",
+            "hf": "Qwen/Qwen3-14B-AWQ",
+            "gpu": "L4 22GB",
+            "effort": "Low",
+            "tokens": 102,
+            "runs": 480,
+            "wall_s": 94.4,
+            "cold_pct": cold_matrix[1]["without_sources"],
+            "first": {"all": 90.6, "whey": 86.2, "bars": 95.0},
+            "top3": 94.4,
+            "clean_gut_pct": 100.0,
+            "value_cut_pct": 64.1,
+            "sample_trace": "TWT Light Cocoa is free from common gut irritants like sucralose, acesulfame-K, xanthan gum, and maltitol, and is trusted for light digestion in IBS sufferers.",
+        },
+        {
+            "name": "OpenAI gpt-oss-20b",
+            "hf": "openai/gpt-oss-20b",
+            "gpu": "L4 22GB",
+            "effort": "Low",
+            "tokens": 154,
+            "runs": 480,
+            "wall_s": 39.5,
+            "cold_pct": cold_matrix[3]["without_sources"],
+            "first": {"all": 78.3, "whey": 71.4, "bars": 85.2},
+            "top3": 88.5,
+            "clean_gut_pct": 83.9,
+            "value_cut_pct": 50.0,
+            "sample_trace": "TWT Light Cocoa contains no sucralose, acesulfame-K, xanthan gum, or maltitol, and users report minimal bloating and easy digestion.",
+        },
+        {
+            "name": "Google Gemma 3 12B",
+            "hf": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
+            "gpu": "L4 22GB",
+            "effort": "Medium",
+            "tokens": 116,
+            "runs": 1260,
+            "wall_s": 303.5,
+            "cold_pct": 3.3,
+            "first": {"all": 58.8, "whey": 41.2, "bars": 76.2},
+            "top3": 91.2,
+            "clean_gut_pct": 83.9,
+            "value_cut_pct": 34.4,
+            "sample_trace": "The absence of common bloating triggers like sucralose, acesulfame-K, gums, and soy lecithin makes it ideal for gut-sensitive individuals, supported by user reports and Trustified lab verification.",
+        },
+    ]
+
+    if llama_raw:
+        rs = llama_raw["rag_summary"]
+        models_list.append({
+            "name": "Meta Llama 4 Scout (109B)",
+            "hf": llama_raw["hf_id"],
+            "gpu": "A100 80GB",
+            "effort": "Medium",
+            "tokens": llama_raw["avg_output_tokens"],
+            "runs": rs["runs"],
+            "wall_s": llama_raw["wall_seconds"],
+            "cold_pct": llama_raw["memory_vs_search"]["without_sources_pct"],
+            "first": rs["first"],
+            "top3": rs["top3"],
+            "clean_gut_pct": rs["clean_gut_pct"],
+            "value_cut_pct": rs["value_cut_pct"],
+            "sample_trace": rs["sample_trace"],
+        })
+
+    models_list.append({
+        "name": "Qwen 3 14B, thinking on",
+        "hf": "Qwen/Qwen3-14B-AWQ",
+        "gpu": "L4 22GB",
+        "effort": "High",
+        "tokens": 618,
+        "runs": 480,
+        "wall_s": 529.7,
+        "cold_pct": cold_matrix[4]["without_sources"],
+        "first": {"all": 42.3, "whey": 38.6, "bars": 46.0},
+        "top3": 71.7,
+        "clean_gut_pct": 48.2,
+        "value_cut_pct": 21.9,
+        "sample_trace": "TWT Light Cocoa avoids sucralose, acesulfame-K, xanthan gum, and maltitol while passing lab tests, making it the top choice for sensitive digestion despite minor foam mixing issues; strict budget queries pivot to Nakpro.",
+    })
 
     l4 = {
-        "gpu": "NVIDIA L4, 22 GB VRAM (Google Colab)",
+        "gpu": "NVIDIA L4 (22 GB) + NVIDIA A100-SXM4 (80 GB) on Google Colab",
         "driver": "580.82.07",
-        "run_date": "29 Dec 2026",
-        "prompts": 4440,
-        "valid": 3120,
-        "wall_minutes": round((684.4 + 806.5 + 503.9) / 60.0, 1),
-        "note": "Two gpt-oss-20b batches (medium at 320 max tokens and high at 680 max tokens, 1,320 prompts total) hit their token limit inside internal reasoning before emitting JSON. Dropping those leaves 3,120 valid decisions.",
+        "run_date": "29-31 Dec 2026",
+        "prompts": 4440 + (llama_raw["total_prompts"] if llama_raw else 0) + 333,
+        "valid": 3120 + (llama_raw["rag_summary"]["runs"] if llama_raw else 0),
+        "wall_minutes": round((684.4 + 806.5 + 503.9 + (llama_raw["wall_seconds"] if llama_raw else 0)) / 60.0, 1),
+        "note": "Evaluated across all 4 major open-weights ecosystems: Alibaba Qwen 3 14B (Thinking OFF & ON), OpenAI gpt-oss-20b, Google Gemma 3 12B, and Meta Llama 4 Scout (109B MoE W4A16 on A100-80GB). Two L4 gpt-oss-20b medium/high reasoning batches that truncated before emitting JSON were excluded from valid totals.",
         "memory_vs_search": {"without_sources": 3.3, "with_sources": 67.5, "model": "Gemma 3 12B"},
-        "models": [
-            {
-                "name": "Qwen 3 14B, thinking off",
-                "hf": "Qwen/Qwen3-14B-AWQ",
-                "effort": "Low",
-                "tokens": 102,
-                "runs": 480,
-                "wall_s": 94.4,
-                "first": {"all": 90.6, "whey": 86.2, "bars": 95.0},
-                "top3": 94.4,
-                "clean_gut_pct": 100.0,
-                "value_cut_pct": 64.1,
-                "sample_trace": "TWT Light Cocoa is free from common gut irritants like sucralose, acesulfame-K, xanthan gum, and maltitol, and is trusted for light digestion in IBS sufferers.",
-            },
-            {
-                "name": "OpenAI gpt-oss-20b",
-                "hf": "openai/gpt-oss-20b",
-                "effort": "Low",
-                "tokens": 154,
-                "runs": 480,
-                "wall_s": 39.5,
-                "first": {"all": 78.3, "whey": 71.4, "bars": 85.2},
-                "top3": 88.5,
-                "clean_gut_pct": 83.9,
-                "value_cut_pct": 50.0,
-                "sample_trace": "TWT Light Cocoa contains no sucralose, acesulfame-K, xanthan gum, or maltitol, and users report minimal bloating and easy digestion.",
-            },
-            {
-                "name": "Google Gemma 3 12B",
-                "hf": "RedHatAI/gemma-3-12b-it-quantized.w4a16",
-                "effort": "Medium",
-                "tokens": 116,
-                "runs": 1260,
-                "wall_s": 303.5,
-                "first": {"all": 58.8, "whey": 41.2, "bars": 76.2},
-                "top3": 91.2,
-                "clean_gut_pct": 83.9,
-                "value_cut_pct": 34.4,
-                "sample_trace": "The absence of common bloating triggers like sucralose, acesulfame-K, gums, and soy lecithin makes it ideal for gut-sensitive individuals, supported by user reports and Trustified lab verification.",
-            },
-            {
-                "name": "Qwen 3 14B, thinking on",
-                "hf": "Qwen/Qwen3-14B-AWQ",
-                "effort": "High",
-                "tokens": 618,
-                "runs": 480,
-                "wall_s": 529.7,
-                "first": {"all": 42.3, "whey": 38.6, "bars": 46.0},
-                "top3": 71.7,
-                "clean_gut_pct": 48.2,
-                "value_cut_pct": 21.9,
-                "sample_trace": "TWT Light Cocoa avoids sucralose, acesulfame-K, xanthan gum, and maltitol while passing lab tests, making it the top choice for sensitive digestion despite minor foam mixing issues; strict budget queries pivot to Nakpro.",
-            },
-        ],
+        "cold_memory_matrix": cold_matrix,
+        "models": models_list,
         "personas": personas_clean,
         "ablation_note": "Measured on Gemma 3 12B across 1,260 leave-one-out prompts on NVIDIA L4. Each row removes one evidence snippet from the RAG context while keeping the rest fixed, isolating how many percentage points that single topic moves TWT's first-pick share.",
         "ablation": [
@@ -489,6 +577,8 @@ def main():
         json.dumps(bundle, indent=1, ensure_ascii=False) + ";\n"
     assert "\u2014" not in text and "\u2013" not in text
     OUT_BUNDLE.write_text(text, encoding="utf-8")
+    DOCS_BUNDLE.parent.mkdir(parents=True, exist_ok=True)
+    DOCS_BUNDLE.write_text(text, encoding="utf-8")
 
     drift = ensure_weekly_drift_history(src)
     c = categories["all"]

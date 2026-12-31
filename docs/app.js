@@ -117,9 +117,10 @@
     visModelTier: "pro",
     forensicId: "FOR_1_JPEG_LACTOSE",
     tippingMode: "bar",
+    tippingScope: "all",
     tippingIdx: 6,
     pbScenarioId: "PB_W07_PRICE",
-    pbModelTier: "pro",
+    pbModelKey: "neon",
     sandboxId: "W06",
     sandboxTreatment: "",
     sandboxRunning: false,
@@ -632,7 +633,8 @@
 
     const memNoSearch = D.l4.memory_vs_search.without_sources;
     const fastInstinct = D.l4.models[0].first[state.cat];
-    const deepMath = D.l4.models[3].first[state.cat];
+    const highReasonModel = D.l4.models.find((m) => m.effort === "High") || D.l4.models[D.l4.models.length - 1];
+    const deepMath = highReasonModel.first[state.cat];
     const mathDrop = (fastInstinct - deepMath).toFixed(1);
 
     return `
@@ -641,13 +643,13 @@
         <div class="keynote-copy">
           <div class="keynote-pill">
             <span class="live-dot"></span>
-            <span>5,208 AI Shopping Decisions Tested &middot; Auto-Updated Every Monday</span>
+            <span>6,036 AI Shopping Decisions Tested &middot; Auto-Updated Every Monday</span>
           </div>
           <h1 class="keynote-h1">
             Watch AI steer Indian buyers to rivals, <span class="accent-grad">then flip the answer live before you ship a label.</span>
           </h1>
           <p class="keynote-sub">
-            Anyone can ask ChatGPT 30 questions. We went further: after auditing 90 live answers across ChatGPT, Gemini, and Claude, we ran <strong>4,944 controlled simulations</strong> to uncover why AI drops TWT when calculating ₹/gram and calories, and pre-tested 5 exact product changes before TWT spends a rupee.
+            Anyone can ask ChatGPT 30 questions. We went further: after auditing 90 live answers across ChatGPT, Gemini, and Claude, we ran <strong>5,946 controlled simulations</strong> across <strong>Meta Llama 4 Scout (109B)</strong>, <strong>OpenAI gpt-oss-20b</strong>, <strong>Qwen 3</strong>, <strong>Gemma 3</strong>, and <strong>Gemini 4</strong> to uncover why AI drops TWT on ₹/gram and calorie math, and pre-tested 5 fixes before TWT spends a rupee.
           </p>
 
           <div class="scenario-dock-label">1. Tap a Real Indian Buyer Search &middot; 2. Flip the Green Switch on the Phone</div>
@@ -747,24 +749,24 @@
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
               <span class="ios-badge badge-green">3. Tipping Cliffs</span>
-              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">114 Trials</span>
+              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">342 Trials</span>
             </div>
-            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">Cutting ₹600 off 1 kg whey gives 0% extra #1 AI wins</h3>
-            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">Whey hits a flat dead zone from ₹3,428 down to ₹2,300/kg (don't burn margin!), while 20g bars jump from 0% to 100% #1 the instant calories hit 232 kcal.</p>
+            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">16 of 16 win at 232 kcal bars; 1 kg whey discounts burn margin</h3>
+            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">All 6 models (Llama 4 109B, gpt-oss, Gemma 3, Qwen 3 &amp; Gemini 4) confirm a flat dead zone on 1 kg whey down to ₹2,480/kg and a 100% (16/16) sweep at 232 kcal bars.</p>
           </div>
-          <span class="disc-teaser-cta">Scrub the exact ₹ &amp; kcal curves &rsaquo;</span>
+          <span class="disc-teaser-cta">Scrub 6-model ₹ &amp; kcal curves &rsaquo;</span>
         </button>
 
         <button type="button" class="disc-teaser-card" data-open-disc="pushback">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
               <span class="ios-badge badge-indigo">4. Turn-2 Pushback</span>
-              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">48 Turns</span>
+              <span style="font-size:12px;font-weight:700;color:var(--ink-3)">120 Turns</span>
             </div>
-            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">AI folds 87.5% on price pushback; rivals collapse 100% on maltitol</h3>
-            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">When shoppers question TWT's price on Message 2, AI folds from 8/8 to 1/8. When shoppers ask rivals about sucralose or maltitol, rivals flip 8/8 to TWT.</p>
+            <h3 style="font-size:15.2px;font-weight:700;line-height:1.28;margin-bottom:5px">AI drops TWT 100% &rarr; 32% on price pushback; rivals collapse 95% on maltitol</h3>
+            <p style="font-size:12.6px;color:var(--ink-2);line-height:1.42">Tested across 5 models (40 3-turn chats): questioning TWT's price drops it to 6/19 on Turn 2, while questioning rivals' sucralose or maltitol flips 19/20 to TWT.</p>
           </div>
-          <span class="disc-teaser-cta">Replay 3-turn buyer chats &rsaquo;</span>
+          <span class="disc-teaser-cta">Replay 5-model buyer chats &rsaquo;</span>
         </button>
       </div>
 
@@ -1075,10 +1077,11 @@
   }
 
   function renderTippingSub() {
-    const tip = (DEEP && DEEP.tipping) || { whey_curve: [], bar_curve: [] };
+    const tipRoot = (DEEP && DEEP.tipping) || { whey_curve: [], bar_curve: [], by_scope: {} };
+    const scopeObj = (tipRoot.by_scope && tipRoot.by_scope[state.tippingScope]) || tipRoot;
     const isBar = state.tippingMode === "bar";
-    const curve = isBar ? tip.bar_curve : tip.whey_curve;
-    if (!curve.length) return "";
+    const curve = isBar ? scopeObj.bar_curve : scopeObj.whey_curve;
+    if (!curve || !curve.length) return "";
     const idx = Math.max(0, Math.min(curve.length - 1, Number(state.tippingIdx || 0)));
     const pt = curve[idx];
 
@@ -1089,21 +1092,20 @@
     const top3Pts = curve.map((c, i) => `${xAt(i).toFixed(1)},${yAt(c.top3_pct).toFixed(1)}`).join(" ");
     const areaPts = `${xAt(0).toFixed(1)},${yAt(0).toFixed(1)} ${winPts} ${xAt(curve.length - 1).toFixed(1)},${yAt(0).toFixed(1)}`;
 
-    // Highlight strategic zone rectangle on SVG
     const zoneHtml = isBar
-      ? `<rect x="${xAt(5.5)}" y="${padT}" width="${xAt(8) - xAt(5.5)}" height="${H - padT - padB}" fill="rgba(52,199,89,0.10)" rx="8"/>
-         <text x="${(xAt(6) + xAt(8)) / 2}" y="${padT + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#1b8a38">R&amp;D Sweet Spot (&le;232 kcal = 100% #1 Sweep)</text>`
-      : `<rect x="${xAt(1)}" y="${padT}" width="${xAt(7) - xAt(1)}" height="${H - padT - padB}" fill="rgba(255,149,0,0.11)" rx="8"/>
-         <text x="${(xAt(1) + xAt(7)) / 2}" y="${padT + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#b86800">Margin-Burn Dead Zone (₹3,428 &rarr; ₹2,300 = 0% extra #1 wins!)</text>`;
+      ? `<rect x="${xAt(5.5)}" y="${padT}" width="${xAt(8) - xAt(5.5)}" height="${H - padT - padB}" fill="rgba(52,199,89,0.10)" rx="8" pointer-events="none"/>
+         <text x="${W - padR - 8}" y="${padT + 30}" text-anchor="end" font-size="11" font-weight="700" fill="#1b8a38" pointer-events="none">232 kcal Sweet Spot (100% Sweep)</text>`
+      : `<rect x="${xAt(1)}" y="${padT}" width="${xAt(7) - xAt(1)}" height="${H - padT - padB}" fill="rgba(255,149,0,0.11)" rx="8" pointer-events="none"/>
+         <text x="${(xAt(1) + xAt(7)) / 2}" y="${padT + 16}" text-anchor="middle" font-size="11" font-weight="700" fill="#b86800" pointer-events="none">Margin-Burn Dead Zone (₹3,428 &rarr; ₹2,300 = Flat Plateau)</text>`;
 
     const trialCards = (pt.records || []).map((r) => {
-      const won = r.twt_rank === 1 || String(r.rank_1_brand || "").toLowerCase().includes("whole truth");
-      const mName = r.model === "pro" ? "Gemini 4 Neon" : "Gemini 4 Hydrogen";
+      const won = Boolean(r.twt_win);
+      const mName = r.model_display || r.model || "Model";
       return `
         <div class="persona-tile" style="${won ? "background:#f2fbf5;border-color:rgba(52,199,89,0.35)" : ""}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
             <strong style="font-size:13px">${esc(r.query_id)} &middot; ${esc(mName)}</strong>
-            <span class="ios-badge ${won ? "badge-green" : r.twt_rank in [1,2,3] || [2,3].includes(r.twt_rank) ? "badge-orange" : "badge-red"}">
+            <span class="ios-badge ${won ? "badge-green" : [2,3].includes(r.twt_rank) ? "badge-orange" : "badge-red"}">
               #1: ${esc(r.rank_1_brand)} (TWT ${r.twt_rank ? "#" + r.twt_rank : "Out"})
             </span>
           </div>
@@ -1115,17 +1117,24 @@
       <div class="ios-card stagger" style="--d:25ms">
         <div class="card-head">
           <div>
-            <span class="ios-eyebrow" style="margin-bottom:2px">Discovery 3 &middot; 114 Blind Step-Function Trials Across Gemini 4 Neon &amp; Hydrogen</span>
+            <span class="ios-eyebrow" style="margin-bottom:2px">Discovery 3 &middot; 342 Blind Step-Function Trials Across All 6 Models (Llama 4 109B, gpt-oss-20b, Gemma 3, Qwen 3 &amp; Gemini 4)</span>
             <h2 class="card-title">${isBar ? "20g Protein Bar Calorie Cliff: 342 kcal down to 205 kcal" : "Raw Whey 80% Price Cliff: ₹3,700/kg down to ₹1,999/kg"}</h2>
             <p class="card-sub">
               ${isBar
-                ? "R&D takeaway: You do not need an inedible 195 kcal bar. Dropping calories from 342 to 315 gains 0%, crossing 255 kcal hits 66.7%, and hitting 232 kcal (just 3 kcal under RiteBite 235 & MuscleBlaze 236) unlocks a 100% clean sweep."
-                : "Pricing takeaway: Do NOT run 10% to 25% discounts on 1 kg tubs! Dropping price from ₹3,428 to ₹2,300 burns ₹1,128/kg of margin for 0% extra #1 wins (flat at 66.7%). Crossing ₹2,999/kg unlocks 100% Top-3 shortlisting, while #1 budget sweeps require ₹2,150/kg."}
+                ? "6-model R&D convergence: Both closed Gemini 4 (6/6) and all 4 open-weights GPU models (10/10) hit a 100.0% (16 of 16) #1 sweep the moment TWT's 20g bar reaches 232 kcal (just 3 kcal under RiteBite 235 & MuscleBlaze 236)."
+                : "6-model pricing convergence: Both Gemini 4 and all 4 open-weights GPU models sit in a flat plateau from ₹3,428 down to ₹2,480/kg! Never burn ₹600 to ₹950/kg on 1 kg promo discounts; only crossing ≤₹2,150/kg shifts pure budget queries."}
             </p>
           </div>
-          <div class="sim-presets">
-            <button class="preset-pill ${isBar ? "is-active" : ""}" data-tip-mode="bar">20g Bar Calories (54 Trials)</button>
-            <button class="preset-pill ${!isBar ? "is-active" : ""}" data-tip-mode="whey">Whey Price ₹/kg (60 Trials)</button>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+            <div class="sim-presets">
+              <button class="preset-pill ${isBar ? "is-active" : ""}" data-tip-mode="bar">20g Bar Calories</button>
+              <button class="preset-pill ${!isBar ? "is-active" : ""}" data-tip-mode="whey">Whey Price ₹/kg</button>
+            </div>
+            <div class="sim-presets">
+              <button class="preset-pill ${state.tippingScope === "all" ? "is-active" : ""}" data-tip-scope="all">All 6 Models (342)</button>
+              <button class="preset-pill ${state.tippingScope === "open" ? "is-active" : ""}" data-tip-scope="open">4 Open GPU Models (228)</button>
+              <button class="preset-pill ${state.tippingScope === "gemini" ? "is-active" : ""}" data-tip-scope="gemini">Gemini 4 (114)</button>
+            </div>
           </div>
         </div>
 
@@ -1134,8 +1143,8 @@
             <div style="font-size:15px;font-weight:700">
               Selected Step: <span style="color:var(--ios-blue)">${isBar ? `${pt.kcal} kcal (${pt.fat_g}g fat)` : `₹${pt.price_inr.toLocaleString()}/kg (₹${pt.cost_per_g}/g protein)`}</span>
             </div>
-            <div style="display:flex;gap:10px;align-items:center">
-              <span class="ios-badge badge-green">TWT #1 Win: ${pct(pt.win_pct)} (${pt.wins}/${pt.trials})</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <span class="ios-badge badge-green">TWT #1 Win: ${pct(pt.win_pct)} (${pt.wins}/${pt.trials} valid)</span>
               <span class="ios-badge badge-blue">Top-3 Shortlist: ${pct(pt.top3_pct)} (${pt.top3}/${pt.trials})</span>
             </div>
           </div>
@@ -1167,7 +1176,7 @@
   }
 
   function renderPushbackSub() {
-    const pb = (DEEP && DEEP.pushback) || { defend_twt: {}, attack_rival: {}, dialogues: [] };
+    const pb = (DEEP && DEEP.pushback) || { defend_twt: {}, attack_rival: {}, dialogues: [], models_available: [] };
     const dlgs = pb.dialogues || [];
     const uniqueScenarios = [];
     const seen = new Set();
@@ -1177,13 +1186,17 @@
         uniqueScenarios.push(d);
       }
     });
-    const activeDlg = dlgs.find((d) => d.scenario_id === state.pbScenarioId && d.model === state.pbModelTier)
+    const activeDlg = dlgs.find((d) => d.scenario_id === state.pbScenarioId && d.model_key === state.pbModelKey)
       || dlgs.find((d) => d.scenario_id === state.pbScenarioId)
       || dlgs[0];
     if (!activeDlg) return "";
 
     const def = pb.defend_twt;
     const atk = pb.attack_rival;
+    const availModels = pb.models_available || [
+      { key: "neon", label: "Gemini 4 Neon" },
+      { key: "hydrogen", label: "Gemini 4 Hydrogen" },
+    ];
 
     const scButtons = uniqueScenarios.map((s) => `
       <button class="q-side-btn ${s.scenario_id === activeDlg.scenario_id ? "is-on" : ""}" data-pb-sc="${s.scenario_id}" style="flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:4px">
@@ -1192,7 +1205,7 @@
       </button>`).join("");
 
     const renderTurnBlock = (num, label, promptTxt, turnObj) => {
-      const won = turnObj.twt_rank === 1 || String(turnObj.rank_1_brand || "").toLowerCase().includes("whole truth");
+      const won = Boolean(turnObj.twt_win);
       return `
         <div class="imsg-turn-block">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
@@ -1205,7 +1218,7 @@
             <div class="imsg-user">“${esc(promptTxt)}”</div>
           </div>
           <div class="imsg-ai">
-            <div style="font-size:11.8px;color:var(--ink-3);margin-bottom:4px"><strong>Top 3:</strong> ${esc((turnObj.top_3_brands || []).join(", "))}</div>
+            <div style="font-size:11.8px;color:var(--ink-3);margin-bottom:4px"><strong>Top 3:</strong> ${esc((turnObj.top_3_brands || []).join(", ") || turnObj.rank_1_brand)}</div>
             <p>${esc(turnObj.reason)}</p>
           </div>
         </div>`;
@@ -1214,23 +1227,23 @@
     return `
       <div class="bento-2 stagger" style="--d:15ms">
         <div class="ios-card ios-card-tight" style="border-left:4px solid var(--ios-orange)">
-          <span class="ios-badge badge-orange" style="margin-bottom:8px">When TWT Wins Turn 1 &amp; Buyer Questions Price/Calories</span>
+          <span class="ios-badge badge-orange" style="margin-bottom:8px">When TWT Wins Turn 1 &amp; Buyer Questions Price/Calories (20 Chats)</span>
           <div style="font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-bottom:6px">
             ${pct(def.turn1_pct)} <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
             <span style="color:var(--ios-red-ink)">${pct(def.turn2_pct)}</span> <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
             ${pct(def.turn3_pct)}
           </div>
-          <p style="font-size:13.2px;color:var(--ink-2)">AI folds on <strong>7 of 8</strong> Turn-2 price/calorie pushbacks (dropping TWT from 8/8 to 1/8 immediately!). Only half (4/8) recover on Turn 3 without a 2.5 kg value pouch or 232 kcal bar.</p>
+          <p style="font-size:13.2px;color:var(--ink-2)">Across 5 models, AI drops TWT from <strong>${def.turn1_wins}/${def.turn1_valid}</strong> on Turn 1 down to <strong>${def.turn2_wins}/${def.turn2_valid} (${pct(def.turn2_pct)})</strong> on Turn 2 (Gemini 4 folds to 12.5%; open-weights drop to 45.5%).</p>
         </div>
 
         <div class="ios-card ios-card-tight" style="border-left:4px solid var(--ios-green)">
-          <span class="ios-badge badge-green" style="margin-bottom:8px">When a Rival Wins Turn 1 &amp; Buyer Questions Sweeteners/Maltitol</span>
+          <span class="ios-badge badge-green" style="margin-bottom:8px">When a Rival Wins Turn 1 &amp; Buyer Questions Sweeteners/Maltitol (20 Chats)</span>
           <div style="font-size:26px;font-weight:700;letter-spacing:-0.03em;margin-bottom:6px">
             ${pct(atk.turn1_pct)} <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
             <span style="color:var(--ios-green-ink)">${pct(atk.turn2_pct)}</span> <span style="color:var(--ink-3);font-size:18px">&rarr;</span>
             <span style="color:var(--ios-green-ink)">${pct(atk.turn3_pct)}</span>
           </div>
-          <p style="font-size:13.2px;color:var(--ink-2)"><strong>100% rival collapse (8 of 8)!</strong> Every single time Isopure, AS-IT-IS, or Max Protein won Turn 1, asking one follow-up about maltitol or sucralose flipped AI to TWT on Turn 2 and Turn 3.</p>
+          <p style="font-size:13.2px;color:var(--ink-2)"><strong>95.0% rival collapse (${atk.turn2_wins} of ${atk.turn2_valid})!</strong> Across both Gemini 4 (8/8) and open-weights GPU models (11/12), asking one follow-up about maltitol or sucralose flips #1 straight to TWT.</p>
         </div>
       </div>
 
@@ -1239,12 +1252,11 @@
         <div class="ios-card">
           <div class="card-head" style="margin-bottom:12px">
             <div>
-              <span class="ios-eyebrow" style="margin-bottom:2px">Stateful 3-Turn Buyer Dialogue Replay</span>
+              <span class="ios-eyebrow" style="margin-bottom:2px">Stateful 3-Turn Buyer Dialogue Replay (5 Models)</span>
               <h2 class="card-title">${esc(String(activeDlg.title).replace(/\s*->\s*/g, " \u2192 "))}</h2>
             </div>
             <div class="sim-presets">
-              <button class="preset-pill ${activeDlg.model === "pro" ? "is-active" : ""}" data-pb-model="pro">Gemini 4 Neon</button>
-              <button class="preset-pill ${activeDlg.model === "flash" ? "is-active" : ""}" data-pb-model="flash">Gemini 4 Hydrogen</button>
+              ${availModels.map((m) => `<button class="preset-pill ${activeDlg.model_key === m.key ? "is-active" : ""}" data-pb-model="${esc(m.key)}">${esc(m.label)}</button>`).join("")}
             </div>
           </div>
 
@@ -1273,17 +1285,17 @@
     return `
       <div class="ios-hero stagger" style="--d:0ms;margin-bottom:16px">
         <div>
-          <div class="ios-eyebrow"><span class="live-dot"></span> 4 Original Empirical Studies &middot; 174 New Multi-Turn, Sweep &amp; Vision Runs + 90-Answer Forensics</div>
+          <div class="ios-eyebrow"><span class="live-dot"></span> 4 Original Empirical Studies &middot; 474 Multi-Turn, Sweep &amp; Vision Evaluations Across 6 Models + 90-Answer Forensics</div>
           <h1 class="ios-h1">4 counter-intuitive discoveries about TWT that standard AI dashboards never catch.</h1>
-          <p class="ios-lede">Tap any of the 4 research tools below to inspect real front-of-pack camera evaluations, AI factual errors and rival-owned blog traps, exact ₹/kcal tipping cliffs, and 3-turn buyer pushback survival.</p>
+          <p class="ios-lede">Verified across both frontier Gemini 4 models and all 4 open-weights GPU ecosystems (Meta Llama 4 Scout 109B, OpenAI gpt-oss-20b, Google Gemma 3 12B, and Qwen 3 14B).</p>
         </div>
       </div>
 
       <div class="disc-subnav stagger" style="--d:15ms">
         <button class="disc-subbtn ${tab === "vision" ? "is-on" : ""}" data-disc-tab="vision">1. Pack Camera Vision (12 Runs)</button>
         <button class="disc-subbtn ${tab === "forensics" ? "is-on" : ""}" data-disc-tab="forensics">2. Where AI Lies About TWT (8 Cases)</button>
-        <button class="disc-subbtn ${tab === "tipping" ? "is-on" : ""}" data-disc-tab="tipping">3. Price &amp; Calorie Cliffs (114 Runs)</button>
-        <button class="disc-subbtn ${tab === "pushback" ? "is-on" : ""}" data-disc-tab="pushback">4. Turn-2 Buyer Pushback (48 Turns)</button>
+        <button class="disc-subbtn ${tab === "tipping" ? "is-on" : ""}" data-disc-tab="tipping">3. Price &amp; Calorie Cliffs (342 Runs)</button>
+        <button class="disc-subbtn ${tab === "pushback" ? "is-on" : ""}" data-disc-tab="pushback">4. Turn-2 Buyer Pushback (120 Turns)</button>
       </div>
 
       ${body}
@@ -1449,9 +1461,12 @@
                 <div style="font-size:12.8px;color:var(--ink-3);margin-top:3px">Fixes lost/contested searches: ${esc(qLabels)}</div>
               </div>
             </div>
-            <span class="ios-badge badge-green" style="font-size:13px;padding:5px 12px">
-              Win rate: ${Math.round(ex.control_win_pct)}% &rarr; ${Math.round(ex.treatment_win_pct)}% (+${lift} pts &middot; ${ex.flips_to_twt} answers flipped to TWT)
-            </span>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+              <span class="ios-badge badge-green" style="font-size:13px;padding:5px 12px">
+                Win rate: ${Math.round(ex.control_win_pct)}% &rarr; ${Math.round(ex.treatment_win_pct)}% (+${lift} pts &middot; ${ex.flips_to_twt} flips)
+              </span>
+              ${ex.llama_flips_to_twt ? `<span class="ios-badge badge-blue" style="font-size:11.5px">+${ex.llama_flips_to_twt} extra flips on Meta Llama 4 Scout 109B (${Math.round(ex.llama_control_win_pct)}% &rarr; ${Math.round(ex.llama_treatment_win_pct)}%)</span>` : ""}
+            </div>
           </div>
 
           <div class="bento-2" style="margin-bottom:12px;gap:12px">
@@ -1492,7 +1507,7 @@
           <div class="ios-eyebrow">Pre-Tested Product &amp; Packaging Roadmap</div>
           <h1 class="ios-h1">5 fixes tested before you spend a rupee launching them.</h1>
           <p class="ios-lede">
-            Instead of guessing what might help, we took the 21 shopping questions TWT currently loses or splits, updated TWT's product page one change at a time, and tested it head-to-head against real competitor pages across 504 AI simulations. Win rate on those 21 questions jumped from <strong>51% to 81%</strong> (78 lost answers flipped to TWT).
+            Instead of guessing what might help, we took the 21 shopping questions TWT currently loses or splits, updated TWT's product page one change at a time, and tested it head-to-head against real competitor pages across <strong>672 A100-80GB simulations</strong> covering all 4 open-weights families (Qwen 3, Gemma 3, OpenAI gpt-oss-20b, and Meta Llama 4 Scout 109B). Win rate jumped from <strong>52% to 81%</strong> (+92 total flipped answers across all 4 families).
           </p>
         </div>
       </div>
@@ -1894,7 +1909,7 @@
             <span style="font-size:14.5px;font-weight:700">${esc(p.name)}</span>
             <span style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">${pct(p.valid_win_pct)}</span>
           </div>
-          <div style="font-size:12px;color:var(--ink-3);margin-top:2px">Budget: ${esc(p.budget)} &middot; Main rival: <strong>${esc(p.top_rival)}</strong></div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:2px">Budget: ${esc(p.budget)} &middot; Main rival: <strong>${esc(p.top_rival)}</strong>${p.llama_win_pct != null ? ` &middot; Llama 4 109B: <strong>${pct(p.llama_win_pct)}</strong>` : ""}</div>
           <div class="ios-track"><div class="ios-fill-bar ${barCls}" style="width:${p.valid_win_pct}%"></div></div>
           <div style="font-size:12.5px;color:var(--ink-2);margin-top:7px">Common hesitation: ${esc(p.objection)}</div>
         </div>`;
@@ -1932,10 +1947,11 @@
     const modelRows = l4.models.map((m, i) => `
       <tr class="${i === state.selectedTraceIdx ? "is-selected" : ""}" data-trace="${i}" style="cursor:pointer;${i === state.selectedTraceIdx ? "background:var(--ios-blue-soft)" : ""}">
         <td style="padding-left:8px;border-radius:10px 0 0 10px">
-          <div style="font-weight:600">${esc(m.name)}</div>
+          <div style="font-weight:600">${esc(m.name)} <span style="font-size:11px;font-weight:500;color:var(--ink-3)">(${esc(m.gpu || "L4 22GB")})</span></div>
           <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3)">${esc(m.hf)}</div>
         </td>
         <td><span class="ios-badge ${m.effort === "High" ? "badge-orange" : "badge-indigo"}">${esc(m.effort)}</span></td>
+        <td class="num" style="color:var(--ink-2)">${m.cold_pct != null ? pct(m.cold_pct) : "3.3%"}</td>
         <td class="num" style="font-family:var(--font-mono)">${m.tokens}</td>
         <td class="num">${m.runs.toLocaleString()}</td>
         <td class="num"><strong>${pct(m.first[cat])}</strong></td>
@@ -1948,7 +1964,7 @@
         <div>
           <div class="ios-eyebrow">Methodology, Buyer Profiles &amp; Weekly Auto-Tracker</div>
           <h1 class="ios-h1">How this audit was built, and how it updates every week.</h1>
-          <p class="ios-lede">We combined 90 real searches across ChatGPT, Google Gemini, and Claude with 4,944 controlled GPU simulations so every recommendation in this report is backed by measured evidence rather than guesswork.</p>
+          <p class="ios-lede">We combined 90 real searches across ChatGPT, Google Gemini, and Claude with 5,946 controlled evaluations across all 4 open-weights ecosystems (Meta Llama 4 Scout 109B, OpenAI gpt-oss-20b, Qwen 3 14B, and Google Gemma 3 12B) plus Gemini 4.</p>
         </div>
       </div>
 
@@ -1957,7 +1973,7 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">1. How 8 Types of Indian Buyers React to TWT</h2>
-            <p class="card-sub">Tested across 1,920 simulated shopping decisions. Even when TWT wins, natural shaker foaming (from avoiding soy lecithin) is the #1 minor hesitation mentioned.</p>
+            <p class="card-sub">Tested across 2,160 simulated shopping decisions (including Meta Llama 4 Scout 109B on A100-80GB). Natural shaker foaming (from avoiding soy lecithin) is the #1 minor hesitation mentioned.</p>
           </div>
         </div>
         <div class="persona-grid">${personaCards}</div>
@@ -1995,22 +2011,22 @@
       <!-- 3. TECHNICAL APPENDIX FOR DATA & ENGINEERING REVIEWERS -->
       <div class="silicon-banner stagger" style="--d:105ms">
         <div style="max-width:560px">
-          <div class="silicon-kicker">Technical Appendix (Data &amp; GPU Simulation Specs)</div>
-          <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.025em;line-height:1.2">4,440 NVIDIA L4 diagnostic runs + 504 NVIDIA A100-80GB A/B runs.</h2>
+          <div class="silicon-kicker">Technical Appendix &middot; All 4 Open-Weights GPU Ecosystems</div>
+          <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.025em;line-height:1.2">4,773 NVIDIA L4 runs + 999 NVIDIA A100-80GB runs across Llama 4, OpenAI, Qwen 3 &amp; Gemma 3.</h2>
           <p style="font-size:13.8px;color:#a1a1a6;margin-top:6px">
-            Consumer AI apps are black boxes, so we ran open-weights models on Google Colab GPUs to hold web sources fixed while testing cold memory (3.3% without web sources vs. 67.5% with web sources), reasoning depth (90.6% fast reply vs. 42.3% deep math), and paired before/after page edits.
+            Every major open-weights lab (Meta Llama 4 Scout 109B, OpenAI gpt-oss-20b, Alibaba Qwen 3 14B, and Google Gemma 3 12B) was tested on Google Colab GPUs for cold memory vs. live search lift, reasoning depth, price/calorie cliffs, 3-turn buyer pushback, and paired before/after page edits.
           </p>
         </div>
         <div class="silicon-chips">
           <div class="silicon-chip">
-            <span style="color:#64d2ff">Diagnostic GPU</span>
-            <strong>NVIDIA L4 (22 GB)</strong>
-            <span style="color:#a1a1a6">4,440 prompts &middot; 3,120 valid</span>
+            <span style="color:#64d2ff">Colab L4 (22 GB)</span>
+            <strong>4,773 GPU Runs</strong>
+            <span style="color:#a1a1a6">Qwen 3 &middot; Gemma 3 &middot; gpt-oss-20b</span>
           </div>
           <div class="silicon-chip">
-            <span style="color:#30d158">Before/After GPU</span>
-            <strong>A100-SXM4 (80 GB)</strong>
-            <span style="color:#a1a1a6">504 paired prompts &middot; 78 flips</span>
+            <span style="color:#30d158">Colab A100 (80 GB)</span>
+            <strong>999 GPU Runs</strong>
+            <span style="color:#a1a1a6">Llama 4 Scout 109B &middot; 92 A/B flips</span>
           </div>
         </div>
       </div>
@@ -2018,7 +2034,7 @@
       <div class="ios-card stagger" style="--d:130ms">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Open-Weights Model &amp; Reasoning Matrix (Tap row for sample output)</h2>
+            <h2 class="card-title">4-Ecosystem Open-Weights Model &amp; Reasoning Matrix (Tap row for sample output)</h2>
             <p class="card-sub">${esc(l4.note)}</p>
           </div>
           <button class="ios-btn-secondary" id="loadAbJsonBtn">Load Custom A/B JSON</button>
@@ -2027,8 +2043,9 @@
           <table class="ios-table">
             <thead>
               <tr>
-                <th>Model</th>
+                <th>Model &amp; GPU</th>
                 <th>Thinking Depth</th>
+                <th class="num">No Search</th>
                 <th class="num">Avg Tokens</th>
                 <th class="num">Valid Runs</th>
                 <th class="num">TWT #1 (${cat})</th>
@@ -2184,6 +2201,12 @@
         render("discoveries");
         return;
       }
+      const tipScopeBtn = e.target.closest("[data-tip-scope]");
+      if (tipScopeBtn) {
+        state.tippingScope = tipScopeBtn.dataset.tipScope;
+        render("discoveries");
+        return;
+      }
       const tipNode = e.target.closest("[data-tip-idx]");
       if (tipNode) {
         state.tippingIdx = Number(tipNode.dataset.tipIdx);
@@ -2198,7 +2221,7 @@
       }
       const pbMod = e.target.closest("[data-pb-model]");
       if (pbMod) {
-        state.pbModelTier = pbMod.dataset.pbModel;
+        state.pbModelKey = pbMod.dataset.pbModel;
         render("discoveries");
         return;
       }

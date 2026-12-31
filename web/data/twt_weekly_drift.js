@@ -1,4 +1,4 @@
-// Auto-updated weekly by TWT Weekly Gemini Neon Audit & GitHub Actions
+// Auto-updated weekly by .github/workflows/weekly_gemini_drift.yml
 window.TWT_DRIFT = {
  "schedule": "Every Monday at 09:00 Asia/Kolkata via Antigravity Gemini Neon (Medium) automation + GitHub Actions cloud backup (.github/workflows/weekly_gemini_drift.yml)",
  "model_automated": "gemini-2.5-flash with live Google Search grounding (3 repeats per question = 90 calls/week)",
