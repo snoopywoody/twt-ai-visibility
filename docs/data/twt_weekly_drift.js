@@ -1,6 +1,6 @@
-// Auto-updated weekly by .github/workflows/weekly_gemini_drift.yml
+// Auto-updated weekly by TWT Weekly Gemini Neon Audit & GitHub Actions
 window.TWT_DRIFT = {
- "schedule": "Every Monday at 09:00 IST via GitHub Actions (.github/workflows/weekly_gemini_drift.yml)",
+ "schedule": "Every Monday at 09:00 Asia/Kolkata via Antigravity Gemini Neon (Medium) automation + GitHub Actions cloud backup (.github/workflows/weekly_gemini_drift.yml)",
  "model_automated": "gemini-2.5-flash with live Google Search grounding (3 repeats per question = 90 calls/week)",
  "snapshots": [
   {
@@ -184,34 +184,34 @@ window.TWT_DRIFT = {
   },
   {
    "date": "2026-12-31",
-   "label": "31 Dec 2026 (Automated weekly check)",
-   "engine": "gemini-3.5-flash, live Reddit & web feed",
+   "label": "31 Dec 2026 (Weekly Neon check)",
+   "engine": "Gemini Neon (Medium), Google India web search",
    "repeats_per_query": 1,
    "total_calls": 30,
    "first_all": {
-    "n": 13,
+    "n": 9,
     "of": 30,
-    "pct": 43.3
+    "pct": 30.0
    },
    "top3_all": {
-    "n": 26,
+    "n": 21,
     "of": 30,
-    "pct": 86.7
+    "pct": 70.0
    },
    "first_whey": {
-    "n": 5,
+    "n": 4,
     "of": 20,
-    "pct": 25.0
+    "pct": 20.0
    },
    "first_bars": {
-    "n": 8,
+    "n": 5,
     "of": 10,
-    "pct": 80.0
+    "pct": 50.0
    },
    "per_query": {
     "W01": {
      "twt_rank": 3,
-     "winner": "MuscleBlaze",
+     "winner": "Isopure",
      "win_rate_pct": 0.0
     },
     "W02": {
@@ -221,7 +221,7 @@ window.TWT_DRIFT = {
     },
     "W03": {
      "twt_rank": 2,
-     "winner": "Avvatar",
+     "winner": "MuscleBlaze",
      "win_rate_pct": 0.0
     },
     "W04": {
@@ -230,12 +230,12 @@ window.TWT_DRIFT = {
      "win_rate_pct": 0.0
     },
     "W05": {
-     "twt_rank": 3,
-     "winner": "Nakpro",
+     "twt_rank": null,
+     "winner": "AS-IT-IS",
      "win_rate_pct": 0.0
     },
     "W06": {
-     "twt_rank": 2,
+     "twt_rank": 3,
      "winner": "Isopure",
      "win_rate_pct": 0.0
     },
@@ -245,7 +245,7 @@ window.TWT_DRIFT = {
      "win_rate_pct": 100.0
     },
     "W08": {
-     "twt_rank": 3,
+     "twt_rank": null,
      "winner": "MuscleBlaze",
      "win_rate_pct": 0.0
     },
@@ -255,8 +255,8 @@ window.TWT_DRIFT = {
      "win_rate_pct": 0.0
     },
     "W10": {
-     "twt_rank": 3,
-     "winner": "MuscleBlaze",
+     "twt_rank": 2,
+     "winner": "Naturaltein",
      "win_rate_pct": 0.0
     },
     "W11": {
@@ -270,9 +270,9 @@ window.TWT_DRIFT = {
      "win_rate_pct": 0.0
     },
     "W13": {
-     "twt_rank": 1,
-     "winner": "The Whole Truth",
-     "win_rate_pct": 100.0
+     "twt_rank": 3,
+     "winner": "Avvatar",
+     "win_rate_pct": 0.0
     },
     "W14": {
      "twt_rank": 2,
@@ -285,7 +285,7 @@ window.TWT_DRIFT = {
      "win_rate_pct": 0.0
     },
     "W16": {
-     "twt_rank": 2,
+     "twt_rank": null,
      "winner": "Isopure",
      "win_rate_pct": 0.0
     },
@@ -300,7 +300,7 @@ window.TWT_DRIFT = {
      "win_rate_pct": 0.0
     },
     "W19": {
-     "twt_rank": 2,
+     "twt_rank": 3,
      "winner": "MuscleBlaze",
      "win_rate_pct": 0.0
     },
@@ -315,8 +315,8 @@ window.TWT_DRIFT = {
      "win_rate_pct": 100.0
     },
     "B02": {
-     "twt_rank": 3,
-     "winner": "MuscleBlaze",
+     "twt_rank": null,
+     "winner": "Phab",
      "win_rate_pct": 0.0
     },
     "B03": {
@@ -326,7 +326,7 @@ window.TWT_DRIFT = {
     },
     "B04": {
      "twt_rank": null,
-     "winner": "Phab",
+     "winner": "YogaBar",
      "win_rate_pct": 0.0
     },
     "B05": {
@@ -340,9 +340,9 @@ window.TWT_DRIFT = {
      "win_rate_pct": 100.0
     },
     "B07": {
-     "twt_rank": 1,
-     "winner": "The Whole Truth",
-     "win_rate_pct": 100.0
+     "twt_rank": 3,
+     "winner": "RiteBite Max Protein",
+     "win_rate_pct": 0.0
     },
     "B08": {
      "twt_rank": 1,
@@ -350,14 +350,14 @@ window.TWT_DRIFT = {
      "win_rate_pct": 100.0
     },
     "B09": {
-     "twt_rank": 1,
-     "winner": "The Whole Truth",
-     "win_rate_pct": 100.0
+     "twt_rank": 3,
+     "winner": "YogaBar",
+     "win_rate_pct": 0.0
     },
     "B10": {
-     "twt_rank": 1,
-     "winner": "The Whole Truth",
-     "win_rate_pct": 100.0
+     "twt_rank": null,
+     "winner": "Phab",
+     "win_rate_pct": 0.0
     }
    }
   }

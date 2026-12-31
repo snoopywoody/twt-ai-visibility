@@ -33,9 +33,13 @@ def list_queries() -> None:
     rows = json.loads(CONSUMER_PATH.read_text(encoding="utf-8"))["platforms"]["gemini"]["rows"]
     print("=== 30 TWT INDIAN BUYER QUERIES ===")
     for r in rows:
-        print(f"{r['query_id']} [{r['category']}]: {r['query']}")
-    print("\n=== LIVE INDIAN SUPPLEMENT & REDDIT FEED ===")
-    print(harvest_live_indian_web_context())
+        cat = "Whey" if str(r["query_id"]).upper().startswith("W") else "Bars"
+        print(f"{r['query_id']} [{cat}]: {r['query']}")
+    print("\n=== LIVE INDIAN SUPPLEMENT & REDDIT FEED (BEST-EFFORT) ===")
+    try:
+        print(harvest_live_indian_web_context())
+    except Exception as exc:
+        print(f"(Skipped direct socket fetch in sandbox: {exc}; use search_web for live Google India grounding.)")
 
 
 def apply_results(results_path: Path, label_suffix: str) -> None:
