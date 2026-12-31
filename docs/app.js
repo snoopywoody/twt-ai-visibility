@@ -693,29 +693,31 @@
   // ==========================================================================
   // TAB 5: TEST COPY (FRIENDLY PRODUCT PAGE EDITOR)
   // ==========================================================================
-  let resolvedSandboxModel = "gemini-3.5-flash-lite";
+  let sandboxModelQueue = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash-lite"];
+  let discoveredModelsLoaded = false;
 
-  async function pickAvailableGeminiModel(apiKey) {
+  async function ensureGeminiModelQueue(apiKey) {
+    if (discoveredModelsLoaded) return;
+    discoveredModelsLoaded = true;
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(apiKey));
-      if (!r.ok) return "gemini-3.5-flash-lite";
+      if (!r.ok) return;
       const d = await r.json();
       const avail = (d.models || [])
         .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
         .map((m) => String(m.name || "").replace(/^models\//, ""))
-        .filter((n) => !/(tts|image|imagen|veo|embedding|audio|aqa|live)/i.test(n));
-      const prefs = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-lite", "gemini-3-flash", "gemini-3-flash-preview", "gemini-2.5-flash-lite"];
-      for (const p of prefs) {
-        if (avail.includes(p)) return p;
-      }
-      const anyFlash = avail.find((n) => n.toLowerCase().includes("flash"));
-      return anyFlash || avail[0] || "gemini-3.5-flash-lite";
+        .filter((n) => !/(tts|image|imagen|veo|embedding|audio|aqa|live|thinking-exp)/i.test(n));
+      const prefs = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash-lite"];
+      const ordered = prefs.filter((p) => avail.includes(p));
+      avail.filter((n) => n.toLowerCase().includes("flash") && !ordered.includes(n)).forEach((n) => ordered.push(n));
+      if (ordered.length) sandboxModelQueue = ordered;
     } catch (e) {
-      return "gemini-3.5-flash-lite";
+      // Keep default failover list
     }
   }
 
-  async function callGeminiJudge(apiKey, query, competitorContext, twtCopy, retried = false) {
+  async function callGeminiJudge(apiKey, query, competitorContext, twtCopy) {
+    await ensureGeminiModelQueue(apiKey);
     const prompt = [
       "You are an objective Indian supplement buyer assistant evaluating real Dec 2026 product evidence.",
       "Buyer question: " + query,
@@ -732,35 +734,40 @@
       "(Set twt_rank to 1, 2, 3, or null if The Whole Truth is outside top 3.)"
     ].join("\n");
 
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + resolvedSandboxModel + ":generateContent?key=" + encodeURIComponent(apiKey);
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
-      }),
-    });
-    if (!resp.ok) {
-      if (resp.status === 404 && !retried) {
-        resolvedSandboxModel = await pickAvailableGeminiModel(apiKey);
-        return callGeminiJudge(apiKey, query, competitorContext, twtCopy, true);
+    let lastErr = "All candidate Gemini models busy";
+    for (let i = 0; i < sandboxModelQueue.length; i++) {
+      const mName = sandboxModelQueue[i];
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + mName + ":generateContent?key=" + encodeURIComponent(apiKey);
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.2, responseMimeType: "application/json" },
+        }),
+      });
+      if (!resp.ok) {
+        const errTxt = await resp.text();
+        lastErr = "Gemini HTTP " + resp.status + " (" + mName + "): " + errTxt.slice(0, 140);
+        if ([404, 429, 500, 502, 503, 504].includes(resp.status)) {
+          continue; // Fail over immediately to next model
+        }
+        throw new Error(lastErr);
       }
-      const errTxt = await resp.text();
-      throw new Error("Gemini API error (" + resp.status + "): " + errTxt.slice(0, 160));
+      const data = await resp.json();
+      const txt = (((data.candidates || [])[0] || {}).content || {}).parts?.[0]?.text || "{}";
+      const parsed = JSON.parse(txt);
+      const r1 = String(parsed.rank_1_brand || "");
+      const isTwtWin = parsed.twt_rank === 1 || r1.toLowerCase().includes("whole truth");
+      return {
+        rank_1_brand: r1,
+        top_3_brands: parsed.top_3_brands || [],
+        twt_rank: isTwtWin ? 1 : parsed.twt_rank,
+        twt_win: isTwtWin,
+        reason: String(parsed.reason || ""),
+      };
     }
-    const data = await resp.json();
-    const txt = (((data.candidates || [])[0] || {}).content || {}).parts?.[0]?.text || "{}";
-    const parsed = JSON.parse(txt);
-    const r1 = String(parsed.rank_1_brand || "");
-    const isTwtWin = parsed.twt_rank === 1 || r1.toLowerCase().includes("whole truth");
-    return {
-      rank_1_brand: r1,
-      top_3_brands: parsed.top_3_brands || [],
-      twt_rank: isTwtWin ? 1 : parsed.twt_rank,
-      twt_win: isTwtWin,
-      reason: String(parsed.reason || ""),
-    };
+    throw new Error(lastErr);
   }
 
   async function runLiveSandbox() {
