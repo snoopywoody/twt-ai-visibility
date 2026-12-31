@@ -12,13 +12,14 @@ NB_MAIN = ROOT / "colab" / "TWT_GEO_G4_WindTunnel_OptionA.ipynb"
 NB_AB = ROOT / "colab" / "TWT_Before_After_AB_Counterfactual.ipynb"
 NB_DEEP = ROOT / "colab" / "TWT_Deep_Insights_GPU_Suite.ipynb"
 NB_LLAMA = ROOT / "colab" / "TWT_Meta_Llama_Benchmark.ipynb"
+NB_COMP = ROOT / "colab" / "TWT_Open_Models_Completion.ipynb"
 DRIFT_SCRIPT = ROOT / "scripts" / "run_weekly_drift.py"
 WORKFLOW_YML = ROOT / ".github" / "workflows" / "weekly_gemini_drift.yml"
 WEB_DIR = ROOT / "web"
 
 
 def test_notebooks_and_scripts_ast():
-    for nb_path in (NB_MAIN, NB_AB, NB_DEEP, NB_LLAMA):
+    for nb_path in (NB_MAIN, NB_AB, NB_DEEP, NB_LLAMA, NB_COMP):
         assert nb_path.exists(), f"Missing notebook: {nb_path}"
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
         assert nb["nbformat"] == 4, f"Invalid nbformat in {nb_path.name}"
