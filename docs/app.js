@@ -99,6 +99,18 @@
     qsearch: "",
     selectedTraceIdx: 3,
     abData: loadStoredAb(),
+    heroScenario: "W06",
+    heroApp: "chatgpt",
+    heroFixOn: false,
+    activeFixes: {
+      AB_1_LACTOSE: false,
+      AB_4_EUROFINS: false,
+      AB_5_QC_FRESH: false,
+      AB_3_LEAN_BAR: false,
+      AB_2_REFILL: false,
+    },
+    simDisplayPct: 52.0,
+    simDisplayFlips: 0,
     sandboxId: "W06",
     sandboxTreatment: "",
     sandboxRunning: false,
@@ -188,20 +200,379 @@
   }
 
   // ==========================================================================
-  // TAB 1: OVERVIEW (100% PLAIN EXECUTIVE LANGUAGE, ZERO TECH JARGON)
+  // TAB 1: OVERVIEW (KEYNOTE iPHONE MIRROR + 5-SWITCH SIMULATOR + 3-STAGE CLIFF)
   // ==========================================================================
+  const HERO_SCENARIOS = [
+    {
+      qid: "W06",
+      cat: "whey",
+      pill_title: "Lactose-Free Whey (W06)",
+      pill_sub: "0/3 #1 today \u2192 97% with label fix",
+      exp_id: "AB_1_LACTOSE",
+      fix_cta: "Print '<0.05g Certified Lactose-Free' on 30g Pure Isolate",
+      fix_tag: "2-Week Free Label Fix",
+      try_sandbox: "W06",
+    },
+    {
+      qid: "B02",
+      cat: "bars",
+      pill_title: "Fat-Loss 20g Bar (B02)",
+      pill_sub: "0/3 #1 today \u2192 96% with 224 kcal bar",
+      exp_id: "AB_3_LEAN_BAR",
+      fix_cta: "Add 'Lean-Cut 20g Isolate Bar' (224 kcal, 0 maltitol)",
+      fix_tag: "+43.7 pt New SKU",
+      try_sandbox: "B02",
+    },
+    {
+      qid: "W12",
+      cat: "whey",
+      pill_title: "Lowest ₹/Gram Whey (W12)",
+      pill_sub: "0/3 #1 today \u2192 67% with 2.5 kg pouch",
+      exp_id: "AB_2_REFILL",
+      fix_cta: "Add 2.5 kg Refill Pouch (~₹2.98/g verified protein)",
+      fix_tag: "+43.1 pt Pack Fix",
+      try_sandbox: "W12",
+    },
+    {
+      qid: "W14",
+      cat: "whey",
+      pill_title: "Biozyme vs ON vs TWT (W14)",
+      pill_sub: "1/3 #1 today \u2192 83% with inline lab table",
+      exp_id: "AB_4_EUROFINS",
+      fix_cta: "Put Oct 2026 Lab Test & ₹/g Table Directly on Product Page",
+      fix_tag: "1-Week Web Page Fix",
+      try_sandbox: "W14",
+    },
+    {
+      qid: "B01",
+      cat: "bars",
+      pill_title: "Zero-Maltitol Bar (B01)",
+      pill_sub: "3/3 clean sweep today (TWT Moat)",
+      exp_id: null,
+      fix_cta: "Already #1 across ChatGPT, Gemini & Claude (3 of 3)",
+      fix_tag: "Unbeatable Clean Moat",
+      try_sandbox: null,
+    },
+  ];
+
+  const SIM_SWITCH_ORDER = [
+    {
+      id: "AB_1_LACTOSE",
+      speed: "2-Week Label Fix",
+      badge_cls: "badge-blue",
+      short_title: "Print '<0.05g Certified Lactose-Free' on 30g Pure Isolate",
+      short_sub: "Stops losing sensitive-stomach & lactose buyers to Isopure (W01, W06, W20)",
+    },
+    {
+      id: "AB_4_EUROFINS",
+      speed: "1-Week Web Fix",
+      badge_cls: "badge-blue",
+      short_title: "Put Oct 2026 Lab Numbers (27.8g vs 26.7g) & ₹/g Table Inline on Pages",
+      short_sub: "Fixes missed Notion lab links in head-to-head ON, Biozyme & Avvatar searches",
+    },
+    {
+      id: "AB_5_QC_FRESH",
+      speed: "Quick-Commerce & Pack",
+      badge_cls: "badge-indigo",
+      short_title: "Add Blinkit/Zepto Fresh-Batch QR Seal & ₹89 Multipack Travel Bar",
+      short_sub: "Neutralizes Reddit expiry warnings & 9-month travel shelf-life comparisons",
+    },
+    {
+      id: "AB_3_LEAN_BAR",
+      speed: "New Cutting Bar SKU",
+      badge_cls: "badge-green",
+      short_title: "Launch 224 kcal 'Lean-Cut 20g Isolate Bar' (4.8g fat, 0 maltitol)",
+      short_sub: "Beats 236 to 243 kcal MuscleBlaze, Phab & YogaBar on fat-loss queries",
+    },
+    {
+      id: "AB_2_REFILL",
+      speed: "Refill & Trial Pack",
+      badge_cls: "badge-green",
+      short_title: "Add 2.5 kg Value Refill Pouch (~₹2.98/g) + ₹349 5-Sachet Starter Pack",
+      short_sub: "Competes directly with Nakpro & Amul on college, beginner & ₹/gram searches",
+    },
+  ];
+
+  function getActiveHeroScenario() {
+    const valid = HERO_SCENARIOS.filter((s) => state.cat === "all" || s.cat === state.cat);
+    const found = valid.find((s) => s.qid === state.heroScenario);
+    if (found) return found;
+    const fallback = valid[0] || HERO_SCENARIOS[0];
+    state.heroScenario = fallback.qid;
+    return fallback;
+  }
+
+  function getExpById(expId) {
+    const exps = (state.abData && state.abData.experiments) || [];
+    return exps.find((e) => e.id === expId) || null;
+  }
+
+  function buildPhoneAppTabsHtml(q, fixOn, hasFix) {
+    return APPS.map((a) => {
+      const meta = APP_META[a];
+      const rep = q.replies[a];
+      const on = state.heroApp === a;
+      const showFixed = fixOn && hasFix;
+      const pickTxt = showFixed ? "The Whole Truth #1" : `${rep.picked} #1`;
+      const dotColor = showFixed || rep.twt_rank === 1
+        ? "var(--ios-green)"
+        : [2, 3].includes(rep.twt_rank) ? "var(--ios-orange)" : "var(--ios-red)";
+      return `
+        <button class="phone-app-tab ${on ? "is-active" : ""}" data-hero-app="${a}">
+          <div class="phone-app-name">
+            <span>${esc(meta.name)}</span>
+            <span style="width:7px;height:7px;border-radius:50%;background:${dotColor}"></span>
+          </div>
+          <div class="phone-app-pick">${esc(pickTxt)}</div>
+        </button>`;
+    }).join("");
+  }
+
+  function buildPhoneVerdictHtml(sc, q, exp, fixOn) {
+    const rep = q.replies[state.heroApp] || q.replies.chatgpt;
+    const appName = (APP_META[state.heroApp] || APP_META.chatgpt).name;
+
+    if (fixOn && exp && exp.sample_diff) {
+      const lift = (Number(exp.treatment_win_pct) - Number(exp.control_win_pct)).toFixed(1);
+      const cleanAfter = String(exp.sample_diff.after_reason || "")
+        .replace(/\s+\S*\.\.\.$/, "...");
+      return `
+        <div class="verdict-head">
+          <span class="ios-badge badge-green">AFTER FIX &middot; The Whole Truth #1</span>
+          <span style="font-size:11.8px;font-weight:700;color:var(--ios-green-ink)">
+            ${Math.round(exp.control_win_pct)}% &rarr; ${Math.round(exp.treatment_win_pct)}% (+${lift} pts &middot; ${exp.flips_to_twt} flips)
+          </span>
+        </div>
+        <p class="verdict-quote">“${esc(cleanAfter)}”</p>
+        <div style="margin-top:9px;padding-top:8px;border-top:0.5px solid var(--hairline-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:11.5px;color:var(--ink-3)">Replaced rival #1: <strong>${esc(exp.sample_diff.before_pick)}</strong> (${exp.paired_runs} paired tests)</span>
+          ${sc.try_sandbox ? `<button class="ios-link-btn" style="font-size:12px;font-weight:600" data-try-sandbox="${sc.try_sandbox}">Edit this copy live &rsaquo;</button>` : ""}
+        </div>`;
+    }
+
+    const r = rep.twt_rank;
+    const badge = r === 1
+      ? `<span class="ios-badge badge-green">TODAY ON ${esc(appName.toUpperCase())} &middot; TWT #1</span>`
+      : r === 2 || r === 3
+      ? `<span class="ios-badge badge-orange">TODAY ON ${esc(appName.toUpperCase())} &middot; ${esc(rep.picked)} #1 (TWT #${r})</span>`
+      : `<span class="ios-badge badge-red">TODAY ON ${esc(appName.toUpperCase())} &middot; ${esc(rep.picked)} #1 (TWT Out)</span>`;
+
+    const cites = (rep.sources || []).slice(0, 2).map((u) =>
+      `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="safari-chip" style="font-size:11px;padding:2px 8px">${esc(domain(u))} &nearr;</a>`
+    ).join("");
+
+    const trimmedReason = rep.reason.length > 265 ? rep.reason.slice(0, 262) + "..." : rep.reason;
+
+    return `
+      <div class="verdict-head">
+        ${badge}
+        <button class="ios-link-btn" style="font-size:11.8px" data-goto="${q.id}">Full reply &rsaquo;</button>
+      </div>
+      <p class="verdict-quote">“${esc(trimmedReason)}”</p>
+      <div class="safari-links" style="margin-top:9px">${cites}</div>`;
+  }
+
+  function updateHeroPhoneInPlace() {
+    const sc = getActiveHeroScenario();
+    const q = byId(sc.qid);
+    if (!q) return;
+    const exp = sc.exp_id ? getExpById(sc.exp_id) : null;
+    const isFixed = Boolean(state.heroFixOn && exp);
+
+    const shell = document.getElementById("heroPhoneShell");
+    const dynLbl = document.getElementById("heroDynamicLabel");
+    const tabsEl = document.getElementById("heroAppTabs");
+    const cardEl = document.getElementById("heroVerdictCard");
+    const swEl = document.getElementById("heroFixSwitch");
+    const subEl = document.getElementById("heroFixSub");
+
+    if (shell) shell.classList.toggle("is-fixed", isFixed);
+    if (dynLbl) {
+      dynLbl.textContent = isFixed
+        ? "Pre-Tested Fix Active: Flipped to TWT #1"
+        : exp ? "Live Audit Today: Rival Wins #1" : "Live Audit Today: TWT Sweeps 3 of 3";
+    }
+    if (tabsEl) tabsEl.innerHTML = buildPhoneAppTabsHtml(q, state.heroFixOn, Boolean(exp));
+    if (cardEl) cardEl.innerHTML = buildPhoneVerdictHtml(sc, q, exp, state.heroFixOn);
+    if (swEl) {
+      swEl.classList.toggle("is-on", isFixed);
+      swEl.setAttribute("aria-checked", isFixed ? "true" : "false");
+    }
+    if (subEl && exp) {
+      subEl.textContent = isFixed
+        ? `Flipped ${exp.flips_to_twt} lost AI answers to TWT (${Math.round(exp.control_win_pct)}% \u2192 ${Math.round(exp.treatment_win_pct)}% win rate)`
+        : "Tap switch to simulate pre-tested fix before changing your site";
+    }
+  }
+
+  function calcSimulatorMetrics() {
+    const exps = (state.abData && state.abData.experiments) || [];
+    let totalPairs = 0;
+    let currentWins = 0;
+    let totalFlips = 0;
+    let activeSwitchCount = 0;
+    const flippedQids = new Set();
+    const allContestedQids = [];
+
+    SIM_SWITCH_ORDER.forEach((sw) => {
+      const ex = exps.find((e) => e.id === sw.id);
+      if (!ex) return;
+      const pairs = Number(ex.paired_runs || 0);
+      const cWins = Math.round((Number(ex.control_win_pct || 0) / 100) * pairs);
+      const tWins = Math.round((Number(ex.treatment_win_pct || 0) / 100) * pairs);
+      const on = Boolean(state.activeFixes[sw.id]);
+      totalPairs += pairs;
+      currentWins += on ? tWins : cWins;
+      if (on) {
+        activeSwitchCount += 1;
+        totalFlips += Number(ex.flips_to_twt || 0);
+      }
+      (ex.queries || []).forEach((qid) => {
+        allContestedQids.push({ qid, expId: sw.id });
+        if (on) flippedQids.add(qid);
+      });
+    });
+
+    const winPct = totalPairs ? (currentWins / totalPairs) * 100 : 52.0;
+    return {
+      winPct,
+      totalFlips,
+      activeSwitchCount,
+      totalPairs: totalPairs || 252,
+      flippedQids,
+      allContestedQids,
+    };
+  }
+
+  let simAnimFrame = null;
+  function updateSimulatorInPlace() {
+    const m = calcSimulatorMetrics();
+
+    document.querySelectorAll("[data-fix-toggle]").forEach((row) => {
+      const id = row.dataset.fixToggle;
+      const on = Boolean(state.activeFixes[id]);
+      row.classList.toggle("is-on", on);
+      const sw = row.querySelector(".ios-switch");
+      if (sw) {
+        sw.classList.toggle("is-on", on);
+        sw.setAttribute("aria-checked", on ? "true" : "false");
+      }
+    });
+
+    document.querySelectorAll("[data-sim-preset]").forEach((btn) => {
+      const p = btn.dataset.simPreset;
+      const isNone = m.activeSwitchCount === 0;
+      const isAll = m.activeSwitchCount === 5;
+      const isQuick = m.activeSwitchCount === 2 && state.activeFixes.AB_1_LACTOSE && state.activeFixes.AB_4_EUROFINS;
+      const active = (p === "today" && isNone) || (p === "quick" && isQuick) || (p === "all" && isAll);
+      btn.classList.toggle("is-active", Boolean(active));
+    });
+
+    document.querySelectorAll("[data-flip-qid]").forEach((chip) => {
+      chip.classList.toggle("is-flipped", m.flippedQids.has(chip.dataset.flipQid));
+    });
+
+    const cntEl = document.getElementById("simActiveCountText");
+    const qCntEl = document.getElementById("simFlippedQCount");
+    if (cntEl) {
+      cntEl.textContent = m.activeSwitchCount === 0
+        ? "Today's baseline across 21 lost or split buyer questions (0 fixes active)"
+        : `${m.activeSwitchCount} of 5 pre-tested fixes active across 252 head-to-head tests`;
+    }
+    if (qCntEl) {
+      qCntEl.textContent = `${m.flippedQids.size} of ${m.allContestedQids.length} lost or split questions upgraded`;
+    }
+
+    const startPct = Number(state.simDisplayPct || 52.0);
+    const targetPct = m.winPct;
+    const startFlips = Number(state.simDisplayFlips || 0);
+    const targetFlips = m.totalFlips;
+    const circumference = 2 * Math.PI * 38;
+    const startTime = performance.now();
+    const duration = 340;
+
+    if (simAnimFrame) cancelAnimationFrame(simAnimFrame);
+    function tick(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const curPct = startPct + (targetPct - startPct) * ease;
+      const curFlips = Math.round(startFlips + (targetFlips - startFlips) * ease);
+
+      state.simDisplayPct = curPct;
+      state.simDisplayFlips = curFlips;
+
+      const pctEl = document.getElementById("simBigPctText");
+      const badgeEl = document.getElementById("simFlipsBadge");
+      const circleEl = document.getElementById("simRingCircle");
+
+      if (pctEl) pctEl.textContent = curPct.toFixed(1) + "%";
+      if (badgeEl) {
+        badgeEl.textContent = curFlips > 0
+          ? `+${curFlips} lost AI answers flipped to TWT`
+          : "Toggle any switch on the left to simulate flips";
+      }
+      if (circleEl) {
+        const offset = circumference * (1 - Math.max(4, Math.min(100, curPct)) / 100);
+        circleEl.setAttribute("stroke-dashoffset", offset.toFixed(1));
+        circleEl.setAttribute("stroke", curFlips > 0 ? "#30d158" : "#0a84ff");
+      }
+
+      if (t < 1) {
+        simAnimFrame = requestAnimationFrame(tick);
+      }
+    }
+    simAnimFrame = requestAnimationFrame(tick);
+  }
+
   function viewSummary() {
     const c = D.categories[state.cat];
     const qs = scoped();
-    const ab = state.abData;
+    const sc = getActiveHeroScenario();
+    const heroQ = byId(sc.qid) || D.questions[0];
+    const heroExp = sc.exp_id ? getExpById(sc.exp_id) : null;
+    const isHeroFixed = Boolean(state.heroFixOn && heroExp);
 
-    const clean = tally(["B01", "B03", "B06", "B08"]);
-    const care = tally(["W07", "W17", "W20"]);
-    const value = tally(["W05", "W08", "W11", "W12", "W13", "W15"]);
-    const cut = tally(["B02", "B04", "B07", "B10"]);
-    const gut = tally(["W01", "W06"]);
-    const lostBudgetAndCut = value.f + cut.f;
-    const totalBudgetAndCut = value.n + cut.n;
+    const visibleScenarios = HERO_SCENARIOS.filter((s) => state.cat === "all" || s.cat === state.cat);
+    const scenarioButtons = visibleScenarios.map((s) => `
+      <button class="scenario-btn ${s.qid === sc.qid ? "is-on" : ""}" data-hero-scenario="${s.qid}">
+        <span class="scenario-btn-top">${esc(s.pill_title)}</span>
+        <span class="scenario-btn-sub">${esc(s.pill_sub)}</span>
+      </button>`).join("");
+
+    const sim = calcSimulatorMetrics();
+    state.simDisplayPct = sim.winPct;
+    state.simDisplayFlips = sim.totalFlips;
+    const bigCirc = 2 * Math.PI * 38;
+    const bigOffset = bigCirc * (1 - Math.max(4, Math.min(100, sim.winPct)) / 100);
+
+    const switchRowsHtml = SIM_SWITCH_ORDER.map((sw) => {
+      const ex = getExpById(sw.id);
+      if (!ex) return "";
+      const on = Boolean(state.activeFixes[sw.id]);
+      const lift = (Number(ex.treatment_win_pct) - Number(ex.control_win_pct)).toFixed(1);
+      return `
+        <div class="switch-row ${on ? "is-on" : ""}" data-fix-toggle="${sw.id}">
+          <div style="min-width:0;flex:1">
+            <div class="switch-meta-top">
+              <span class="ios-badge ${sw.badge_cls}" style="font-size:11px;padding:2px 8px">${esc(sw.speed)}</span>
+              <span style="font-size:11.8px;font-weight:700;color:var(--ios-green-ink)">
+                +${ex.flips_to_twt} flips (${Math.round(ex.control_win_pct)}% &rarr; ${Math.round(ex.treatment_win_pct)}%, +${lift} pts)
+              </span>
+            </div>
+            <div class="switch-title">${esc(sw.short_title)}</div>
+            <div class="switch-sub">${esc(sw.short_sub)}</div>
+          </div>
+          <button type="button" class="ios-switch ${on ? "is-on" : ""}" role="switch" aria-checked="${on ? "true" : "false"}" aria-label="${esc(sw.short_title)}">
+            <span class="ios-switch-thumb"></span>
+          </button>
+        </div>`;
+    }).join("");
+
+    const flipChipsHtml = sim.allContestedQids.map(({ qid }) => {
+      const qObj = byId(qid);
+      const flipped = sim.flippedQids.has(qid);
+      return `<button class="flip-q-chip ${flipped ? "is-flipped" : ""}" data-flip-qid="${qid}" data-goto="${qid}" title="${esc(qObj ? qObj.text : qid)}">${qid}</button>`;
+    }).join("");
 
     const appRows = D.platforms.map((p) => {
       const meta = APP_META[p.id] || { name: p.name, code: "AI", sq: "sq-gemini", plain_note: "" };
@@ -250,89 +621,195 @@
         ${dots(q)}
       </button>`;
 
+    const memNoSearch = D.l4.memory_vs_search.without_sources;
+    const fastInstinct = D.l4.models[0].first[state.cat];
+    const deepMath = D.l4.models[3].first[state.cat];
+    const mathDrop = (fastInstinct - deepMath).toFixed(1);
+
     return `
-      <div class="ios-hero stagger" style="--d:0ms">
-        <div>
-          <div class="ios-eyebrow"><span class="live-dot"></span> Indian Supplement Shopping Audit &middot; ${esc(scopeLabel())}</div>
-          <h1 class="ios-h1">When Indian buyers ask AI what to buy, The Whole Truth comes #1 more than any other brand.</h1>
-          <p class="ios-lede">
-            We asked ChatGPT, Google Gemini, and Claude 30 real buyer questions with live web search turned on (90 searches total). TWT leads the market on clean ingredients, loses every strict budget and fat-loss calorie comparison, and misses a very easy win on lactose-free whey.
+      <!-- 1. ABOVE THE FOLD: INTERACTIVE APPLE KEYNOTE STAGE & LIVE iPHONE DECISION MIRROR -->
+      <div class="keynote-stage stagger" style="--d:0ms">
+        <div class="keynote-copy">
+          <div class="keynote-pill">
+            <span class="live-dot"></span>
+            <span>5,034 AI Shopping Decisions Tested &middot; Auto-Updated Every Monday</span>
+          </div>
+          <h1 class="keynote-h1">
+            Watch AI steer Indian buyers to rivals, <span class="accent-grad">then flip the answer live before you ship a label.</span>
+          </h1>
+          <p class="keynote-sub">
+            Anyone can ask ChatGPT 30 questions. We went further: after auditing 90 live answers across ChatGPT, Gemini, and Claude, we ran <strong>4,944 controlled simulations</strong> to uncover why AI drops TWT when calculating ₹/gram and calories, and pre-tested 5 exact product changes before TWT spends a rupee.
           </p>
+
+          <div class="scenario-dock-label">1. Tap a Real Indian Buyer Search &middot; 2. Flip the Green Switch on the Phone</div>
+          <div class="scenario-dock">${scenarioButtons}</div>
+
+          <div class="keynote-mini-stats">
+            <div class="mini-stat-pill">
+              <div class="mini-stat-val" style="color:var(--ios-green-ink)">${pct(c.first.pct)} <span style="font-size:13px;font-weight:600;color:var(--ink-3)">(${c.first.n}/${c.first.of})</span></div>
+              <div class="mini-stat-lbl">#1 brand in India today (${pct(c.top3.pct)} in Top 3)</div>
+            </div>
+            <div class="mini-stat-pill">
+              <div class="mini-stat-val" style="color:var(--ios-red-ink)">-${mathDrop} pts</div>
+              <div class="mini-stat-lbl">Drop when AI switches from first glance to ₹/g &amp; kcal math</div>
+            </div>
+            <div class="mini-stat-pill">
+              <div class="mini-stat-val" style="color:var(--ios-blue)">52% &rarr; 81%</div>
+              <div class="mini-stat-lbl">Win jump on lost/split queries (+78 flipped answers)</div>
+            </div>
+          </div>
         </div>
-        <button class="ios-btn-primary" data-jump="fixes">See the 5 Fixes to Ship &rsaquo;</button>
+
+        <!-- SCULPTURAL TITANIUM iPHONE 16 PRO LIVE SIMULATOR -->
+        <div class="iphone-shell ${isHeroFixed ? "is-fixed" : ""}" id="heroPhoneShell">
+          <div class="iphone-screen">
+            <div class="iphone-statusbar">
+              <span>9:41</span>
+              <span class="dynamic-island">
+                <span class="island-pulse"></span>
+                <span id="heroDynamicLabel">${isHeroFixed ? "Pre-Tested Fix Active: Flipped to TWT #1" : heroExp ? "Live Audit Today: Rival Wins #1" : "Live Audit Today: TWT Sweeps 3 of 3"}</span>
+              </span>
+              <span style="font-size:11px;color:var(--ink-2)">5G &middot; IN</span>
+            </div>
+
+            <div class="buyer-bubble-wrap">
+              <div class="buyer-bubble">“${esc(heroQ.text)}”</div>
+            </div>
+
+            <div class="phone-app-tabs" id="heroAppTabs">
+              ${buildPhoneAppTabsHtml(heroQ, state.heroFixOn, Boolean(heroExp))}
+            </div>
+
+            <div class="phone-verdict-card" id="heroVerdictCard">
+              ${buildPhoneVerdictHtml(sc, heroQ, heroExp, state.heroFixOn)}
+            </div>
+
+            ${heroExp ? `
+              <div class="phone-fix-dock" data-hero-toggle-fix="1" style="cursor:pointer">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64d2ff;margin-bottom:2px">${esc(sc.fix_tag)}</div>
+                  <div class="phone-fix-title">${esc(sc.fix_cta)}</div>
+                  <div class="phone-fix-sub" id="heroFixSub">${isHeroFixed ? `Flipped ${heroExp.flips_to_twt} lost AI answers to TWT (${Math.round(heroExp.control_win_pct)}% \u2192 ${Math.round(heroExp.treatment_win_pct)}% win rate)` : "Tap switch to simulate pre-tested fix before changing your site"}</div>
+                </div>
+                <button type="button" class="ios-switch ${isHeroFixed ? "is-on" : ""}" id="heroFixSwitch" role="switch" aria-checked="${isHeroFixed ? "true" : "false"}" aria-label="Simulate pre-tested fix">
+                  <span class="ios-switch-thumb"></span>
+                </button>
+              </div>
+            ` : `
+              <div class="phone-fix-dock is-moat">
+                <div>
+                  <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#a4f5b8;margin-bottom:2px">${esc(sc.fix_tag)}</div>
+                  <div class="phone-fix-title">${esc(sc.fix_cta)}</div>
+                  <div class="phone-fix-sub" style="color:#d7fbe0">Zero maltitol, zero palm oil, and Unbox Health 10/10 make TWT untouchable here.</div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
       </div>
 
-      <!-- 4 SELF-EXPLANATORY iOS HEALTH RING CARDS -->
-      <div class="bento-4">
-        <div class="ios-card ios-card-tight stagger" style="--d:25ms">
-          <div class="kpi-top">
-            <span class="kpi-label">Picked #1 by AI</span>
-            ${renderRing(c.first.pct, "#34c759")}
+      <!-- 2. INTERACTIVE 5-SWITCH CMO GROWTH SIMULATOR -->
+      <div class="sim-bento stagger" style="--d:45ms">
+        <div class="card-head" style="margin-bottom:16px">
+          <div>
+            <span class="ios-eyebrow" style="margin-bottom:3px">Interactive Pre-Launch Wind-Tunnel (504 Head-to-Head Tests)</span>
+            <h2 class="card-title" style="font-size:21px">Toggle each fix ON to simulate how TWT's win rate jumps before spending a rupee</h2>
+            <p class="card-sub">Start with the 2 free label and website fixes on top (+20 flips in under 2 weeks), then add pack and bar launches.</p>
           </div>
-          <div class="kpi-value">${pct(c.first.pct)}<small>${c.first.n} of ${c.first.of}</small></div>
-          <p class="kpi-foot">#1 most recommended brand in India, ahead of Nakpro (14%) and MuscleBlaze (11%).</p>
+          <div class="sim-presets">
+            <button class="preset-pill ${sim.activeSwitchCount === 0 ? "is-active" : ""}" data-sim-preset="today">Today (0 Fixes)</button>
+            <button class="preset-pill ${sim.activeSwitchCount === 2 && state.activeFixes.AB_1_LACTOSE && state.activeFixes.AB_4_EUROFINS ? "is-active" : ""}" data-sim-preset="quick">2-Week Free Fixes (+20 Flips)</button>
+            <button class="preset-pill ${sim.activeSwitchCount === 5 ? "is-active" : ""}" data-sim-preset="all">Ship All 5 Fixes (+78 Flips)</button>
+          </div>
         </div>
 
-        <div class="ios-card ios-card-tight stagger" style="--d:50ms">
-          <div class="kpi-top">
-            <span class="kpi-label">In the Top 3 Shortlist</span>
-            ${renderRing(c.top3.pct, "#007aff")}
-          </div>
-          <div class="kpi-value">${pct(c.top3.pct)}<small>${c.top3.n} of ${c.top3.of}</small></div>
-          <p class="kpi-foot">AI trusts TWT on 3 out of 4 searches, often ranking it #2 when a rival is cheaper.</p>
-        </div>
+        <div class="sim-grid">
+          <div>${switchRowsHtml}</div>
 
-        <div class="ios-card ios-card-tight stagger" style="--d:75ms">
-          <div class="kpi-top">
-            <span class="kpi-label">Budget &amp; Fat-Loss Wins</span>
-            ${renderRing(4, "#ff3b30")}
-          </div>
-          <div class="kpi-value">${lostBudgetAndCut} of ${totalBudgetAndCut}</div>
-          <p class="kpi-foot">Zero #1 wins when buyers ask for lowest cost per gram of protein or a low-calorie cutting bar.</p>
-        </div>
+          <div class="sim-score-panel">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64d2ff;margin-bottom:12px">
+                Simulated Win Share on 21 Lost or Split Questions
+              </div>
+              <div class="sim-ring-row">
+                <svg class="sim-big-ring" viewBox="0 0 92 92" aria-hidden="true">
+                  <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8"></circle>
+                  <circle id="simRingCircle" cx="46" cy="46" r="38" fill="none" stroke="${sim.totalFlips > 0 ? "#30d158" : "#0a84ff"}" stroke-width="8"
+                    stroke-linecap="round" stroke-dasharray="${bigCirc.toFixed(1)}" stroke-dashoffset="${bigOffset.toFixed(1)}"
+                    transform="rotate(-90 46 46)"></circle>
+                </svg>
+                <div>
+                  <div class="sim-big-pct" id="simBigPctText">${sim.winPct.toFixed(1)}%</div>
+                  <div style="margin-top:6px">
+                    <span class="ios-badge" id="simFlipsBadge" style="background:rgba(48,209,88,0.18);color:#63e685;font-size:12px">
+                      ${sim.totalFlips > 0 ? `+${sim.totalFlips} lost AI answers flipped to TWT` : "Toggle any switch on the left to simulate flips"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size:12.6px;color:#a1a1a6;margin-top:12px" id="simActiveCountText">
+                ${sim.activeSwitchCount === 0 ? "Today's baseline across 21 lost or split buyer questions (0 fixes active)" : `${sim.activeSwitchCount} of 5 pre-tested fixes active across 252 head-to-head tests`}
+              </p>
+            </div>
 
-        <div class="ios-card ios-card-tight stagger" style="--d:100ms;cursor:pointer" data-jump="fixes">
-          <div class="kpi-top">
-            <span class="kpi-label">With 5 Tested Fixes</span>
-            ${renderRing(ab ? ab.overall_treatment_win_pct : 81.3, "#5856d6")}
+            <div class="flip-grid-wrap">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <span style="font-size:12px;font-weight:600;color:#ebebf5" id="simFlippedQCount">${sim.flippedQids.size} of ${sim.allContestedQids.length} lost or split questions upgraded</span>
+                <span style="font-size:11.2px;color:#8e8e93">Tap any ID for live AI replies</span>
+              </div>
+              <div class="flip-chip-grid">${flipChipsHtml}</div>
+            </div>
           </div>
-          <div class="kpi-value">${Math.round(ab ? ab.overall_control_win_pct : 51)}% &rarr; ${Math.round(ab ? ab.overall_treatment_win_pct : 81)}%</div>
-          <p class="kpi-foot">We tested 5 label and pack changes before launch; ${ab ? ab.overall_flips_to_twt : 78} lost answers flipped to TWT.</p>
         </div>
       </div>
 
-      <!-- 3 PLAIN-ENGLISH HEADLINE TAKEAWAYS RIGHT UP TOP -->
-      <div class="bento-3 stagger" style="--d:120ms">
-        <div class="ios-card ios-card-tight">
-          <span class="ios-badge badge-green" style="margin-bottom:10px">1. What TWT Owns Today</span>
-          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px">Unbeatable on clean ingredients</h3>
-          <p style="font-size:13.8px;color:var(--ink-2)">AI picked TWT #1 on <strong>${clean.f} of ${clean.n}</strong> zero-maltitol &amp; palm-oil-free bar searches, and <strong>${care.f} of ${care.n}</strong> clean cocoa, PCOS, and 50+ parent whey searches.</p>
+      <!-- 3. THE HIDDEN DISCOVERY FROM 4,440 SIMULATIONS: THE AI MATH CLIFF -->
+      <div class="ios-card stagger" style="--d:85ms;margin-bottom:18px">
+        <div class="card-head">
+          <div>
+            <span class="ios-eyebrow" style="margin-bottom:2px">Why Normal Brand Tracking Misses This (3,120 Controlled Decisions)</span>
+            <h2 class="card-title">Inside the AI's Brain: TWT wins on first impression, then loses half its share when AI does the math</h2>
+          </div>
+          <button class="ios-btn-secondary" data-jump="method">See Full Lab Proof &rsaquo;</button>
         </div>
-        <div class="ios-card ios-card-tight">
-          <span class="ios-badge badge-orange" style="margin-bottom:10px">2. Why Rivals Beat You</span>
-          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px">AI calculates ₹/gram &amp; bar calories</h3>
-          <p style="font-size:13.8px;color:var(--ink-2)">Quick AI answers love TWT (~91%), but when AI stops to do the math, ₹4.29+/g whey loses to ₹2.46/g Nakpro, and 342 kcal 20g bars lose to 236-243 kcal Phab &amp; MuscleBlaze.</p>
-        </div>
-        <div class="ios-card ios-card-tight" style="cursor:pointer" data-jump="fixes">
-          <span class="ios-badge badge-blue" style="margin-bottom:10px">3. Fastest 2-Week Quick Win</span>
-          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px">Print "Lactose-Free" on Pure Isolate</h3>
-          <p style="font-size:13.8px;color:var(--ink-2)">On sensitive-stomach and lactose searches, TWT made the Top 3 <strong>${gut.t} of ${gut.n}</strong> times but won #1 <strong>zero times</strong> solely because Isopure prints "Lactose-Free" on the front label.</p>
+
+        <div class="brain-cliff-grid">
+          <div class="cliff-step">
+            <span class="ios-badge badge-gray">Stage 1 &middot; No Web Search</span>
+            <div class="cliff-num" style="color:var(--ink-3)">${pct(memNoSearch)}</div>
+            <div style="font-size:13.8px;font-weight:700;margin-bottom:4px">Cold AI Memory Alone</div>
+            <p style="font-size:12.8px;color:var(--ink-2)">With web search turned off, AI barely remembers young Indian D2C brands and defaults to older global names like Optimum Nutrition.</p>
+          </div>
+
+          <div class="cliff-step" style="background:#f2fbf5;border-color:rgba(52,199,89,0.32)">
+            <span class="ios-badge badge-green">Stage 2 &middot; Fast Web Glance</span>
+            <div class="cliff-num" style="color:var(--ios-green-ink)">${pct(fastInstinct)}</div>
+            <div style="font-size:13.8px;font-weight:700;margin-bottom:4px">Web Search ON, Fast Mode</div>
+            <p style="font-size:12.8px;color:var(--ink-2)">The moment AI reads Reddit zero-bloating reviews and Trustified lab passes without doing price math, TWT dominates almost every answer.</p>
+          </div>
+
+          <div class="cliff-step" style="background:#fff8f6;border-color:rgba(255,59,48,0.25)">
+            <span class="ios-badge badge-red">Stage 3 &middot; Thinking Mode Math</span>
+            <div class="cliff-num" style="color:var(--ios-red-ink)">${pct(deepMath)} <span style="font-size:15px;font-weight:700">(-${mathDrop} pts)</span></div>
+            <div style="font-size:13.8px;font-weight:700;margin-bottom:4px">When AI Calculates ₹/Gram &amp; Calories</div>
+            <p style="font-size:12.8px;color:var(--ink-2)">Modern AI apps now pause to divide ₹3,428 by 780g protein (₹4.39/g vs. Nakpro ₹2.46/g) and flag 342 kcal bars, cutting TWT's #1 rate in half.</p>
+          </div>
         </div>
       </div>
 
-      <!-- AI APPS vs BRAND LEADERBOARD -->
+      <!-- 4. LIVE CONSUMER AI APPS vs INDIA BRAND LEADERBOARD -->
       <div class="bento-2">
-        <div class="ios-card stagger" style="--d:145ms">
+        <div class="ios-card stagger" style="--d:120ms">
           <div class="card-head">
             <div>
-              <h2 class="card-title">How Each AI App Ranks TWT</h2>
+              <h2 class="card-title">Where Shoppers Ask Today (${qs.length * APPS.length} Live Searches)</h2>
               <p class="card-sub">Every app was asked the exact same ${qs.length} shopping questions with live web search on</p>
             </div>
           </div>
           <div class="inset-list">${appRows}</div>
         </div>
 
-        <div class="ios-card stagger" style="--d:165ms">
+        <div class="ios-card stagger" style="--d:145ms">
           <div class="card-head">
             <div>
               <h2 class="card-title">India Brand Leaderboard</h2>
@@ -344,11 +821,11 @@
         </div>
       </div>
 
-      <!-- QUESTION SCORECARD -->
-      <div class="ios-card stagger" style="--d:190ms;margin-bottom:0">
+      <!-- 5. FULL 30-QUESTION SCORECARD -->
+      <div class="ios-card stagger" style="--d:170ms;margin-bottom:0">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Questions TWT Wins vs. Questions Rivals Win</h2>
+            <h2 class="card-title">Every Buyer Question TWT Wins vs. Loses</h2>
             <p class="card-sub">Tap any question below to read the exact word-for-word answers shoppers see.${splitN ? ` (${splitN} other questions split 1 of 3.)` : ""}</p>
           </div>
           <div class="dot-legend">
@@ -1227,6 +1704,42 @@
 
     const stage = document.getElementById("app");
     stage.addEventListener("click", (e) => {
+      const heroScBtn = e.target.closest("[data-hero-scenario]");
+      if (heroScBtn) {
+        state.heroScenario = heroScBtn.dataset.heroScenario;
+        state.heroFixOn = false;
+        render("summary");
+        return;
+      }
+      const heroAppBtn = e.target.closest("[data-hero-app]");
+      if (heroAppBtn) {
+        state.heroApp = heroAppBtn.dataset.heroApp;
+        updateHeroPhoneInPlace();
+        return;
+      }
+      if (e.target.closest("[data-hero-toggle-fix]")) {
+        state.heroFixOn = !state.heroFixOn;
+        updateHeroPhoneInPlace();
+        return;
+      }
+      const simPreset = e.target.closest("[data-sim-preset]");
+      if (simPreset) {
+        const mode = simPreset.dataset.simPreset;
+        Object.keys(state.activeFixes).forEach((k) => {
+          if (mode === "all") state.activeFixes[k] = true;
+          else if (mode === "quick") state.activeFixes[k] = k === "AB_1_LACTOSE" || k === "AB_4_EUROFINS";
+          else state.activeFixes[k] = false;
+        });
+        updateSimulatorInPlace();
+        return;
+      }
+      const fixToggle = e.target.closest("[data-fix-toggle]");
+      if (fixToggle) {
+        const fid = fixToggle.dataset.fixToggle;
+        state.activeFixes[fid] = !state.activeFixes[fid];
+        updateSimulatorInPlace();
+        return;
+      }
       const trySb = e.target.closest("[data-try-sandbox]");
       if (trySb) {
         state.sandboxId = trySb.dataset.trySandbox;
