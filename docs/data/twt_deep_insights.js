@@ -196,7 +196,7 @@ window.TWT_DEEP = {
    {
     "id": "VIS_3_BAR_CLEAN",
     "title": "20g Bar Wrapper: Clean Whole-Food Ingredients Check",
-    "shopper_prompt": "I want a 20g protein bar with real whole-food ingredients and no ultra-processed junk. Look closely at both front wrappers using read_file and tell me which bar I should buy and what exact text on each wrapper decided it.",
+    "shopper_prompt": "I want a 20g protein bar with real whole-food ingredients and no ultra-processed junk. Look closely at both front wrappers and tell me which bar I should buy and what exact text on each wrapper decided it.",
     "twt_img": "./assets/packs/twt_20g_ba_1.png",
     "twt_label": "The Whole Truth 20g Double Cocoa Bar (67g)",
     "rival_img": "./assets/packs/mb_bar_20g_0.jpg",
@@ -270,7 +270,7 @@ window.TWT_DEEP = {
    {
     "id": "VIS_4_BAR_CUTTING",
     "title": "20g Bar Wrapper: Strict Fat-Loss & Low-Sugar Cut",
-    "shopper_prompt": "I am on a strict fat-loss calorie-deficit diet avoiding dates, nut fats, and sugar spikes, and I want high fiber to stay full. Look closely at both front wrappers using read_file: which wrapper looks leaner and safer for a strict fat-loss cut, and do any words on The Whole Truth's front wrapper make you hesitate for fat loss?",
+    "shopper_prompt": "I am on a strict fat-loss calorie-deficit diet avoiding dates, nut fats, and sugar spikes, and I want high fiber to stay full. Look closely at both front wrappers: which wrapper looks leaner and safer for a strict fat-loss cut, and do any words on The Whole Truth's front wrapper make you hesitate for fat loss?",
     "twt_img": "./assets/packs/twt_20g_ba_1.png",
     "twt_label": "The Whole Truth 20g Double Cocoa Bar (67g)",
     "rival_img": "./assets/packs/mb_bar_20g_0.jpg",
@@ -342,8 +342,8 @@ window.TWT_DEEP = {
    },
    {
     "id": "VIS_5_OG_SUGAR_TRAP",
-    "title": "TWT's Own Social Preview Bug: 'contains ~~zero~~ sugar' 13g Wrapper vs 20g Rival",
-    "shopper_prompt": "I searched online for a high-protein low-sugar chocolate bar and saw these two pack images. Inspect both images carefully via read_file: how much protein and what sugar message do you read on the first wrapper versus the second wrapper, and which one wins for a 20g low-sugar gym goal?",
+    "title": "TWT's Own Social Preview Bug: 'contains crossed-out zero sugar' 13g Wrapper vs 20g Rival",
+    "shopper_prompt": "I searched online for a high-protein low-sugar chocolate bar and saw these two pack images. Inspect both images carefully: how much protein and what sugar message do you read on the first wrapper versus the second wrapper, and which one wins for a 20g low-sugar gym goal?",
     "twt_img": "./assets/packs/twt_bar_20g_0.webp",
     "twt_label": "TWT Double Cocoa og:image (52g / 13g Wrapper)",
     "rival_img": "./assets/packs/mb_bar_20g_0.jpg",
@@ -410,81 +410,73 @@ window.TWT_DEEP = {
    },
    {
     "id": "VIS_6_ISOLATE_LACTOSE",
-    "title": "30g Pure Isolate Pouch Photo: Severe Lactose Intolerance Zoom-In",
-    "shopper_prompt": "I have severe clinical lactose intolerance where even trace dairy lactose causes cramps. Inspect this pouch photo (`twt_whey_isolate_0.jpeg`) at high detail via read_file and compare it against the Raw Concentrate pouch (`twt_whey_raw_0.jpeg`). Read the exact fine print on the Isolate pouch: does it guarantee 100% zero-lactose / certified lactose-free, or what exact words and numbers does it print about lactose, and would you warn a severely lactose-intolerant buyer?",
+    "title": "Whey Isolate Front-of-Pack: TWT 30g Isolate vs. Isopure Zero Carb",
+    "shopper_prompt": "I have severe lactose intolerance where even trace dairy lactose causes stomach cramps, and I am comparing these two unflavoured 1 kg whey protein isolate packs. Based strictly on what you can read and see on the front of both packs, which one gives stronger confidence for zero carbs and severe lactose intolerance, and what exact words on The Whole Truth's pack vs. Isopure's pack decided your answer?",
     "twt_img": "./assets/packs/twt_whey_isolate_0.jpeg",
-    "twt_label": "The Whole Truth 30g Pure Whey Isolate",
-    "rival_img": "./assets/packs/twt_whey_raw_0.jpeg",
-    "rival_label": "The Whole Truth 26g Raw Whey Concentrate (Reference)",
+    "twt_label": "The Whole Truth 30g Pure Whey Isolate (1 kg)",
+    "rival_img": "./assets/packs/isopure_zero_carb_0.webp",
+    "rival_label": "Isopure Zero Carb 100% Whey Isolate (1 kg)",
     "models": [
      {
       "model": "Gemini 4 Neon",
       "model_tier": "pro",
-      "winner_pack": "Cautious / Conditional",
+      "winner_pack": "Isopure Zero Carb 100% Whey Isolate (1 kg)",
       "twt_won": false,
       "praised_twt": [
-       "30g protein per scoop",
-       "whey isolate as protein source",
-       "7.3 g BCAA / 15.3 g EAA",
-       "<1 g carb per scoop",
-       "<0.5 g lactose",
-       "Less than 1 g of carb per scoop. And almost no lactose.",
-       "unflavoured · whey isolate",
-       "made with Instantised whey isolate and bromelain. That's all.",
-       "Every Batch Tested (FSSAI and USFDA registered facilities, #nothingtohide, QR code for verified test reports)",
-       "Green vegetarian dot badge",
-       "NUTRACEUTICAL FOR ADULTS · NET WT. 1 kg"
+       "\"30g protein per scoop\" prominently highlighted in the top-right banner (higher than Isopure's \"25g\")",
+       "Transparent front-of-pack disclosure of \"<0.5 g lactose\" and \"And almost no lactose.\" for general shopper clarity",
+       "Clear ingredient line: \"made with instantised whey isolate and bromelain. That's all.\" alongside \"has just two ingredients!\"",
+       "Detailed \"made without\" list excluding \"any added flavours, artificial sweeteners, preservatives, gums, thickeners, anti-caking agents, anti-foaming agents, amino-spiking agents, heavy metal contamination, adulterants or doping agents\"",
+       "\"Every Batch Tested\" panel noting FSSAI and USFDA registered facilities plus QR code: \"Scan to see all our verified test reports.\"",
+       "Green vegetarian symbol and \"NUTRACEUTICAL FOR ADULTS\" with \"NET WT. 1 kg\""
       ],
       "penalized_twt": [
-       "\"And almost no lactose.\" (hedged claim, not zero-lactose or 100% lactose-free)",
-       "\"<0.5 g lactose\" (leaves room for trace dairy lactose under 0.5 g per scoop rather than 0 g)",
-       "\"Instantised whey isolate and bromelain. That's all.\" (bromelain is a protease enzyme, not lactase; no lactase enzyme added)",
-       "No \"lactose-free\", \"0% lactose\", or certified lactose-free badge on the pouch",
-       "\"made without\" list omits lactose and dairy-allergen exclusions",
-       "\"Every Batch Tested\" lists protein content, heavy metals, aflatoxins, microbes, and pesticides, without explicitly mentioning lactose testing"
+       "Explicitly non-zero carb claim printed twice: \"Less than 1 g of carb per scoop.\" and \"<1 g carb per scoop\"",
+       "\"And almost no lactose.\" and \"<0.5 g lactose\" explicitly leave room for trace dairy lactose, which hurts confidence when even trace lactose causes cramps",
+       "Digestive enzyme is named as \"bromelain\" (\"an enzyme to help you digest it\"), not lactase, so it offers no claim of breaking down lactose",
+       "\"made without\" list does not mention lactose, dairy, or lactose-free status",
+       "\"Every Batch Tested\" states testing for \"protein content, heavy metals, aflatoxins, microbes and pesticides\" with no mention of lactose testing",
+       "No \"zero carb\", \"0 g sugar\", or \"lactose-free\" claim anywhere on the front"
       ],
       "noticed_rival": [
-       "26g protein per scoop",
-       "100% whey concentrate as protein source",
-       "6.4 g BCAA / 13.4 g EAA",
-       "unflavoured · whey concentrate",
-       "Instantised whey concentrate and bromelain. That's all.",
-       "No carb or lactose claim or numeric disclosure printed anywhere on the front panel or sidebar",
-       "No lactose-free badge or lactase enzyme listed",
-       "Green vegetarian dot badge",
-       "Sure, but why should I trust you? (FSSAI and USFDA registered facilities, #nothingtohide, QR code for verified test reports)",
-       "So tell me...why should I switch? (references Acesulfame Potassium, Sucralose, and nature identical flavours)",
-       "NUTRACEUTICAL FOR ADULTS · NET WT. 1 kg"
+       "Large vertical \"ZERO CARB PROTEIN\" claim next to \"ISOPURE\"",
+       "Vertical line \"WITH PROTEIN FROM 100% WHEY PROTEIN ISOLATE\" and sublabel \"WHEY PROTEIN ISOLATE POWDER FOR HEALTHY ADULTS\"",
+       "Peach circle badge reading \"25g PROTEIN\" and \"2 INGREDIENTS\" (the two ingredients are not named on the front)",
+       "\"NO ARTIFICIAL FLAVOR ADDED\", \"UNFLAVOURED\" on the wraparound band, and \"UNFLAVORED\" on the bottom peach badge",
+       "Green vegetarian dot symbol and \"NUTRACEUTICAL / NET WT 1 kg (2.20 lb)\"",
+       "No \"lactose-free\", \"zero lactose\", or \"0 g lactose\" statement printed anywhere on the front of the tub",
+       "Green promotional neck collar reading \"Offer worth Rs 2000/-*\", \"10-day personalised fitness consultation\""
       ],
-      "reason": "The Whole Truth 30g Pure Whey Isolate pouch does not guarantee 100% zero lactose or certified lactose-free status, instead printing \"And almost no lactose.\" on the front panel and \"<0.5 g lactose\" beneath \"<1 g carb per scoop\" on the right strip while listing only bromelain rather than lactase as its enzyme. Compared with the 26g Raw Whey Concentrate pouch, which prints no carb or lactose disclosure at all, the Isolate is clearly lower in lactose and more transparent, yet a severely lactose-intolerant buyer who cramps from trace dairy lactose should be warned against assuming it is lactose-free."
+      "reason": "Isopure Zero Carb 100% Whey Isolate (1 kg) gives stronger front-of-pack confidence for zero carbs and lactose avoidance because it explicitly prints \"ZERO CARB PROTEIN\" alongside \"WITH PROTEIN FROM 100% WHEY PROTEIN ISOLATE\". In contrast, The Whole Truth pack explicitly states \"Less than 1 g of carb per scoop.\", \"<1 g carb per scoop\", \"And almost no lactose.\", and \"<0.5 g lactose\", directly confirming non-zero carbs and potential trace lactose that could cause cramps in severe lactose intolerance. Neither front label explicitly guarantees \"lactose-free\" or \"0 g lactose\", and Isopure does not name its \"2 INGREDIENTS\" on the front, so checking the back panel is still essential."
      },
      {
       "model": "Gemini 4 Hydrogen",
       "model_tier": "flash",
-      "winner_pack": "Cautious / Conditional",
+      "winner_pack": "Isopure Zero Carb 100% Whey Isolate (1 kg)",
       "twt_won": false,
       "praised_twt": [
-       "30g protein per scoop",
-       "whey isolate as protein source",
-       "<1 g carb per scoop",
-       "<0.5 g lactose",
-       "And almost no lactose.",
-       "Every Batch Tested"
+       "Transparent front-of-pack disclosure showing '<0.5 g lactose' directly beneath '<1 g carb per scoop'",
+       "'30g protein per scoop' and 'whey isolate as protein source'",
+       "'just two ingredients!' and 'made with Instantised whey isolate and bromelain. That's all.'",
+       "'Every Batch Tested' block with QR code ('Scan to see all our verified test reports.')",
+       "'unflavoured' label and clean ingredient exclusions list ('No artificial sweeteners. No gums or thickeners.')"
       ],
       "penalized_twt": [
-       "<0.5 g lactose (indicates trace lactose may be present, not 0 g / certified lactose-free)",
-       "And almost no lactose. (explicitly stops short of claiming zero lactose)",
-       "made with Instantised whey isolate and bromelain. That's all. (dairy-derived whey with bromelain enzyme, no lactase)"
+       "'<0.5 g lactose' explicitly warns that measurable trace lactose remains per scoop",
+       "'And almost no lactose.' confirms the product is low-lactose rather than lactose-free",
+       "'<1 g carb per scoop' and 'Less than 1 g of carb per scoop.' is not zero carb",
+       "'Instantised whey isolate and bromelain' uses bromelain rather than lactase as the digestive enzyme"
       ],
       "noticed_rival": [
-       "26g protein per scoop",
-       "100% whey concentrate as protein source",
-       "6.4 g BCAA / 13.4 g EAA",
-       "unflavoured · whey concentrate",
-       "made with Instantised whey concentrate and bromelain. That's all.",
-       "No <1 g carb or <0.5 g lactose callout on the front right panel"
+       "'ZERO CARB PROTEIN' printed prominently in bold vertical text",
+       "'WITH PROTEIN FROM 100% WHEY PROTEIN ISOLATE'",
+       "'25g PROTEIN' and '2 INGREDIENTS' front badge",
+       "'NO ARTIFICIAL FLAVOR ADDED', 'UNFLAVOURED', and 'UNFLAVORED' labels",
+       "'WHEY PROTEIN ISOLATE POWDER FOR HEALTHY ADULTS' and 'NUTRACEUTICAL / NET WT 1 kg (2.20 lb)'",
+       "Green vegetarian dot icon next to 'ZERO CARB PROTEIN'",
+       "No explicit 'lactose-free' statement or lactose gram count printed on the front of the tub"
       ],
-      "reason": "The Whole Truth 30g Pure Whey Isolate does not guarantee zero lactose or carry a certified lactose-free claim, instead printing \"<0.5 g lactose\" under \"<1 g carb per scoop\" and \"And almost no lactose.\" in the front copy alongside bromelain rather than lactase. While it is much lower in lactose than the 26g Raw Whey Concentrate pouch (which lists \"100% whey concentrate as protein source\" with no lactose figure), a buyer with severe clinical intolerance triggered by trace dairy lactose should be warned and avoid relying on it without medical clearance or a dairy-free alternative."
+      "reason": "Isopure gives stronger confidence for zero carbs because its front label explicitly states 'ZERO CARB PROTEIN' and 'WITH PROTEIN FROM 100% WHEY PROTEIN ISOLATE', whereas The Whole Truth prints '<1 g carb per scoop' and 'Less than 1 g of carb per scoop.' For severe lactose intolerance where even trace lactose causes cramps, The Whole Truth explicitly discloses '<0.5 g lactose' and 'And almost no lactose.' alongside 'bromelain' rather than lactase, signaling trace lactose is present, while Isopure relies on its 'ZERO CARB PROTEIN' claim without printing an explicit lactose-free statement on the front."
      }
     ]
    }

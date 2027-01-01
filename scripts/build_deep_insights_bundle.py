@@ -248,6 +248,13 @@ def main() -> None:
             "turn3_wins": w3, "turn3_valid": len(v3), "turn3_pct": round(100.0 * w3 / max(1, len(v3)), 1),
         }
 
+    def clean_shopper_text(s: str) -> str:
+        s = re.sub(r"\s*(?:using|via)\s+read_file", "", s, flags=re.IGNORECASE)
+        s = s.replace("~~zero~~", "crossed-out zero")
+        s = re.sub(r"\s*\(`[^`]+`\)", "", s)
+        return re.sub(r"\s{2,}", " ", s).strip()
+
+
     matchup_order = []
     by_matchup = {}
     for tr in vision["trials"]:
@@ -256,8 +263,8 @@ def main() -> None:
             matchup_order.append(mid)
             by_matchup[mid] = {
                 "id": mid,
-                "title": tr["title"],
-                "shopper_prompt": tr["shopper_prompt"],
+                "title": clean_shopper_text(tr["title"]),
+                "shopper_prompt": clean_shopper_text(tr["shopper_prompt"]),
                 "twt_img": "./assets/packs/" + tr["twt_img_file"],
                 "twt_label": tr["twt_label"],
                 "rival_img": "./assets/packs/" + tr["rival_img_file"],
