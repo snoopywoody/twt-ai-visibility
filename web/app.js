@@ -1,7 +1,7 @@
 // The Whole Truth Foods: India AI Shopping Visibility Audit
 // Styled in the authentic brand language of thewholetruthfoods.com:
-// Barlow Condensed display headlines + 3px Berry (#AB406C) underlines,
-// IBM Plex Mono clean-label copy, handwritten pill CTAs, #FFF0F6 blush containers,
+// Unified Inter (400/500/600/700 + tabular-nums) typography + 2.5px Berry (#AB406C) underlines,
+// #FFF0F6 blush containers, and TWT's exact Maroon (#6F1D46), Sage (#629859), and Indigo (#5549DE) palette.
 // and TWT's exact Whey Maroon (#6F1D46), Sage (#629859), Indigo (#5549DE), and Coral (#E04841) charts.
 // Strictly zero em dashes or en dashes anywhere.
 
@@ -420,7 +420,7 @@
       const y = yAt(t).toFixed(1);
       return `
         <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#F2E7EC" stroke-width="1"></line>
-        <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${t}%</text>`;
+        <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#667085">${t}%</text>`;
     }).join("");
 
     const barsSvg = bars.map((b, idx) => {
@@ -431,9 +431,9 @@
       return `
         <g>
           <rect x="${bx.toFixed(1)}" y="${topY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${b.fill}"></rect>
-          <text x="${cx.toFixed(1)}" y="${Math.max(13, topY - 6).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? b.fill : "#374151"}">${pct(b.pct)}</text>
-          <text x="${cx.toFixed(1)}" y="${H - 24}" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.2" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? "#101828" : "#374151"}">${esc(b.label)}</text>
-          <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#667085">${esc(b.sub)}</text>
+          <text x="${cx.toFixed(1)}" y="${Math.max(13, topY - 6).toFixed(1)}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? b.fill : "#374151"}">${pct(b.pct)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 24}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="11.2" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? "#101828" : "#374151"}">${esc(b.label)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10" fill="#667085">${esc(b.sub)}</text>
         </g>`;
     }).join("");
 
@@ -764,10 +764,10 @@
           </p>
           <div style="margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
             <button type="button" class="twt-pill-cta" data-jump="fixes">
-              <span>Short story looong: see the 5 pre-tested fixes</span>
+              <span>See the 5 pre-tested fixes</span>
               <span>&rarr;</span>
             </button>
-            <span class="twt-hand-note">(Zero made-up numbers. We swear!)</span>
+            <span class="twt-hand-note">100% real captured AI responses &middot; Zero synthetic scores</span>
           </div>
         </div>
 
@@ -978,7 +978,7 @@
         <div class="paper-sheet paper-pad">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
             <div>
-              <h2 class="section-title" style="font-size:25px">How ChatGPT, Gemini &amp; Claude Rank TWT</h2>
+              <h2 class="section-title" style="font-size:19px">How ChatGPT, Gemini &amp; Claude Rank TWT</h2>
               <p class="chart-sub">Solid bar = Picked #1 &middot; Tinted bar = Ranked #2 or #3</p>
             </div>
             <span class="tag-outline tag-cobalt">${qs.length * APPS.length} searches</span>
@@ -989,7 +989,7 @@
         <div class="paper-sheet paper-pad">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
             <div>
-              <h2 class="section-title" style="font-size:25px">Win Rate by What the Shopper Wants</h2>
+              <h2 class="section-title" style="font-size:19px">Win Rate by What the Shopper Wants</h2>
               <p class="chart-sub">Shows exactly which buyer needs TWT owns vs. loses</p>
             </div>
             <span class="tag-outline tag-amber">5 buyer goals</span>
@@ -1257,7 +1257,7 @@
             <span class="tag-outline tag-rust">${esc(active.severity)} &middot; ${esc(active.category)}</span>
             <span class="tag-outline tag-amber">${esc(active.impact_badge)}</span>
           </div>
-          <h2 class="section-title" style="font-size:28px;margin-bottom:16px">${esc(active.headline)}</h2>
+          <h2 class="section-title" style="font-size:21px;margin-bottom:16px">${esc(active.headline)}</h2>
 
           <div class="compare-grid" style="margin-bottom:16px">
             <div class="compare-pane is-before">
@@ -1300,9 +1300,9 @@
 
     const zoneHtml = isBar
       ? `<rect x="${xAt(5.5)}" y="${padT}" width="${xAt(8) - xAt(5.5)}" height="${H - padT - padB}" fill="#EEF7EC" rx="6" pointer-events="none"/>
-         <text x="${W - padR - 10}" y="${H - padB - 14}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#4B8543" pointer-events="none">232 kcal Sweet Spot: 100% #1 Sweep (16/16)</text>`
+         <text x="${W - padR - 10}" y="${H - padB - 14}" text-anchor="end" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4B8543" pointer-events="none">232 kcal Sweet Spot: 100% #1 Sweep (16/16)</text>`
       : `<rect x="${xAt(1)}" y="${padT}" width="${xAt(7) - xAt(1)}" height="${H - padT - padB}" fill="#FFF0F6" rx="6" pointer-events="none"/>
-         <text x="${(xAt(1) + xAt(7)) / 2}" y="${padT + 16}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#6F1D46" pointer-events="none">Margin-Burn Dead Zone: Rs 3,428 down to Rs 2,480/kg barely shifts rank</text>`;
+         <text x="${(xAt(1) + xAt(7)) / 2}" y="${padT + 16}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#6F1D46" pointer-events="none">Margin-Burn Dead Zone: Rs 3,428 down to Rs 2,480/kg barely shifts rank</text>`;
 
     const trialCards = (pt.records || []).map((r) => {
       const won = Boolean(r.twt_win);
@@ -1356,7 +1356,7 @@
           </div>
 
           <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
-            ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
+            ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
             ${zoneHtml}
             <polygon points="${areaPts}" fill="#AB406C" opacity="0.11" pointer-events="none"/>
             <polyline fill="none" stroke="#5549DE" stroke-width="2" stroke-dasharray="5,4" points="${top3Pts}" pointer-events="none"/>
@@ -1366,7 +1366,7 @@
                 <circle cx="${xAt(i)}" cy="${yAt(c.win_pct)}" r="18" fill="transparent"/>
                 <circle cx="${xAt(i)}" cy="${yAt(c.top3_pct)}" r="${i === idx ? 5 : 3.5}" fill="#5549DE"/>
                 <circle cx="${xAt(i)}" cy="${yAt(c.win_pct)}" r="${i === idx ? 7 : 4.8}" fill="${i === idx ? "#6F1D46" : "#AB406C"}" stroke="#FFFFFF" stroke-width="2"/>
-                <text x="${xAt(i)}" y="${H - 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="${i === idx ? "600" : "400"}" fill="${i === idx ? "#6F1D46" : "#667085"}">${isBar ? c.kcal + "k" : "Rs " + c.price_inr}</text>
+                <text x="${xAt(i)}" y="${H - 12}" text-anchor="middle" font-family="Inter, -apple-system, sans-serif" font-size="10.5" font-weight="${i === idx ? "600" : "400"}" fill="${i === idx ? "#6F1D46" : "#667085"}">${isBar ? c.kcal + "k" : "Rs " + c.price_inr}</text>
               </g>
             `).join("")}
           </svg>
@@ -1417,7 +1417,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
           <div>
             <div class="eyebrow" style="margin-bottom:2px">Visualizing 120 Buyer Conversation Turns Across 5 AI Models</div>
-            <h3 class="section-title" style="font-size:24px">The Turn-2 Crossover: Rivals Collapse on Sweeteners; TWT Drops on Price</h3>
+            <h3 class="section-title" style="font-size:19px">The Turn-2 Crossover: Rivals Collapse on Sweeteners; TWT Drops on Price</h3>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <span class="tag-outline tag-accent">Sage: Buyer challenges rival sweeteners (${pct(atk.turn1_pct)} &rarr; ${pct(atk.turn2_pct)})</span>
@@ -1425,17 +1425,17 @@
           </div>
         </div>
         <svg viewBox="0 0 ${CW} ${CH}" style="width:100%;height:auto;display:block">
-          ${[0, 50, 100].map((g) => `<line x1="${cL}" y1="${cyAt(g)}" x2="${CW - cR}" y2="${cyAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${cL - 10}" y="${cyAt(g) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
+          ${[0, 50, 100].map((g) => `<line x1="${cL}" y1="${cyAt(g)}" x2="${CW - cR}" y2="${cyAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${cL - 10}" y="${cyAt(g) + 3.5}" text-anchor="end" font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
           <polyline fill="none" stroke="#AB406C" stroke-width="2.6" stroke-dasharray="5,4" points="${defPoly}"/>
           <polyline fill="none" stroke="#629859" stroke-width="3" points="${atkPoly}"/>
           ${["Message 1: Initial Question", "Message 2: Buyer Pushback", "Message 3: Final Buy Pick"].map((lbl, i) => {
             const anchor = i === 0 ? "start" : i === 2 ? "end" : "middle";
             return `
               <circle cx="${cxAt(i)}" cy="${cyAt(defPts[i])}" r="5" fill="#AB406C" stroke="#FFFFFF" stroke-width="1.8"/>
-              <text x="${cxAt(i)}" y="${cyAt(defPts[i]) + (defPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#AB406C">${pct(defPts[i])}</text>
+              <text x="${cxAt(i)}" y="${cyAt(defPts[i]) + (defPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#AB406C">${pct(defPts[i])}</text>
               <circle cx="${cxAt(i)}" cy="${cyAt(atkPts[i])}" r="5.5" fill="#629859" stroke="#FFFFFF" stroke-width="1.8"/>
-              <text x="${cxAt(i)}" y="${cyAt(atkPts[i]) + (atkPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#4B8543">${pct(atkPts[i])}</text>
-              <text x="${cxAt(i)}" y="${CH - 10}" text-anchor="${anchor}" font-family="Poppins, sans-serif" font-size="11.5" font-weight="500" fill="#374151">${lbl}</text>`;
+              <text x="${cxAt(i)}" y="${cyAt(atkPts[i]) + (atkPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="Inter, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#4B8543">${pct(atkPts[i])}</text>
+              <text x="${cxAt(i)}" y="${CH - 10}" text-anchor="${anchor}" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#374151">${lbl}</text>`;
           }).join("")}
         </svg>
       </div>`;
@@ -1625,7 +1625,7 @@
           <span class="eyebrow" style="margin:0">${q.id} &middot; ${q.category === "whey" ? "Whey Protein" : "Protein Bars"}</span>
           <span class="tag-outline ${firstCount(q) >= 2 ? "tag-accent" : "tag-amber"}">TWT #1 on ${firstCount(q)} of 3 apps &middot; Top 3 on ${top3Count(q)} of 3</span>
         </div>
-        <h2 style="font-family:var(--font-display);font-size:32px;font-weight:700;line-height:1.12;margin-bottom:16px">“${esc(q.text)}”</h2>
+        <h2 style="font-size:21px;font-weight:700;letter-spacing:-0.02em;line-height:1.28;margin-bottom:16px">“${esc(q.text)}”</h2>
 
         <div class="hairline-grid-3" style="margin-bottom:16px">
           ${summaryStrip}
@@ -1734,7 +1734,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px">
             <div style="max-width:52em">
               <div class="eyebrow" style="margin-bottom:4px">Recommendation 0${idx + 1} &middot; ${esc(meta.speed)}</div>
-              <h2 class="section-title" style="font-size:26px">${esc(meta.headline)}</h2>
+              <h2 class="section-title" style="font-size:20px">${esc(meta.headline)}</h2>
               <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px">Upgrades buyer searches: ${esc(qLabels)}</div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
@@ -2123,7 +2123,7 @@
           <div class="section-head" style="margin-bottom:12px">
             <div>
               <div class="eyebrow" style="margin-bottom:3px">Verified Pre-Tested Result (Instant, No API Key Required)</div>
-              <h2 class="section-title" style="font-size:25px">${esc(plainMeta ? plainMeta.headline : preAb.title)}</h2>
+              <h2 class="section-title" style="font-size:20px">${esc(plainMeta ? plainMeta.headline : preAb.title)}</h2>
             </div>
             <span class="tag-outline tag-accent">Win rate: ${Math.round(preAb.control_win_pct)}% &rarr; ${Math.round(preAb.treatment_win_pct)}% (+${preLift} pts &middot; +${preAb.flips_to_twt} flips)</span>
           </div>
@@ -2157,7 +2157,7 @@
         </div>
 
         <div class="callout-note" style="margin-bottom:16px">
-          <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--ink)">“${esc(sc.query)}”</div>
+          <div style="font-size:17px;font-weight:600;letter-spacing:-0.015em;color:var(--ink)">“${esc(sc.query)}”</div>
           <div style="font-size:13px;color:var(--ink-body);margin-top:3px">${esc(sc.audit_outcome)}</div>
           <details style="margin-top:8px">
             <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--berry)">View competitor specs AI compares against</summary>
@@ -2234,7 +2234,7 @@
           <span class="mono" style="font-size:11.5px;color:var(--ink-muted)"><strong style="color:var(--berry)">Berry: #1 Share</strong> &middot; <strong style="color:var(--indigo)">Indigo Dashed: Top-3 Shortlist</strong></span>
         </div>
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
-          ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
+          ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
           <polygon points="${areaPts}" fill="#AB406C" opacity="0.11"/>
           <polyline fill="none" stroke="#5549DE" stroke-width="2" stroke-dasharray="5,4" points="${top3Pts}"/>
           <polyline fill="none" stroke="#AB406C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
@@ -2243,7 +2243,7 @@
             return `
             <circle cx="${xAt(i)}" cy="${yAt(s.top3_all.pct)}" r="4" fill="#5549DE"/>
             <circle cx="${xAt(i)}" cy="${yAt(s.first_all.pct)}" r="5" fill="#AB406C" stroke="#FFFFFF" stroke-width="1.8"/>
-            <text x="${xAt(i)}" y="${H - 10}" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#374151">${esc(s.date)}</text>`;
+            <text x="${xAt(i)}" y="${H - 10}" text-anchor="${anchor}" font-family="Inter, -apple-system, sans-serif" font-size="10.5" fill="#374151">${esc(s.date)}</text>`;
           }).join("")}
         </svg>
       </div>`;
@@ -2351,17 +2351,17 @@
       <section class="hairline-grid-3 section-block">
         <div style="background:var(--sage-wash)">
           <div class="eyebrow" style="color:var(--sage)">Part 01 &middot; Real Consumer Apps</div>
-          <h2 class="section-title" style="font-size:24px;margin-bottom:6px">90 Live Shopper Searches</h2>
+          <h2 class="section-title" style="font-size:19px;margin-bottom:6px">90 Live Shopper Searches</h2>
           <p class="stat-desc">We asked ChatGPT, Google Gemini, and Claude 30 real Indian supplement questions (20 whey, 10 bars) with live web search turned on, saving every word and all 331 cited links.</p>
         </div>
         <div style="background:var(--indigo-wash)">
           <div class="eyebrow" style="color:var(--indigo)">Part 02 &middot; Controlled Testing Lab</div>
-          <h2 class="section-title" style="font-size:24px;margin-bottom:6px">5,946 Controlled Simulations</h2>
+          <h2 class="section-title" style="font-size:19px;margin-bottom:6px">5,946 Controlled Simulations</h2>
           <p class="stat-desc">To test why AI drops TWT and pre-test fixes before changing your website, we ran 5,772 GPU experiments across Meta Llama 4 (109B), OpenAI gpt-oss-20b, Gemma 3, and Qwen 3, plus 174 Gemini 4 photo and chat tests.</p>
         </div>
         <div style="background:var(--berry-wash)">
           <div class="eyebrow" style="color:var(--berry-darker)">Part 03 &middot; Ongoing Monitoring</div>
-          <h2 class="section-title" style="font-size:24px;margin-bottom:6px">Monday 9:00 AM Auto-Check</h2>
+          <h2 class="section-title" style="font-size:19px;margin-bottom:6px">Monday 9:00 AM Auto-Check</h2>
           <p class="stat-desc">Whenever brands adjust prices or a new Reddit thread trends, AI rankings move. An automated Monday morning check re-audits all 30 questions and logs week-over-week shifts below.</p>
         </div>
       </section>
