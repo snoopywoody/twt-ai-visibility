@@ -1,5 +1,8 @@
 // The Whole Truth Foods: India AI Shopping Visibility Audit
-// Warm Botanical Swiss-Editorial UI with Purposeful Visual Charts & Everyday Language
+// Styled in the authentic brand language of thewholetruthfoods.com:
+// Barlow Condensed display headlines + 3px Berry (#AB406C) underlines,
+// IBM Plex Mono clean-label copy, handwritten pill CTAs, #FFF0F6 blush containers,
+// and TWT's exact Whey Maroon (#6F1D46), Sage (#629859), Indigo (#5549DE), and Coral (#E04841) charts.
 // Strictly zero em dashes or en dashes anywhere.
 
 (function () {
@@ -9,36 +12,26 @@
   const APPS = ["chatgpt", "gemini", "claude"];
   const TWT = "The Whole Truth";
 
-  const SECTION_TITLES = {
-    summary: "Summary",
-    discoveries: "Key Discoveries",
-    questions: "What Shoppers See",
-    fixes: "5 Fixes to Ship",
-    sources: "Websites AI Trusts",
-    sandbox: "Test New Copy",
-    method: "How We Tested",
-  };
-
   const APP_META = {
     chatgpt: {
       name: "ChatGPT",
       code: "GPT",
       pill: "pill-gpt",
-      color: "#0F8A6B",
-      plain_note: "Rewards TWT's Oct 2026 lab test reports and clean bars; switches to Nakpro on strict budget whey and MuscleBlaze on low-calorie bars.",
+      color: "#4B8543",
+      plain_note: "Loves TWT's Oct 2026 lab test reports and clean bars; switches to Nakpro on strict budget whey and MuscleBlaze on low-calorie bars.",
     },
     gemini: {
       name: "Google Gemini",
       code: "GEM",
       pill: "pill-gem",
-      color: "#2457A6",
+      color: "#5549DE",
       plain_note: "Weighs Reddit r/Fitness_India heavily. Picks TWT on zero-sucralose, PCOS, and 50+ parent whey, while flagging 2026 prices and 342 kcal bars.",
     },
     claude: {
       name: "Claude",
       code: "CL",
       pill: "pill-claude",
-      color: "#C25934",
+      color: "#AB406C",
       plain_note: "Strictest on cost-per-gram and calorie math. Places TWT in the Top 3 on 23 of 30 searches, often at #2 behind cheaper Nakpro, Biozyme, or Phab.",
     },
   };
@@ -112,7 +105,6 @@
   const QUERY_FIX_LOOKUP = {};
   const AB_STORAGE_KEY = "TWT_AB_COUNTERFACTUALS_V1";
   const KEY_STORAGE = "TWT_SANDBOX_GEMINI_KEY";
-  const SIDEBAR_COLLAPSE_KEY = "TWT_SIDEBAR_COLLAPSED";
 
   function loadStoredAb() {
     if (D.ab_counterfactuals) return D.ab_counterfactuals;
@@ -228,7 +220,7 @@
   }
 
   function rankPips(q) {
-    return `<span class="rank-pip-group" title="ChatGPT, Google Gemini, Claude (Green = #1, Amber = #2 or #3, Empty = Outside Top 3)">${APPS.map((a) => {
+    return `<span class="rank-pip-group" title="ChatGPT, Google Gemini, Claude (Sage = #1, Berry = #2 or #3, Empty = Outside Top 3)">${APPS.map((a) => {
       const r = q.replies[a].twt_rank;
       const cls = r === 1 ? "is-win" : [2, 3].includes(r) ? "is-top3" : "";
       return `<span class="rank-pip ${cls}"></span>`;
@@ -244,13 +236,13 @@
     const areaPts = `${xAt(0).toFixed(1)},${(h - pad).toFixed(1)} ${pts} ${xAt(values.length - 1).toFixed(1)},${(h - pad).toFixed(1)}`;
     const lastX = xAt(values.length - 1).toFixed(1);
     const lastY = yAt(values[values.length - 1]).toFixed(1);
-    const stroke = colorHex || "#186A4B";
+    const stroke = colorHex || "#AB406C";
     return `
       <svg class="sparkline-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-        <polygon points="${areaPts}" fill="${stroke}" opacity="0.11"></polygon>
-        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#DFDBD0" stroke-width="1"></line>
-        <polyline fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}"></polyline>
-        <circle cx="${lastX}" cy="${lastY}" r="2.8" fill="${stroke}"></circle>
+        <polygon points="${areaPts}" fill="${stroke}" opacity="0.13"></polygon>
+        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#EBC3D4" stroke-width="1"></line>
+        <polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"></polyline>
+        <circle cx="${lastX}" cy="${lastY}" r="3" fill="${stroke}"></circle>
       </svg>`;
   }
 
@@ -378,17 +370,17 @@
         label: g.label,
         sub: `${g.n}/${g.of} #1`,
         pct: g.pct,
-        fill: g.pct >= 60 ? "#186A4B" : g.pct >= 30 ? "#2457A6" : "#B84A27",
+        fill: g.pct >= 60 ? "#629859" : g.pct >= 30 ? "#5549DE" : "#AB406C",
         isBold: g.pct >= 60 || g.pct === 0,
       }));
       maxAxis = 100;
       chartSub = "TWT #1 recommendation rate grouped by what the shopper cares about most";
-      takeaway = "Key takeaway: TWT sweeps clean-ingredient searches (88.9%), splits head-to-head matchups, and drops to 0.0% on strict budget whey and low-calorie cutting bars.";
+      takeaway = "The whole truth: TWT sweeps clean-ingredient searches (88.9%), splits head-to-head comparisons, and wins 0.0% on strict budget whey and low-calorie cutting bars.";
     } else if (mode === "apps") {
       bars = D.platforms.map((p) => {
         const f = p.first[state.cat];
         const t = p.top3[state.cat];
-        const meta = APP_META[p.id] || { name: p.name, color: "#186A4B" };
+        const meta = APP_META[p.id] || { name: p.name, color: "#AB406C" };
         return {
           label: meta.name,
           sub: `${f.n}/${f.of} #1 · ${Math.round(t.pct)}% Top 3`,
@@ -399,7 +391,7 @@
       });
       maxAxis = 60;
       chartSub = "How often each mainstream AI assistant recommends The Whole Truth #1 with live web search on";
-      takeaway = "Key takeaway: ChatGPT is TWT's strongest channel (40.0% #1, 83.3% Top 3); Claude is the strictest on Rs/gram and calorie math (30.0% #1, 76.7% Top 3).";
+      takeaway = "The whole truth: ChatGPT is TWT's strongest channel (40.0% #1, 83.3% Top 3); Claude is the strictest on Rs/gram and calorie math (30.0% #1, 76.7% Top 3).";
     } else {
       const topBrands = winStats.brands.slice(0, 7);
       const highest = Math.max(...topBrands.map((b) => b.pct), 35);
@@ -408,27 +400,27 @@
         label: b.brand === "RiteBite Max Protein" ? "Max Protein" : b.brand,
         sub: `${b.n} of ${b.of}`,
         pct: b.pct,
-        fill: b.brand === TWT ? "#186A4B" : idx === 1 ? "#2457A6" : "#BEB8A8",
+        fill: b.brand === TWT ? "#6F1D46" : idx === 1 ? "#AB406C" : "#D4C4CC",
         isBold: b.brand === TWT,
       }));
       chartSub = `Share of #1 recommendations across ${winStats.first.of} live Indian supplement searches`;
-      takeaway = `Key takeaway: The Whole Truth wins more #1 recommendations (${pct(winStats.first.pct)}) than #2 ${winStats.runnerUp.brand} (${pct(winStats.runnerUp.pct)}) and #3 combined.`;
+      takeaway = `The whole truth: TWT wins more #1 recommendations (${pct(winStats.first.pct)}) than #2 ${winStats.runnerUp.brand} (${pct(winStats.runnerUp.pct)}) and #3 combined.`;
     }
 
-    const W = 640, H = 226, padL = 38, padR = 14, padT = 24, padB = 46;
+    const W = 640, H = 228, padL = 38, padR = 14, padT = 24, padB = 46;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const ticks = maxAxis === 100 ? [0, 25, 50, 75, 100] : maxAxis === 60 ? [0, 20, 40, 60] : maxAxis === 80 ? [0, 20, 40, 60, 80] : [0, 15, 30, 45];
     const yAt = (val) => padT + (1 - Math.min(maxAxis, Math.max(0, val)) / maxAxis) * plotH;
 
     const slotW = plotW / Math.max(bars.length, 1);
-    const barW = Math.min(52, Math.max(28, slotW * 0.54));
+    const barW = Math.min(54, Math.max(28, slotW * 0.56));
 
     const gridSvg = ticks.map((t) => {
       const y = yAt(t).toFixed(1);
       return `
-        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EAE6DC" stroke-width="1"></line>
-        <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#686E6B">${t}%</text>`;
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#F2E7EC" stroke-width="1"></line>
+        <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${t}%</text>`;
     }).join("");
 
     const barsSvg = bars.map((b, idx) => {
@@ -438,10 +430,10 @@
       const bh = Math.max(3, yAt(0) - topY);
       return `
         <g>
-          <rect x="${bx.toFixed(1)}" y="${topY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3.5" fill="${b.fill}"></rect>
-          <text x="${cx.toFixed(1)}" y="${Math.max(13, topY - 6).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? b.fill : "#3A3F3D"}">${pct(b.pct)}</text>
-          <text x="${cx.toFixed(1)}" y="${H - 24}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? "#181A19" : "#3A3F3D"}">${esc(b.label)}</text>
-          <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#686E6B">${esc(b.sub)}</text>
+          <rect x="${bx.toFixed(1)}" y="${topY.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${b.fill}"></rect>
+          <text x="${cx.toFixed(1)}" y="${Math.max(13, topY - 6).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? b.fill : "#374151"}">${pct(b.pct)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 24}" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.2" font-weight="${b.isBold ? "600" : "500"}" fill="${b.isBold ? "#101828" : "#374151"}">${esc(b.label)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 9}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#667085">${esc(b.sub)}</text>
         </g>`;
     }).join("");
 
@@ -572,7 +564,7 @@
   }
 
   // ==========================================================================
-  // VIEW 1: SUMMARY (HERO + 2 VISUAL BREAKDOWN CHARTS + 3-STAGE ILLUSTRATED FUNNEL + SIMULATOR + PRIORITY TABLE)
+  // VIEW 1: SUMMARY (AUTHENTIC TWT HERO + BADA BARKHANA BLUSH CONTAINER + CHARTS)
   // ==========================================================================
   function viewSummary() {
     const qs = scoped();
@@ -582,16 +574,23 @@
     const catName = state.cat === "whey" ? "whey protein" : state.cat === "bars" ? "protein bar" : "supplement";
     const leadGap = (winStats.first.pct - winStats.runnerUp.pct).toFixed(1);
 
-    let headline = "";
+    let heroTitleHtml = "";
     if (winStats.isSnapshot) {
-      headline = `In the ${winStats.windowLabel.split(" (")[0]} check, The Whole Truth won ${pct(winStats.first.pct)} of ${catName} searches.`;
+      heroTitleHtml = `In the ${esc(winStats.windowLabel.split(" (")[0])} check, TWT won <span class="twt-underline">${pct(winStats.first.pct)} of ${esc(catName)} searches.</span>`;
     } else if (state.cat === "whey") {
-      headline = `The Whole Truth ranks #1 in ${pct(winStats.first.pct)} of Indian whey protein searches, ahead of #2 ${winStats.runnerUp.brand} (${pct(winStats.runnerUp.pct)}).`;
+      heroTitleHtml = `The Whole Truth wins <span class="twt-underline">${pct(winStats.first.pct)} of Indian whey searches</span>, ahead of #2 ${esc(winStats.runnerUp.brand)}.`;
     } else if (state.cat === "bars") {
-      headline = `The Whole Truth leads Indian protein bar searches at ${pct(winStats.first.pct)}, nearly double #2 ${winStats.runnerUp.brand} (${pct(winStats.runnerUp.pct)}).`;
+      heroTitleHtml = `The Whole Truth leads <span class="twt-underline">Indian protein bar AI searches at ${pct(winStats.first.pct)}.</span>`;
     } else {
-      headline = `The Whole Truth wins ${pct(winStats.first.pct)} of Indian AI shopping searches, more than double #2 ${winStats.runnerUp.brand} (${pct(winStats.runnerUp.pct)}).`;
+      heroTitleHtml = `The Whole Truth wins <span class="twt-underline">${pct(winStats.first.pct)} of Indian AI searches</span>, double #2 ${esc(winStats.runnerUp.brand)}.`;
     }
+
+    const heroPackImg = state.cat === "whey"
+      ? "./assets/packs/twt_whey_cocoa_0.jpeg"
+      : "./assets/packs/twt_bar_20g_0.webp";
+    const heroPackAlt = state.cat === "whey"
+      ? "The Whole Truth Light Cocoa Whey"
+      : "The Whole Truth Double Cocoa Protein Bar";
 
     let deltaHtml = `<span class="delta-positive">+${leadGap} pts ahead of #2 ${esc(winStats.runnerUp.brand)}</span>`;
     if (winStats.isSnapshot && winStats.prevPct != null) {
@@ -613,9 +612,8 @@
     const barCurvePts = ((DEEP && DEEP.tipping && DEEP.tipping.bar_curve) || []).map((c) => c.win_pct);
     const pbAtk = (DEEP && DEEP.pushback && DEEP.pushback.attack_rival) || { turn1_pct: 10.5, turn2_pct: 95.0, turn3_pct: 88.9, turn2_wins: 19, turn2_valid: 20 };
 
-    // Visual Chart Row A: ChatGPT vs Gemini vs Claude Stacked Bar Chart
     const platformStackedHtml = D.platforms.map((p) => {
-      const meta = APP_META[p.id] || { name: p.name, code: "AI", pill: "pill-gpt", color: "#186A4B", plain_note: "" };
+      const meta = APP_META[p.id] || { name: p.name, code: "AI", pill: "pill-gpt", color: "#AB406C", plain_note: "" };
       const f = p.first[state.cat];
       const t = p.top3[state.cat];
       const runnerPct = Math.max(0, t.pct - f.pct);
@@ -624,7 +622,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
             <div style="display:flex;align-items:center;gap:9px">
               <span class="platform-pill ${meta.pill}">${meta.code}</span>
-              <strong style="font-size:13.8px">${esc(meta.name)}</strong>
+              <strong style="font-size:14px">${esc(meta.name)}</strong>
             </div>
             <div class="mono" style="font-size:12px">
               <strong style="color:${meta.color}">${pct(f.pct)} #1</strong>
@@ -639,11 +637,10 @@
         </div>`;
     }).join("");
 
-    // Visual Chart Row B: Shopper Goal Horizontal Win/Loss Bars
     const goalStats = computeShopperGoalStats(qs);
     const goalBarsHtml = goalStats.map((g) => {
-      const barColor = g.pct >= 60 ? "#186A4B" : g.pct >= 30 ? "#2457A6" : "#B84A27";
-      const tagCls = g.pct >= 60 ? "tag-accent" : g.pct >= 30 ? "tag-cobalt" : "tag-rust";
+      const barColor = g.pct >= 60 ? "#629859" : g.pct >= 30 ? "#5549DE" : "#AB406C";
+      const tagCls = g.pct >= 60 ? "tag-accent" : g.pct >= 30 ? "tag-cobalt" : "tag-amber";
       return `
         <div style="padding:10px 0;border-bottom:1px solid var(--border)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
@@ -657,7 +654,7 @@
         </div>`;
     }).join("");
 
-    // Simulator Ledger
+    // Simulator
     const sim = calcSimulatorMetrics();
     state.simDisplayPct = sim.winPct;
     state.simDisplayFlips = sim.totalFlips;
@@ -674,7 +671,7 @@
           <div style="min-width:0;flex:1">
             <div class="sim-row-meta">
               <span class="tag-outline ${meta.order <= 2 ? "tag-cobalt" : "tag-amber"}">${esc(meta.speed)}</span>
-              <span class="mono" style="font-size:11.5px;color:var(--accent);font-weight:600">
+              <span class="mono" style="font-size:11.5px;color:var(--sage);font-weight:600">
                 +${ex.flips_to_twt} flips (${Math.round(ex.control_win_pct)}% &rarr; ${Math.round(ex.treatment_win_pct)}%, +${lift} pts)
               </span>
             </div>
@@ -757,34 +754,52 @@
     }).join("");
 
     return `
-      <!-- 1. EXECUTIVE HEADER + DATE SELECTOR -->
-      <div class="exec-header">
-        <div class="exec-header-copy">
-          <div class="eyebrow">Executive Summary &middot; India AI Shopping Visibility &middot; 6,036 Tested Decisions</div>
-          <h1 class="editorial-title">${esc(headline)}</h1>
-          <p class="editorial-lede">
-            When everyday Indian buyers ask ChatGPT, Google Gemini, and Claude which supplement to buy, The Whole Truth makes the Top 3 shortlist <strong>${pct(winStats.top3.pct)}</strong> of the time (${winStats.top3.n} of ${winStats.top3.of} searches). It sweeps clean-ingredient searches, while losing budget whey and fat-loss bar searches where AI does strict rupee and calorie math.
+      <!-- 1. AUTHENTIC TWT HOMEPAGE-STYLE HERO STAGE (BOLD CONDENSED + BERRY UNDERLINE + FLOATING PACK & STARS) -->
+      <div class="twt-hero-stage">
+        <div>
+          <div class="eyebrow">We audited what ChatGPT, Gemini &amp; Claude tell Indian buyers &middot; #nothingtohide</div>
+          <h1 class="editorial-title">${heroTitleHtml}</h1>
+          <p class="twt-mono-sub">
+            We're looking at <span class="twt-underline" style="text-decoration-thickness:2px;text-underline-offset:4px">6,036 real AI shopping decisions</span>. TWT makes the Top 3 shortlist ${pct(winStats.top3.pct)} of the time (${winStats.top3.n}/${winStats.top3.of}), winning clean-ingredient searches while losing strict budget whey and low-calorie cutting bars.
           </p>
+          <div style="margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <button type="button" class="twt-pill-cta" data-jump="fixes">
+              <span>Short story looong: see the 5 pre-tested fixes</span>
+              <span>&rarr;</span>
+            </button>
+            <span class="twt-hand-note">(Zero made-up numbers. We swear!)</span>
+          </div>
         </div>
 
-        <div class="exec-controls">
-          <label class="control-caption" for="auditWindowSelect">Audit Period &amp; Cohort</label>
-          <div class="date-select-wrap">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <select id="auditWindowSelect" class="date-select">
-              <option value="full_3app" ${state.auditWindow === "full_3app" ? "selected" : ""}>Dec 1 - 31, 2026 &middot; Full 3-App Audit (90)</option>
-              ${snaps.map((s, idx) => `<option value="snap_${idx}" ${state.auditWindow === "snap_" + idx ? "selected" : ""}>${esc(s.label || s.date)} (${s.total_calls} checks)</option>`).reverse().join("")}
-            </select>
+        <div class="twt-hero-doodle-box">
+          <!-- TWT Outlined 4-Point Berry Sparkle Stars -->
+          <svg class="twt-sparkle-svg" width="46" height="46" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+            <path d="M18 3L21.5 13.5L32 17L21.5 20.5L18 31L14.5 20.5L4 17L14.5 13.5L18 3Z" stroke="#AB406C" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M39 25L41.2 31.8L48 34L41.2 36.2L39 43L36.8 36.2L30 34L36.8 31.8L39 25Z" stroke="#AB406C" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+
+          <img src="${esc(heroPackImg)}" alt="${esc(heroPackAlt)}" class="twt-floating-pack" />
+
+          <!-- TWT Berry Radial Burst Lines -->
+          <svg class="twt-burst-svg" width="38" height="38" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <line x1="6" y1="26" x2="15" y2="38" stroke="#AB406C" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="18" y1="19" x2="31" y2="30" stroke="#AB406C" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="25" y1="7" x2="39" y2="12" stroke="#AB406C" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+
+          <div style="margin-top:14px;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <label class="control-caption" for="auditWindowSelect">Audit Cohort</label>
+            <div class="date-select-wrap">
+              <select id="auditWindowSelect" class="date-select">
+                <option value="full_3app" ${state.auditWindow === "full_3app" ? "selected" : ""}>Dec 2026 &middot; Full 3-App Audit (90)</option>
+                ${snaps.map((s, idx) => `<option value="snap_${idx}" ${state.auditWindow === "snap_" + idx ? "selected" : ""}>${esc(s.label || s.date)} (${s.total_calls})</option>`).reverse().join("")}
+              </select>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 2. ASYMMETRICAL HERO SHEET: FOCAL METRIC + HERO BAR CHART + 4 SPARKLINE BLOCKS -->
+      <!-- 2. BADA BARKHANA BLUSH FEATURE CONTAINER: HERO METRIC + BAR CHART + 4 SPARKLINE CARDS -->
       <section class="editorial-hero-grid" aria-label="Key performance overview">
         <div class="hero-focal-pane">
           <div class="focal-metrics-row">
@@ -800,7 +815,7 @@
             </div>
 
             <div class="secondary-hero-stat">
-              <div class="metric-kicker" style="color:var(--cobalt)">Top-3 Shortlist Rate</div>
+              <div class="metric-kicker" style="color:var(--indigo)">Top-3 Shortlist Rate</div>
               <div class="secondary-hero-val">${pct(winStats.top3.pct)}</div>
               <div class="focal-sub" style="margin-top:4px;color:var(--ink-body)"><strong class="mono">${winStats.top3.n} of ${winStats.top3.of}</strong> answers shortlist TWT</div>
             </div>
@@ -842,31 +857,31 @@
             </div>
             <div class="stat-mid">
               <div class="stat-value">81.0% <small>from 52.0%</small></div>
-              ${renderSparkline([52.0, 58.3, 63.9, 68.7, 75.8, 81.0], "#186A4B")}
+              ${renderSparkline([52.0, 58.3, 63.9, 68.7, 75.8, 81.0], "#629859")}
             </div>
             <p class="stat-desc">Shipping 5 pre-tested label, page, and pack updates flipped 78 lost answers to TWT (92 across all 4 open model families).</p>
           </button>
 
-          <button type="button" class="stat-block stat-block-interactive stat-block-rust" data-jump="method">
+          <button type="button" class="stat-block stat-block-interactive" data-jump="method">
             <div class="stat-block-top">
               <span class="stat-label">When AI Calculates Price &amp; Calories</span>
               <span class="delta-negative">-${mathDrop} pts</span>
             </div>
             <div class="stat-mid">
               <div class="stat-value">${pct(deepMath)} <small>from ${pct(fastInstinct)}</small></div>
-              ${renderSparkline([memNoSearch, fastInstinct, deepMath], "#B84A27")}
+              ${renderSparkline([memNoSearch, fastInstinct, deepMath], "#AB406C")}
             </div>
             <p class="stat-desc">AI loves TWT on quick ingredient scans (${pct(fastInstinct)}), then cuts share in half once it divides Rs/gram and 342 kcal bars.</p>
           </button>
 
-          <button type="button" class="stat-block stat-block-interactive stat-block-cobalt" data-open-disc="tipping">
+          <button type="button" class="stat-block stat-block-interactive" data-open-disc="tipping">
             <div class="stat-block-top">
               <span class="stat-label">20g Bar Calorie Tipping Point</span>
               <span class="delta-cobalt">16/16 sweep</span>
             </div>
             <div class="stat-mid">
               <div class="stat-value">232 kcal <small>100% #1</small></div>
-              ${renderSparkline(barCurvePts.length ? barCurvePts : [23.5, 29.4, 35.3, 47.1, 64.7, 88.2, 100.0, 100.0, 100.0], "#2457A6")}
+              ${renderSparkline(barCurvePts.length ? barCurvePts : [23.5, 29.4, 35.3, 47.1, 64.7, 88.2, 100.0, 100.0, 100.0], "#5549DE")}
             </div>
             <p class="stat-desc">Every tested AI model crowns TWT #1 once a 20g bar drops under 235 kcal (up from 23.5% today at 342 kcal).</p>
           </button>
@@ -878,7 +893,7 @@
             </div>
             <div class="stat-mid">
               <div class="stat-value">${pct(pbAtk.turn2_pct)} <small>from ${pct(pbAtk.turn1_pct)}</small></div>
-              ${renderSparkline([pbAtk.turn1_pct, pbAtk.turn2_pct, pbAtk.turn3_pct], "#186A4B")}
+              ${renderSparkline([pbAtk.turn1_pct, pbAtk.turn2_pct, pbAtk.turn3_pct], "#629859")}
             </div>
             <p class="stat-desc">When a rival wins first and the shopper asks one follow-up about maltitol or sucralose, AI switches to TWT 95% of the time.</p>
           </button>
@@ -889,7 +904,7 @@
       <section class="section-block" aria-label="Three-stage AI decision funnel">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Why TWT Wins First Glance, Then Loses Half Its Share</h2>
+            <h2 class="section-title">Why TWT wins first glance, <span class="twt-underline">then loses half its share on rupee math.</span></h2>
             <p class="section-sub">Across 3,120 controlled simulations, we watched what happens inside AI models at three stages of answering an Indian supplement shopper.</p>
           </div>
           <button type="button" class="link-action" data-jump="method">See all 4 model ecosystems &rarr;</button>
@@ -900,7 +915,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center">
               <span class="tag-outline">Stage 01 &middot; Web Search OFF</span>
               <span class="funnel-icon-badge" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"></circle>
                   <line x1="3.6" y1="9" x2="20.4" y2="9"></line>
                   <line x1="3.6" y1="15" x2="20.4" y2="15"></line>
@@ -908,10 +923,10 @@
                 </svg>
               </span>
             </div>
-            <div class="funnel-big-pct" style="color:var(--ink-body)">${pct(memNoSearch)}</div>
-            <div class="funnel-meter"><div class="funnel-meter-fill" style="width:${Math.max(4, memNoSearch)}%;background:#888377"></div></div>
+            <div class="funnel-big-pct" style="color:#4B5563">${pct(memNoSearch)}</div>
+            <div class="funnel-meter"><div class="funnel-meter-fill" style="width:${Math.max(4, memNoSearch)}%;background:#667085"></div></div>
             <div>
-              <strong style="font-size:13.8px;display:block;margin-bottom:3px">Cold AI Memory Alone</strong>
+              <strong style="font-size:14px;display:block;margin-bottom:3px">Cold AI Memory Alone</strong>
               <p class="stat-desc">Without live web search, AI models barely recall young Indian D2C brands and default to old global names like Optimum Nutrition.</p>
             </div>
           </div>
@@ -920,25 +935,25 @@
             <div style="display:flex;justify-content:space-between;align-items:center">
               <span class="tag-outline tag-accent">Stage 02 &middot; Quick Ingredient Scan</span>
               <span class="funnel-icon-badge" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
                   <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
                 </svg>
               </span>
             </div>
-            <div class="funnel-big-pct" style="color:var(--accent)">${pct(fastInstinct)}</div>
-            <div class="funnel-meter"><div class="funnel-meter-fill" style="width:${fastInstinct}%;background:#186A4B"></div></div>
+            <div class="funnel-big-pct" style="color:var(--sage)">${pct(fastInstinct)}</div>
+            <div class="funnel-meter"><div class="funnel-meter-fill" style="width:${fastInstinct}%;background:#629859"></div></div>
             <div>
-              <strong style="font-size:13.8px;display:block;margin-bottom:3px">Live Web Search ON (Fast Mode)</strong>
+              <strong style="font-size:14px;display:block;margin-bottom:3px">Live Web Search ON (Fast Mode)</strong>
               <p class="stat-desc">The moment AI reads Reddit zero-bloating threads and Trustified lab passes without doing rupee math, TWT dominates the category.</p>
             </div>
           </div>
 
           <div class="funnel-card stage-drop">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="tag-outline tag-rust">Stage 03 &middot; Rupee &amp; Calorie Math</span>
+              <span class="tag-outline tag-amber">Stage 03 &middot; Rupee &amp; Calorie Math</span>
               <span class="funnel-icon-badge" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="2" width="16" height="20" rx="2"></rect>
                   <line x1="8" y1="6" x2="16" y2="6"></line>
                   <line x1="8" y1="11" x2="10" y2="11"></line>
@@ -948,10 +963,10 @@
                 </svg>
               </span>
             </div>
-            <div class="funnel-big-pct" style="color:var(--rust-ink)">${pct(deepMath)} <span class="mono" style="font-size:14px;font-weight:600">(-${mathDrop} pts)</span></div>
-            <div class="funnel-meter"><div class="funnel-meter-fill" style="width:${deepMath}%;background:#B84A27"></div></div>
+            <div class="funnel-big-pct" style="color:var(--berry-darker)">${pct(deepMath)} <span class="mono" style="font-size:14px;font-weight:600">(-${mathDrop} pts)</span></div>
+            <div class="funnel-meter"><div class="funnel-meter-fill" style="width:${deepMath}%;background:#6F1D46"></div></div>
             <div>
-              <strong style="font-size:13.8px;display:block;margin-bottom:3px">Thinking Mode Divides Rs/g &amp; Kcal</strong>
+              <strong style="font-size:14px;display:block;margin-bottom:3px">Thinking Mode Divides Rs/g &amp; Kcal</strong>
               <p class="stat-desc">Modern AI pauses to divide Rs 3,428 by 780g protein (Rs 4.39/g vs. Nakpro Rs 2.46/g) and flags 342 kcal bars, cutting TWT's #1 share in half.</p>
             </div>
           </div>
@@ -963,7 +978,7 @@
         <div class="paper-sheet paper-pad">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
             <div>
-              <h2 class="section-title" style="font-size:19px">How ChatGPT, Gemini &amp; Claude Rank TWT</h2>
+              <h2 class="section-title" style="font-size:25px">How ChatGPT, Gemini &amp; Claude Rank TWT</h2>
               <p class="chart-sub">Solid bar = Picked #1 &middot; Tinted bar = Ranked #2 or #3</p>
             </div>
             <span class="tag-outline tag-cobalt">${qs.length * APPS.length} searches</span>
@@ -974,20 +989,20 @@
         <div class="paper-sheet paper-pad">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
             <div>
-              <h2 class="section-title" style="font-size:19px">Win Rate by What the Shopper Wants</h2>
+              <h2 class="section-title" style="font-size:25px">Win Rate by What the Shopper Wants</h2>
               <p class="chart-sub">Shows exactly which buyer needs TWT owns vs. loses</p>
             </div>
-            <span class="tag-outline">5 buyer goals</span>
+            <span class="tag-outline tag-amber">5 buyer goals</span>
           </div>
           <div>${goalBarsHtml}</div>
         </div>
       </section>
 
-      <!-- 5. INTERACTIVE PRE-LAUNCH 5-FIX SIMULATOR -->
+      <!-- 5. INTERACTIVE PRE-LAUNCH 5-FIX SIMULATOR (TWT WHEY MAROON + ACID LIME) -->
       <section class="section-block" aria-label="Pre-launch fix simulator">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Interactive Fix Simulator: Test Changes Before Spending a Rupee</h2>
+            <h2 class="section-title">Pre-Launch Fix Simulator: <span class="twt-underline">test changes before spending a rupee.</span></h2>
             <p class="section-sub">Toggle each pre-tested change below to watch TWT's #1 win share climb across the 21 lost or split buyer questions (504 paired head-to-head simulations).</p>
           </div>
           <div class="inline-tabs">
@@ -1005,7 +1020,7 @@
               <div class="metric-kicker">Simulated Win Share on 21 Contested Searches</div>
               <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px">
                 <span class="sim-big-num tabular" id="simBigPctText">${sim.winPct.toFixed(1)}%</span>
-                <span id="simFlipsTag" class="mono" style="font-size:11.5px;padding:3px 9px;border-radius:4px;background:rgba(104,201,153,0.18);color:#95E6BE;border:1px solid rgba(104,201,153,0.35)">
+                <span id="simFlipsTag" class="mono" style="font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(193,255,100,0.18);color:#C1FF64;border:1px solid rgba(193,255,100,0.45)">
                   ${sim.totalFlips > 0 ? `+${sim.totalFlips} lost AI answers flipped to TWT` : "Toggle any switch on left to simulate"}
                 </span>
               </div>
@@ -1014,22 +1029,22 @@
                 <span class="linear-meter-base" style="width:${sim.basePct.toFixed(1)}%"></span>
                 <span class="linear-meter-lift" id="simLiftBar" style="left:${sim.basePct.toFixed(1)}%;width:${liftWidth.toFixed(1)}%"></span>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#9BB0A6" class="mono">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#F6C6DC" class="mono">
                 <span>Today: ${sim.basePct.toFixed(1)}%</span>
                 <span>All 5 fixes: 81.0%</span>
               </div>
 
-              <p style="font-size:12.6px;color:#C9D5CE;margin-top:12px" id="simActiveCountText">
+              <p style="font-size:12.6px;color:#FCE7F1;margin-top:12px" id="simActiveCountText">
                 ${sim.activeSwitchCount === 0
                   ? "Current baseline across the 21 lost or split buyer questions (0 fixes toggled on)."
                   : `${sim.activeSwitchCount} of 5 pre-tested fixes active across ${sim.totalPairs} head-to-head simulations.`}
               </p>
             </div>
 
-            <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.12)">
+            <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.18)">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <span style="font-size:12.5px;font-weight:500;color:#FFFFFF" id="simFlippedQCount">${sim.flippedQids.size} of ${sim.allContestedQids.length} contested questions upgraded</span>
-                <span style="font-size:11.2px;color:#9BB0A6">Click any code for AI replies</span>
+                <span style="font-size:12.5px;font-weight:600;color:#FFFFFF" id="simFlippedQCount">${sim.flippedQids.size} of ${sim.allContestedQids.length} contested questions upgraded</span>
+                <span style="font-size:11.2px;color:#F6C6DC">Click any code for AI replies</span>
               </div>
               <div class="qid-grid">${flipChipsHtml}</div>
             </div>
@@ -1041,7 +1056,7 @@
       <section class="section-block" aria-label="Priority buyer searches">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Priority Buyer Searches &amp; Recommended Fixes</h2>
+            <h2 class="section-title">Every Buyer Question: <span class="twt-underline">who wins today &amp; how to flip it.</span></h2>
             <p class="section-sub">Real questions Indian shoppers ask AI assistants, who wins today, and the exact fix tested for each gap. Click any row to read all three word-for-word AI replies.</p>
           </div>
           <div class="inline-tabs">
@@ -1070,7 +1085,7 @@
   }
 
   // ==========================================================================
-  // VIEW 2: KEY DISCOVERIES (PACKAGING PHOTOS, FACT ERRORS, PRICE CLIFFS, FOLLOW-UP CHATS)
+  // VIEW 2: 4 DISCOVERIES
   // ==========================================================================
   function renderPackVisionSub() {
     const matchups = (DEEP && DEEP.pack_vision && DEEP.pack_vision.matchups) || [];
@@ -1094,22 +1109,21 @@
       </button>`).join("");
 
     return `
-      <!-- VISUAL SCORECARD BAR FOR FRONT-OF-PACK CAMERA TESTS -->
       <div class="grid-2" style="margin-bottom:18px">
         <div class="compare-pane is-after">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="eyebrow" style="margin:0">Clean-Ingredient Photo Checks</span>
+            <span class="eyebrow" style="margin:0;color:var(--sage)">Clean-Ingredient Photo Checks</span>
             <span class="tag-outline tag-accent">4 of 4 Won (100%)</span>
           </div>
-          <div class="stacked-bar-track" style="height:8px;margin:10px 0 8px"><span class="stacked-seg-win" style="width:100%;background:#186A4B"></span></div>
+          <div class="stacked-bar-track" style="height:8px;margin:10px 0 8px"><span class="stacked-seg-win" style="width:100%;background:#629859"></span></div>
           <p class="stat-desc">TWT's radical front-of-pack ingredient transparency beats MuscleBlaze every time a shopper asks about clean ingredients or avoiding artificial sweeteners.</p>
         </div>
         <div class="compare-pane is-before">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <span class="eyebrow" style="margin:0;color:var(--rust-ink)">Trust Seals, Fat-Loss &amp; Zero-Carb Checks</span>
+            <span class="eyebrow" style="margin:0;color:var(--coral)">Trust Seals, Fat-Loss &amp; Zero-Carb Checks</span>
             <span class="tag-outline tag-rust">0 of 8 Won (0%)</span>
           </div>
-          <div class="stacked-bar-track" style="height:8px;margin:10px 0 8px"><span class="stacked-seg-win" style="width:100%;background:#B84A27"></span></div>
+          <div class="stacked-bar-track" style="height:8px;margin:10px 0 8px"><span class="stacked-seg-win" style="width:100%;background:#AB406C"></span></div>
           <p class="stat-desc">Rivals win 8 of 8 when buyers look for third-party lab logos on the tub, lean cutting macros, or a bold 'ZERO CARB' claim (Isopure vs. TWT's '&lt;0.5g lactose').</p>
         </div>
       </div>
@@ -1128,9 +1142,9 @@
         <div class="callout-note" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
           <div style="max-width:56em">
             <div class="eyebrow" style="margin-bottom:2px">Shopper Question Sent with Both Product Photos</div>
-            <div style="font-family:var(--font-serif);font-size:17.5px;color:var(--ink)">“${esc(active.shopper_prompt)}”</div>
+            <div style="font-size:15px;font-weight:600;color:var(--ink)">“${esc(active.shopper_prompt)}”</div>
           </div>
-          <span class="tag-outline ${mRes.twt_won ? "tag-accent" : "tag-rust"}">
+          <span class="tag-outline ${mRes.twt_won ? "tag-accent" : "tag-amber"}">
             AI Camera Winner: ${esc(mRes.winner_pack)}
           </span>
         </div>
@@ -1138,8 +1152,8 @@
         <div class="pack-grid">
           <div class="pack-card ${mRes.twt_won ? "is-winner" : "is-flagged"}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <strong style="font-size:13.8px">${esc(active.twt_label)}</strong>
-              <span class="tag-outline ${mRes.twt_won ? "tag-accent" : "tag-rust"}">${mRes.twt_won ? "Picked #1 by AI" : "Lost This Check"}</span>
+              <strong style="font-size:14px">${esc(active.twt_label)}</strong>
+              <span class="tag-outline ${mRes.twt_won ? "tag-accent" : "tag-amber"}">${mRes.twt_won ? "Picked #1 by AI" : "Lost This Check"}</span>
             </div>
             <div class="pack-img-frame">
               <img src="${esc(active.twt_img)}" alt="${esc(active.twt_label)}" loading="lazy" />
@@ -1148,7 +1162,7 @@
 
           <div class="pack-card ${!mRes.twt_won ? "is-winner" : ""}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <strong style="font-size:13.8px">${esc(active.rival_label)}</strong>
+              <strong style="font-size:14px">${esc(active.rival_label)}</strong>
               <span class="tag-outline ${!mRes.twt_won ? "tag-accent" : ""}">${!mRes.twt_won ? "Picked #1 by AI" : "Rival Pack"}</span>
             </div>
             <div class="pack-img-frame">
@@ -1158,21 +1172,21 @@
         </div>
 
         <div class="compare-pane is-cobalt" style="margin-bottom:18px">
-          <div class="eyebrow" style="color:var(--cobalt);margin-bottom:4px">${esc(mRes.model)} Camera Verdict</div>
+          <div class="eyebrow" style="color:var(--indigo);margin-bottom:4px">${esc(mRes.model)} Camera Verdict</div>
           <p style="font-size:13.8px;color:var(--ink)">“${esc(mRes.reason)}”</p>
         </div>
 
         <div class="grid-3">
           <div>
-            <div class="eyebrow" style="color:var(--accent)">What Helped TWT (${mRes.praised_twt.length})</div>
+            <div class="eyebrow" style="color:var(--sage)">What Helped TWT (${mRes.praised_twt.length})</div>
             <ul class="bullet-list">${mRes.praised_twt.slice(0, 5).map((c) => `<li class="bullet-item is-good">${esc(c)}</li>`).join("")}</ul>
           </div>
           <div>
-            <div class="eyebrow" style="color:var(--rust-ink)">What Hurt TWT on the Pack (${mRes.penalized_twt.length})</div>
+            <div class="eyebrow" style="color:var(--coral)">What Hurt TWT on the Pack (${mRes.penalized_twt.length})</div>
             <ul class="bullet-list">${mRes.penalized_twt.slice(0, 5).map((c) => `<li class="bullet-item is-bad">${esc(c)}</li>`).join("")}</ul>
           </div>
           <div>
-            <div class="eyebrow" style="color:var(--cobalt)">What AI Saw on Rival (${mRes.noticed_rival.length})</div>
+            <div class="eyebrow" style="color:var(--indigo)">What AI Saw on Rival (${mRes.noticed_rival.length})</div>
             <ul class="bullet-list">${mRes.noticed_rival.slice(0, 5).map((c) => `<li class="bullet-item">${esc(c)}</li>`).join("")}</ul>
           </div>
         </div>
@@ -1187,7 +1201,7 @@
 
     const sideBtns = cases.map((c, idx) => `
       <button type="button" class="master-item ${c.id === active.id ? "is-on" : ""}" data-for-id="${c.id}" style="flex-direction:column;align-items:flex-start;gap:3px">
-        <span class="mono" style="font-size:10.5px;color:var(--ink-muted)">CASE 0${idx + 1} &middot; ${esc(c.category)}</span>
+        <span class="mono" style="font-size:10.5px;color:var(--berry-dark)">CASE 0${idx + 1} &middot; ${esc(c.category)}</span>
         <span style="font-size:13px;line-height:1.35">${esc(c.headline)}</span>
       </button>`).join("");
 
@@ -1197,41 +1211,40 @@
     ).join("");
 
     return `
-      <!-- VISUAL CHART: UNFAIR PRICE MISMATCH + NOTION INVISIBILITY -->
       <div class="grid-2" style="margin-bottom:20px">
         <div class="paper-sheet paper-pad">
-          <div class="eyebrow" style="color:var(--rust-ink)">Visual Proof: How AI Inflated TWT's Whey Price by +61%</div>
+          <div class="eyebrow" style="color:var(--berry-darker)">Visual Proof: How AI Inflated TWT's Whey Price by +61%</div>
           <p class="stat-desc" style="margin-bottom:12px">On raw whey comparisons, Claude compared rivals' plain unflavoured whey against TWT's flavoured isolate blend instead of TWT's unflavoured concentrate:</p>
           <div style="display:flex;flex-direction:column;gap:9px">
             <div>
               <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Nakpro Unflavoured Whey</span><strong class="mono">Rs 2.65 / g protein</strong></div>
-              <div class="stacked-bar-track" style="height:10px"><span class="stacked-seg-win" style="width:38%;background:#888377"></span></div>
+              <div class="stacked-bar-track" style="height:10px"><span class="stacked-seg-win" style="width:38%;background:#98A2B3"></span></div>
             </div>
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong style="color:var(--accent)">TWT Actual Unflavoured Raw Whey</strong><strong class="mono" style="color:var(--accent)">Rs 4.29 / g protein</strong></div>
-              <div class="stacked-bar-track" style="height:10px"><span class="stacked-seg-win" style="width:62%;background:#186A4B"></span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong style="color:var(--sage)">TWT Actual Unflavoured Raw Whey</strong><strong class="mono" style="color:var(--sage)">Rs 4.29 / g protein</strong></div>
+              <div class="stacked-bar-track" style="height:10px"><span class="stacked-seg-win" style="width:62%;background:#629859"></span></div>
             </div>
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong style="color:var(--rust-ink)">What Claude Wrongly Quoted for TWT (+61%)</strong><strong class="mono" style="color:var(--rust-ink)">Rs 6.90 / g protein</strong></div>
-              <div class="stacked-bar-track" style="height:10px"><span class="stacked-seg-win" style="width:100%;background:#B84A27"></span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12.5px"><strong style="color:var(--berry-darker)">What Claude Wrongly Quoted for TWT (+61%)</strong><strong class="mono" style="color:var(--berry-darker)">Rs 6.90 / g protein</strong></div>
+              <div class="stacked-bar-track" style="height:10px"><span class="stacked-seg-win" style="width:100%;background:#6F1D46"></span></div>
             </div>
           </div>
         </div>
 
         <div class="hairline-grid-3" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-          <div style="background:var(--rust-wash)">
-            <div class="stat-label" style="color:var(--rust-ink)">Notion Lab Portal</div>
-            <div class="stat-value" style="margin:8px 0;color:var(--rust-ink)">${f.summary.notion_lab_citations} <small>of ${f.summary.total_citations_audited}</small></div>
+          <div style="background:var(--coral-wash)">
+            <div class="stat-label" style="color:var(--coral)">Notion Lab Portal</div>
+            <div class="stat-value" style="margin:8px 0;color:var(--coral)">${f.summary.notion_lab_citations} <small>of ${f.summary.total_citations_audited}</small></div>
             <p class="stat-desc">0 of 60 on ChatGPT &amp; Claude! Hosting lab PDFs on Notion hides them from AI search.</p>
           </div>
-          <div style="background:var(--amber-wash)">
-            <div class="stat-label" style="color:var(--amber-ink)">Image-Trapped Text</div>
-            <div class="stat-value" style="margin:8px 0;color:var(--amber-ink)">0 of 6 <small>wins</small></div>
+          <div style="background:var(--berry-wash)">
+            <div class="stat-label" style="color:var(--berry-darker)">Image-Trapped Text</div>
+            <div class="stat-value" style="margin:8px 0;color:var(--berry-darker)">0 of 6 <small>wins</small></div>
             <p class="stat-desc">'&lt;0.5g lactose' sits inside a pouch JPEG, so AI text crawlers missed it 6/6 times.</p>
           </div>
-          <div style="background:var(--cobalt-wash)">
-            <div class="stat-label" style="color:var(--cobalt)">Foreign / Rival Links</div>
-            <div class="stat-value" style="margin:8px 0;color:var(--cobalt)">4 <small>leaks</small></div>
+          <div style="background:var(--indigo-wash)">
+            <div class="stat-label" style="color:var(--indigo)">Foreign / Rival Links</div>
+            <div class="stat-value" style="margin:8px 0;color:var(--indigo)">4 <small>leaks</small></div>
             <p class="stat-desc">Claude scraped Seychelles (desertcart.sc), Dubai, and MuscleBlaze's parent blog.</p>
           </div>
         </div>
@@ -1244,20 +1257,20 @@
             <span class="tag-outline tag-rust">${esc(active.severity)} &middot; ${esc(active.category)}</span>
             <span class="tag-outline tag-amber">${esc(active.impact_badge)}</span>
           </div>
-          <h2 class="section-title" style="font-size:23px;margin-bottom:16px">${esc(active.headline)}</h2>
+          <h2 class="section-title" style="font-size:28px;margin-bottom:16px">${esc(active.headline)}</h2>
 
           <div class="compare-grid" style="margin-bottom:16px">
             <div class="compare-pane is-before">
-              <div class="eyebrow" style="color:var(--rust-ink);margin-bottom:5px">What AI Wrongly Told the Shopper (${esc((ev.app || "").toUpperCase())} on ${esc(ev.query_id || "")})</div>
+              <div class="eyebrow" style="color:var(--coral);margin-bottom:5px">What AI Wrongly Told the Shopper (${esc((ev.app || "").toUpperCase())} on ${esc(ev.query_id || "")})</div>
               <p style="font-size:13.6px;color:var(--ink)">${esc(active.ai_claim_summary)}</p>
             </div>
             <div class="compare-pane is-after">
-              <div class="eyebrow" style="color:var(--accent);margin-bottom:5px">The Real TWT Fact &amp; How to Fix It</div>
+              <div class="eyebrow" style="color:var(--sage);margin-bottom:5px">The Real TWT Fact &amp; How to Fix It</div>
               <p style="font-size:13.6px;color:var(--ink)">${esc(active.verified_truth)}</p>
             </div>
           </div>
 
-          <div class="compare-pane" style="background:var(--bg-surface)">
+          <div class="compare-pane" style="background:#FFFFFF">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
               <strong style="font-size:13px">Exact Captured Quote &middot; ${esc((ev.app || "").toUpperCase())} (${esc(ev.query_id || "")}: Picked ${esc(ev.winner || "")} #1)</strong>
               ${ev.query_id ? `<button type="button" class="link-action" data-goto="${esc(ev.query_id)}">See all 3 AI replies on ${esc(ev.query_id)} &rarr;</button>` : ""}
@@ -1286,10 +1299,10 @@
     const areaPts = `${xAt(0).toFixed(1)},${yAt(0).toFixed(1)} ${winPts} ${xAt(curve.length - 1).toFixed(1)},${yAt(0).toFixed(1)}`;
 
     const zoneHtml = isBar
-      ? `<rect x="${xAt(5.5)}" y="${padT}" width="${xAt(8) - xAt(5.5)}" height="${H - padT - padB}" fill="#DCEFE5" opacity="0.65" rx="4" pointer-events="none"/>
-         <text x="${W - padR - 10}" y="${H - padB - 14}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#186A4B" pointer-events="none">232 kcal Sweet Spot: 100% #1 Sweep (16/16)</text>`
-      : `<rect x="${xAt(1)}" y="${padT}" width="${xAt(7) - xAt(1)}" height="${H - padT - padB}" fill="#FCECD8" opacity="0.7" rx="4" pointer-events="none"/>
-         <text x="${(xAt(1) + xAt(7)) / 2}" y="${padT + 16}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9A5B13" pointer-events="none">Margin-Burn Dead Zone: Rs 3,428 down to Rs 2,480/kg barely shifts rank</text>`;
+      ? `<rect x="${xAt(5.5)}" y="${padT}" width="${xAt(8) - xAt(5.5)}" height="${H - padT - padB}" fill="#EEF7EC" rx="6" pointer-events="none"/>
+         <text x="${W - padR - 10}" y="${H - padB - 14}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#4B8543" pointer-events="none">232 kcal Sweet Spot: 100% #1 Sweep (16/16)</text>`
+      : `<rect x="${xAt(1)}" y="${padT}" width="${xAt(7) - xAt(1)}" height="${H - padT - padB}" fill="#FFF0F6" rx="6" pointer-events="none"/>
+         <text x="${(xAt(1) + xAt(7)) / 2}" y="${padT + 16}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#6F1D46" pointer-events="none">Margin-Burn Dead Zone: Rs 3,428 down to Rs 2,480/kg barely shifts rank</text>`;
 
     const trialCards = (pt.records || []).map((r) => {
       const won = Boolean(r.twt_win);
@@ -1315,7 +1328,7 @@
             <p class="section-sub">
               ${isBar
                 ? "You do not need a 190 kcal bar. Every single model tested (16 out of 16 across Llama 4, OpenAI, Gemma 3, Qwen 3, and Gemini 4) switches its #1 pick to TWT once a 20g bar hits 232 kcal (just below RiteBite 235 kcal and MuscleBlaze 236 kcal)."
-                : "Never waste margin running 15% to 25% promo discounts on 1 kg tubs. Lowering price from Rs 3,428 down to Rs 2,480/kg sits in a flat dead zone where Nakpro (Rs 1,999) still wins budget searches. Only a bulk 2.5 kg refill pouch (~Rs 2,150/kg equivalent) crosses the cliff."}
+                : "Psst: never waste margin running 15% to 25% promo discounts on 1 kg tubs! Lowering price from Rs 3,428 down to Rs 2,480/kg sits in a flat dead zone where Nakpro (Rs 1,999) still wins budget searches. Only a bulk 2.5 kg refill pouch (~Rs 2,150/kg equivalent) crosses the cliff."}
             </p>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
@@ -1331,29 +1344,29 @@
           </div>
         </div>
 
-        <div class="compare-pane" style="margin-bottom:18px;background:#FCFBF8">
+        <div class="compare-pane" style="margin-bottom:18px;background:#FFFFFF">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
             <div style="font-size:14px;font-weight:600">
-              Selected Step: <span class="mono" style="color:var(--accent)">${isBar ? `${pt.kcal} kcal (${pt.fat_g}g fat)` : `Rs ${pt.price_inr.toLocaleString()}/kg (Rs ${pt.cost_per_g}/g protein)`}</span>
+              Selected Step: <span class="mono" style="color:var(--berry-darker)">${isBar ? `${pt.kcal} kcal (${pt.fat_g}g fat)` : `Rs ${pt.price_inr.toLocaleString()}/kg (Rs ${pt.cost_per_g}/g protein)`}</span>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <span class="tag-outline tag-accent">Green Line: TWT #1 Win ${pct(pt.win_pct)} (${pt.wins}/${pt.trials})</span>
-              <span class="tag-outline tag-cobalt">Blue Dashed: Top-3 Shortlist ${pct(pt.top3_pct)} (${pt.top3}/${pt.trials})</span>
+              <span class="tag-outline tag-amber">Berry Line: TWT #1 Win ${pct(pt.win_pct)} (${pt.wins}/${pt.trials})</span>
+              <span class="tag-outline tag-cobalt">Indigo Dashed: Top-3 Shortlist ${pct(pt.top3_pct)} (${pt.top3}/${pt.trials})</span>
             </div>
           </div>
 
           <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
-            ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#EAE6DC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#686E6B">${g}%</text>`).join("")}
+            ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
             ${zoneHtml}
-            <polygon points="${areaPts}" fill="#186A4B" opacity="0.10" pointer-events="none"/>
-            <polyline fill="none" stroke="#2457A6" stroke-width="2" stroke-dasharray="5,4" points="${top3Pts}" pointer-events="none"/>
-            <polyline fill="none" stroke="#186A4B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${winPts}" pointer-events="none"/>
+            <polygon points="${areaPts}" fill="#AB406C" opacity="0.11" pointer-events="none"/>
+            <polyline fill="none" stroke="#5549DE" stroke-width="2" stroke-dasharray="5,4" points="${top3Pts}" pointer-events="none"/>
+            <polyline fill="none" stroke="#AB406C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${winPts}" pointer-events="none"/>
             ${curve.map((c, i) => `
               <g data-tip-idx="${i}" style="cursor:pointer">
                 <circle cx="${xAt(i)}" cy="${yAt(c.win_pct)}" r="18" fill="transparent"/>
-                <circle cx="${xAt(i)}" cy="${yAt(c.top3_pct)}" r="${i === idx ? 5 : 3.5}" fill="#2457A6"/>
-                <circle cx="${xAt(i)}" cy="${yAt(c.win_pct)}" r="${i === idx ? 7 : 4.6}" fill="${i === idx ? "#181A19" : "#186A4B"}" stroke="#FFFFFF" stroke-width="2"/>
-                <text x="${xAt(i)}" y="${H - 12}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="${i === idx ? "600" : "400"}" fill="${i === idx ? "#181A19" : "#686E6B"}">${isBar ? c.kcal + "k" : "Rs " + c.price_inr}</text>
+                <circle cx="${xAt(i)}" cy="${yAt(c.top3_pct)}" r="${i === idx ? 5 : 3.5}" fill="#5549DE"/>
+                <circle cx="${xAt(i)}" cy="${yAt(c.win_pct)}" r="${i === idx ? 7 : 4.8}" fill="${i === idx ? "#6F1D46" : "#AB406C"}" stroke="#FFFFFF" stroke-width="2"/>
+                <text x="${xAt(i)}" y="${H - 12}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="${i === idx ? "600" : "400"}" fill="${i === idx ? "#6F1D46" : "#667085"}">${isBar ? c.kcal + "k" : "Rs " + c.price_inr}</text>
               </g>
             `).join("")}
           </svg>
@@ -1391,8 +1404,7 @@
       { key: "hydrogen", label: "Gemini 4 Hydrogen" },
     ];
 
-    // Visual 3-Turn Crossover Chart
-    const CW = 740, CH = 196, cL = 48, cR = 48, cT = 28, cB = 38;
+    const CW = 740, CH = 198, cL = 48, cR = 48, cT = 28, cB = 38;
     const cxAt = (i) => cL + (i / 2) * (CW - cL - cR);
     const cyAt = (p) => cT + (1 - Math.max(0, Math.min(100, p)) / 100) * (CH - cT - cB);
     const atkPts = [atk.turn1_pct, atk.turn2_pct, atk.turn3_pct];
@@ -1405,32 +1417,32 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
           <div>
             <div class="eyebrow" style="margin-bottom:2px">Visualizing 120 Buyer Conversation Turns Across 5 AI Models</div>
-            <h3 class="section-title" style="font-size:19px">The Turn-2 Crossover: Rivals Collapse on Sweeteners; TWT Drops on Price</h3>
+            <h3 class="section-title" style="font-size:24px">The Turn-2 Crossover: Rivals Collapse on Sweeteners; TWT Drops on Price</h3>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <span class="tag-outline tag-accent">Green: Buyer challenges rival sweeteners (${pct(atk.turn1_pct)} &rarr; ${pct(atk.turn2_pct)})</span>
-            <span class="tag-outline tag-rust">Terracotta: Buyer challenges TWT price/kcal (${pct(def.turn1_pct)} &rarr; ${pct(def.turn2_pct)})</span>
+            <span class="tag-outline tag-accent">Sage: Buyer challenges rival sweeteners (${pct(atk.turn1_pct)} &rarr; ${pct(atk.turn2_pct)})</span>
+            <span class="tag-outline tag-amber">Berry: Buyer challenges TWT price/kcal (${pct(def.turn1_pct)} &rarr; ${pct(def.turn2_pct)})</span>
           </div>
         </div>
         <svg viewBox="0 0 ${CW} ${CH}" style="width:100%;height:auto;display:block">
-          ${[0, 50, 100].map((g) => `<line x1="${cL}" y1="${cyAt(g)}" x2="${CW - cR}" y2="${cyAt(g)}" stroke="#EAE6DC" stroke-width="1"/><text x="${cL - 10}" y="${cyAt(g) + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#686E6B">${g}%</text>`).join("")}
-          <polyline fill="none" stroke="#B84A27" stroke-width="2.6" stroke-dasharray="5,4" points="${defPoly}"/>
-          <polyline fill="none" stroke="#186A4B" stroke-width="3" points="${atkPoly}"/>
+          ${[0, 50, 100].map((g) => `<line x1="${cL}" y1="${cyAt(g)}" x2="${CW - cR}" y2="${cyAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${cL - 10}" y="${cyAt(g) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
+          <polyline fill="none" stroke="#AB406C" stroke-width="2.6" stroke-dasharray="5,4" points="${defPoly}"/>
+          <polyline fill="none" stroke="#629859" stroke-width="3" points="${atkPoly}"/>
           ${["Message 1: Initial Question", "Message 2: Buyer Pushback", "Message 3: Final Buy Pick"].map((lbl, i) => {
             const anchor = i === 0 ? "start" : i === 2 ? "end" : "middle";
             return `
-              <circle cx="${cxAt(i)}" cy="${cyAt(defPts[i])}" r="5" fill="#B84A27" stroke="#FFFFFF" stroke-width="1.8"/>
-              <text x="${cxAt(i)}" y="${cyAt(defPts[i]) + (defPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#B84A27">${pct(defPts[i])}</text>
-              <circle cx="${cxAt(i)}" cy="${cyAt(atkPts[i])}" r="5.5" fill="#186A4B" stroke="#FFFFFF" stroke-width="1.8"/>
-              <text x="${cxAt(i)}" y="${cyAt(atkPts[i]) + (atkPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#186A4B">${pct(atkPts[i])}</text>
-              <text x="${cxAt(i)}" y="${CH - 10}" text-anchor="${anchor}" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#3A3F3D">${lbl}</text>`;
+              <circle cx="${cxAt(i)}" cy="${cyAt(defPts[i])}" r="5" fill="#AB406C" stroke="#FFFFFF" stroke-width="1.8"/>
+              <text x="${cxAt(i)}" y="${cyAt(defPts[i]) + (defPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#AB406C">${pct(defPts[i])}</text>
+              <circle cx="${cxAt(i)}" cy="${cyAt(atkPts[i])}" r="5.5" fill="#629859" stroke="#FFFFFF" stroke-width="1.8"/>
+              <text x="${cxAt(i)}" y="${cyAt(atkPts[i]) + (atkPts[i] > 60 ? -9 : 15)}" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#4B8543">${pct(atkPts[i])}</text>
+              <text x="${cxAt(i)}" y="${CH - 10}" text-anchor="${anchor}" font-family="Poppins, sans-serif" font-size="11.5" font-weight="500" fill="#374151">${lbl}</text>`;
           }).join("")}
         </svg>
       </div>`;
 
     const scButtons = uniqueScenarios.map((s) => `
       <button type="button" class="master-item ${s.scenario_id === activeDlg.scenario_id ? "is-on" : ""}" data-pb-sc="${s.scenario_id}" style="flex-direction:column;align-items:flex-start;gap:2px">
-        <span class="mono" style="font-size:10px;color:${s.group === "defend_twt" ? "var(--rust-ink)" : "var(--accent)"}">${s.group === "defend_twt" ? "BUYER QUESTIONS TWT PRICE/KCAL" : "BUYER QUESTIONS RIVAL SWEETENERS"}</span>
+        <span class="mono" style="font-size:10px;color:${s.group === "defend_twt" ? "var(--berry-darker)" : "var(--sage)"}">${s.group === "defend_twt" ? "BUYER QUESTIONS TWT PRICE/KCAL" : "BUYER QUESTIONS RIVAL SWEETENERS"}</span>
         <span style="font-size:13px;line-height:1.35">${esc(String(s.title).replace(/\s*->\s*/g, " -> "))}</span>
       </button>`).join("");
 
@@ -1440,7 +1452,7 @@
         <div class="transcript-step">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="eyebrow" style="margin:0">Message 0${num} &middot; ${esc(label)}</span>
-            <span class="tag-outline ${won ? "tag-accent" : "tag-rust"}">
+            <span class="tag-outline ${won ? "tag-accent" : "tag-amber"}">
               AI #1 Pick: ${esc(turnObj.rank_1_brand)} (TWT ${won ? "#1" : turnObj.twt_rank ? "#" + turnObj.twt_rank : "Dropped Out"})
             </span>
           </div>
@@ -1491,10 +1503,10 @@
       : renderPackVisionSub();
 
     return `
-      <div class="exec-header" style="margin-bottom:14px;padding-bottom:16px">
+      <div class="exec-header" style="margin-bottom:16px;padding-bottom:18px">
         <div class="exec-header-copy">
           <div class="eyebrow">4 Surprising Findings &middot; 474 Multi-Turn, Price-Curve &amp; Photo Tests</div>
-          <h1 class="editorial-title">Four hidden patterns shaping how AI judges The Whole Truth.</h1>
+          <h1 class="editorial-title">Four hidden patterns shaping <span class="twt-underline">how AI judges The Whole Truth.</span></h1>
           <p class="editorial-lede">We tested what happens when shoppers upload real packaging photos (TWT vs. MuscleBlaze and Isopure), where AI quotes wrong TWT prices, at what exact calorie or rupee mark rankings flip, and how AI reacts when a buyer pushes back.</p>
         </div>
       </div>
@@ -1511,7 +1523,7 @@
   }
 
   // ==========================================================================
-  // VIEW 3: WHAT SHOPPERS SEE (ALL 30 REAL QUESTIONS & WORD-FOR-WORD REPLIES)
+  // VIEW 3: WHAT SHOPPERS SEE
   // ==========================================================================
   function rankStatusTag(r) {
     if (r === 1) return `<span class="tag-outline tag-accent">Picked TWT #1</span>`;
@@ -1541,7 +1553,7 @@
     return list.map((x) => `
       <button type="button" class="master-item ${activeQ && x.id === activeQ.id ? "is-on" : ""}" data-qid="${x.id}">
         <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px">
-          <span class="mono" style="font-size:11px;color:var(--cobalt);font-weight:600;margin-right:7px">${x.id}</span>${esc(x.label)}
+          <span class="mono" style="font-size:11px;color:var(--berry-darker);font-weight:600;margin-right:7px">${x.id}</span>${esc(x.label)}
         </span>
         ${rankPips(x)}
       </button>`).join("");
@@ -1555,15 +1567,15 @@
     const summaryStrip = APPS.map((a) => {
       const meta = APP_META[a];
       const r = q.replies[a];
-      const bg = r.twt_rank === 1 ? "background:var(--accent-wash)" : [2, 3].includes(r.twt_rank) ? "background:var(--amber-wash)" : "background:var(--rust-wash)";
+      const bg = r.twt_rank === 1 ? "background:var(--sage-wash)" : [2, 3].includes(r.twt_rank) ? "background:var(--berry-wash)" : "background:var(--coral-wash)";
       return `
         <div style="${bg}">
           <div style="display:flex;align-items:center;gap:7px">
-            <span class="platform-pill ${meta.pill}" style="width:22px;height:22px;font-size:9.5px">${meta.code}</span>
+            <span class="platform-pill ${meta.pill}" style="width:24px;height:24px;font-size:9.5px">${meta.code}</span>
             <span class="stat-label" style="color:var(--ink)">${esc(meta.name)}</span>
           </div>
           <div style="font-size:15px;font-weight:600;color:var(--ink);margin-top:6px">#1: ${esc(r.picked)}</div>
-          <div class="mono" style="font-size:11.5px;color:${r.twt_rank === 1 ? "var(--accent)" : "var(--ink-body)"};margin-top:2px">
+          <div class="mono" style="font-size:11.5px;color:${r.twt_rank === 1 ? "var(--sage)" : "var(--ink-body)"};margin-top:2px">
             TWT Rank: ${r.twt_rank ? "#" + r.twt_rank : "Not in Top 3"}
           </div>
         </div>`;
@@ -1594,7 +1606,7 @@
 
     const openModelsBlock = (q.open_models || []).length ? `
       <details style="margin-top:12px;padding-top:14px;border-top:1px solid var(--border)">
-        <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)">
+        <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--berry)">
           Compare how 4 open-source AI models answered ${q.id} (Meta Llama 4 109B, OpenAI gpt-oss-20b, Gemma 3, Qwen 3)
         </summary>
         <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
@@ -1611,9 +1623,9 @@
       <div class="paper-sheet paper-pad">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
           <span class="eyebrow" style="margin:0">${q.id} &middot; ${q.category === "whey" ? "Whey Protein" : "Protein Bars"}</span>
-          <span class="tag-outline ${firstCount(q) >= 2 ? "tag-accent" : "tag-cobalt"}">TWT #1 on ${firstCount(q)} of 3 apps &middot; Top 3 on ${top3Count(q)} of 3</span>
+          <span class="tag-outline ${firstCount(q) >= 2 ? "tag-accent" : "tag-amber"}">TWT #1 on ${firstCount(q)} of 3 apps &middot; Top 3 on ${top3Count(q)} of 3</span>
         </div>
-        <h2 style="font-family:var(--font-serif);font-size:24px;font-weight:400;line-height:1.28;margin-bottom:16px">“${esc(q.text)}”</h2>
+        <h2 style="font-family:var(--font-display);font-size:32px;font-weight:700;line-height:1.12;margin-bottom:16px">“${esc(q.text)}”</h2>
 
         <div class="hairline-grid-3" style="margin-bottom:16px">
           ${summaryStrip}
@@ -1634,7 +1646,7 @@
       <div class="exec-header">
         <div class="exec-header-copy">
           <div class="eyebrow">90 Captured Shopping Answers &middot; ChatGPT, Google Gemini &amp; Claude</div>
-          <h1 class="editorial-title">What Indian buyers ask, and what AI tells them to buy.</h1>
+          <h1 class="editorial-title">What Indian buyers ask, <span class="twt-underline">and what AI tells them to buy.</span></h1>
           <p class="editorial-lede">Select any of the ${base.length} real supplement questions on the left to read the word-for-word recommendation from each AI assistant, why it chose that brand, and the exact webpages it read.</p>
         </div>
       </div>
@@ -1647,7 +1659,7 @@
         </div>
 
         <div class="search-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#AB406C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
@@ -1663,7 +1675,7 @@
   }
 
   // ==========================================================================
-  // VIEW 4: 5 FIXES TO SHIP (VISUAL BEFORE -> AFTER RANGE CHART + 5 DOSSIERS)
+  // VIEW 4: 5 FIXES TO SHIP
   // ==========================================================================
   function viewFixes() {
     const exps = ((state.abData && state.abData.experiments) || []).slice().sort((a, b) => {
@@ -1681,7 +1693,7 @@
       const barWidth = Math.max(2, tPct - cPct);
       return `
         <tr>
-          <td class="mono" style="width:42px;font-weight:600;color:var(--accent)">0${idx + 1}</td>
+          <td class="mono" style="width:42px;font-weight:600;color:var(--berry-darker)">0${idx + 1}</td>
           <td style="min-width:250px">
             <div class="row-primary-text">${esc(meta.short_title)}</div>
             <div class="row-secondary-text">Fixes: ${esc((ex.queries || []).join(", "))}</div>
@@ -1690,12 +1702,12 @@
           <td style="min-width:210px">
             <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px" class="mono">
               <span style="color:var(--ink-muted)">Before: ${cPct}%</span>
-              <strong style="color:var(--accent)">After: ${tPct}%</strong>
+              <strong style="color:var(--sage)">After: ${tPct}%</strong>
             </div>
-            <div style="height:10px;background:#EFECE3;border-radius:5px;position:relative">
-              <span style="position:absolute;top:2px;bottom:2px;left:${barLeft}%;width:${barWidth}%;background:#186A4B;border-radius:3px"></span>
-              <span style="position:absolute;top:1px;left:calc(${cPct}% - 4px);width:8px;height:8px;border-radius:50%;background:#888377;border:1.5px solid #FFFFFF"></span>
-              <span style="position:absolute;top:0px;left:calc(${tPct}% - 5px);width:10px;height:10px;border-radius:50%;background:#186A4B;border:1.5px solid #FFFFFF"></span>
+            <div style="height:10px;background:#F2F4F7;border-radius:5px;position:relative">
+              <span style="position:absolute;top:2px;bottom:2px;left:${barLeft}%;width:${barWidth}%;background:#629859;border-radius:3px"></span>
+              <span style="position:absolute;top:1px;left:calc(${cPct}% - 4px);width:8px;height:8px;border-radius:50%;background:#98A2B3;border:1.5px solid #FFFFFF"></span>
+              <span style="position:absolute;top:0px;left:calc(${tPct}% - 5px);width:10px;height:10px;border-radius:50%;background:#4B8543;border:1.5px solid #FFFFFF"></span>
             </div>
           </td>
           <td class="num"><span class="tag-outline tag-accent">+${lift} pts (+${ex.flips_to_twt} flips)</span></td>
@@ -1722,7 +1734,7 @@
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px">
             <div style="max-width:52em">
               <div class="eyebrow" style="margin-bottom:4px">Recommendation 0${idx + 1} &middot; ${esc(meta.speed)}</div>
-              <h2 class="section-title" style="font-size:21px">${esc(meta.headline)}</h2>
+              <h2 class="section-title" style="font-size:26px">${esc(meta.headline)}</h2>
               <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px">Upgrades buyer searches: ${esc(qLabels)}</div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
@@ -1739,7 +1751,7 @@
               <p style="font-size:13.5px;color:var(--ink-body)">${esc(meta.why_losing)}</p>
             </div>
             <div class="compare-pane is-cobalt">
-              <div class="eyebrow" style="color:var(--cobalt);margin-bottom:4px">Exact Change Tested Before Launch</div>
+              <div class="eyebrow" style="color:var(--indigo);margin-bottom:4px">Exact Change Tested Before Launch</div>
               <p style="font-size:13.5px;color:var(--ink)">${esc(meta.what_tested)}</p>
             </div>
           </div>
@@ -1747,11 +1759,11 @@
           ${sd ? `
             <div class="compare-grid">
               <div class="compare-pane is-before">
-                <div class="eyebrow" style="color:var(--rust-ink);margin-bottom:4px">Before: Current Page (AI Picked ${esc(sd.before_pick)} #1)</div>
+                <div class="eyebrow" style="color:var(--coral);margin-bottom:4px">Before: Current Page (AI Picked ${esc(sd.before_pick)} #1)</div>
                 <p style="font-size:13.2px;color:var(--ink-body)">“${esc(sd.before_reason)}”</p>
               </div>
               <div class="compare-pane is-after">
-                <div class="eyebrow" style="color:var(--accent);margin-bottom:4px">After: Updated Page (AI Flipped to ${esc(sd.after_pick)} #1)</div>
+                <div class="eyebrow" style="color:var(--sage);margin-bottom:4px">After: Updated Page (AI Flipped to ${esc(sd.after_pick)} #1)</div>
                 <p style="font-size:13.2px;color:var(--ink)">“${esc(sd.after_reason)}”</p>
               </div>
             </div>
@@ -1769,7 +1781,7 @@
       <div class="exec-header">
         <div class="exec-header-copy">
           <div class="eyebrow">Pre-Tested Growth Roadmap &middot; 672 Paired Before-vs-After Simulations</div>
-          <h1 class="editorial-title">Five fixes tested before you spend a rupee launching them.</h1>
+          <h1 class="editorial-title">Five fixes tested <span class="twt-underline">before you spend a rupee launching them.</span></h1>
           <p class="editorial-lede">
             Ordered from fastest zero-cost label and webpage updates (1 to 2 weeks) to high-upside pack and bar extensions. Across the 21 questions TWT currently loses or splits, shipping all five raises TWT's win share from <strong>52.0% to 81.0%</strong> (+92 total flipped answers across Qwen 3, Gemma 3, OpenAI gpt-oss-20b, and Meta Llama 4 Scout 109B).
           </p>
@@ -1798,7 +1810,7 @@
   }
 
   // ==========================================================================
-  // VIEW 5: WEBSITES AI TRUSTS (SOURCE MIX BAR + TOP 10 TABLES + DIVERGING BUTTERFLY CHART)
+  // VIEW 5: WHAT AI READS
   // ==========================================================================
   function viewSources() {
     const qs = scoped();
@@ -1832,10 +1844,10 @@
     };
 
     const mixParts = [
-      { label: "Brand & Editorial Sites", n: mixCounts.brand, pct: (mixCounts.brand / totalCites) * 100, color: "#186A4B" },
-      { label: "Quick-Commerce & Retail", n: mixCounts.commerce, pct: (mixCounts.commerce / totalCites) * 100, color: "#2457A6" },
-      { label: "Reddit r/Fitness_India", n: mixCounts.reddit, pct: (mixCounts.reddit / totalCites) * 100, color: "#C25934" },
-      { label: "Independent Labs & Audits", n: mixCounts.lab, pct: (mixCounts.lab / totalCites) * 100, color: "#D99126" },
+      { label: "Brand & Editorial Sites", n: mixCounts.brand, pct: (mixCounts.brand / totalCites) * 100, color: "#6F1D46" },
+      { label: "Quick-Commerce & Retail", n: mixCounts.commerce, pct: (mixCounts.commerce / totalCites) * 100, color: "#5549DE" },
+      { label: "Reddit r/Fitness_India", n: mixCounts.reddit, pct: (mixCounts.reddit / totalCites) * 100, color: "#AB406C" },
+      { label: "Independent Labs & Audits", n: mixCounts.lab, pct: (mixCounts.lab / totalCites) * 100, color: "#629859" },
     ];
 
     const domRows = doms.map(([d, n], i) => {
@@ -1856,13 +1868,12 @@
       <tr>
         <td class="mono" style="width:38px;color:var(--ink-muted)">${String(idx + 1).padStart(2, "0")}</td>
         <td style="word-break:break-all">
-          <a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="row-primary-text" style="color:var(--cobalt);text-decoration:underline;text-underline-offset:3px">${esc(shortUrl(u))} &nearr;</a>
+          <a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="row-primary-text" style="color:var(--berry-darker);text-decoration:underline;text-underline-offset:3px">${esc(shortUrl(u))} &nearr;</a>
           <div class="row-secondary-text">${esc(domain(u))}</div>
         </td>
-        <td class="num"><span class="tag-outline tag-cobalt">${n}x</span></td>
+        <td class="num"><span class="tag-outline tag-amber">${n}x</span></td>
       </tr>`).join("");
 
-    // Diverging Butterfly Bar Chart for Topic Impact
     const abList = ((D.l4.ablation || []).filter((x) => state.cat === "all" || x.category === state.cat))
       .slice()
       .sort((a, b) => b.effect - a.effect);
@@ -1885,7 +1896,7 @@
             ${barHtml}
           </div>
           <div style="text-align:right">
-            <span class="tag-outline ${pos ? "tag-accent" : "tag-rust"}">${pos ? "+" : ""}${x.effect.toFixed(1)} pts</span>
+            <span class="tag-outline ${pos ? "tag-accent" : "tag-amber"}">${pos ? "+" : ""}${x.effect.toFixed(1)} pts</span>
           </div>
         </div>`;
     }).join("");
@@ -1894,24 +1905,23 @@
       <div class="exec-header">
         <div class="exec-header-copy">
           <div class="eyebrow">${totalCites} Cited Web Sources Audited</div>
-          <h1 class="editorial-title">Which websites and Reddit threads shape AI's opinion of TWT.</h1>
+          <h1 class="editorial-title">Which websites &amp; Reddit threads <span class="twt-underline">shape AI's opinion of TWT.</span></h1>
           <p class="editorial-lede">Before recommending a protein powder or bar, AI apps search the web and read Reddit r/Fitness_India threads, your product pages, Trustified lab reports, and quick-commerce listings.</p>
         </div>
       </div>
 
-      <!-- VISUAL SOURCE ECOSYSTEM MIX -->
-      <section class="paper-sheet paper-pad section-block">
+      <section class="paper-sheet paper-pad section-block" style="background:var(--bg-blush-soft)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
-          <strong style="font-size:14.5px">Where the ${totalCites} AI Citations Come From</strong>
+          <strong style="font-size:15px">Where the ${totalCites} AI Citations Come From</strong>
           <span class="mono" style="font-size:11.5px;color:var(--ink-muted)">Counted across ${answers} live ChatGPT, Gemini &amp; Claude answers</span>
         </div>
-        <div style="height:16px;border-radius:5px;overflow:hidden;display:flex;margin-bottom:12px">
+        <div style="height:16px;border-radius:8px;overflow:hidden;display:flex;margin-bottom:12px">
           ${mixParts.map((m) => `<span style="width:${m.pct.toFixed(1)}%;background:${m.color}" title="${esc(m.label)}: ${m.n} (${pct(m.pct)})"></span>`).join("")}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:18px">
           ${mixParts.map((m) => `
             <div style="display:flex;align-items:center;gap:7px;font-size:12.5px">
-              <span style="width:10px;height:10px;border-radius:2px;background:${m.color};display:inline-block"></span>
+              <span style="width:11px;height:11px;border-radius:3px;background:${m.color};display:inline-block"></span>
               <span><strong>${esc(m.label)}:</strong> <span class="mono">${pct(m.pct)} (${m.n})</span></span>
             </div>`).join("")}
         </div>
@@ -1922,7 +1932,7 @@
           <div class="section-head">
             <div>
               <h2 class="section-title">Top 10 Domains AI Cites Most</h2>
-              <p class="section-sub">Green bar highlights The Whole Truth's own domain</p>
+              <p class="section-sub">Berry bar highlights The Whole Truth's own domain</p>
             </div>
           </div>
           <div class="paper-sheet table-wrap">
@@ -1962,12 +1972,11 @@
         </div>
       </div>
 
-      <!-- DIVERGING BUTTERFLY BAR CHART -->
       <section class="section-block">
         <div class="section-head">
           <div>
             <h2 class="section-title">Which Online Topics Boost vs. Drag Down TWT Most</h2>
-            <p class="section-sub">Measured across 1,260 controlled simulations removing one topic at a time (bars right of center boost #1 share; bars left of center drag share down).</p>
+            <p class="section-sub">Measured across 1,260 controlled simulations removing one topic at a time (sage bars right of center boost #1 share; maroon bars left of center drag share down).</p>
           </div>
         </div>
         <div class="paper-sheet">${butterflyRows}</div>
@@ -1976,7 +1985,7 @@
   }
 
   // ==========================================================================
-  // VIEW 6: TEST NEW COPY (INTERACTIVE PRODUCT PAGE EDITOR)
+  // VIEW 6: TEST COPY
   // ==========================================================================
   let sandboxModelQueue = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash-lite"];
   let discoveredModelsLoaded = false;
@@ -2104,28 +2113,28 @@
       <div class="exec-header">
         <div class="exec-header-copy">
           <div class="eyebrow">Interactive Product Copy Tester</div>
-          <h1 class="editorial-title">Draft new product page text and see if AI flips its #1 pick.</h1>
+          <h1 class="editorial-title">Draft new product page text <span class="twt-underline">and watch AI flip its #1 pick.</span></h1>
           <p class="editorial-lede">Choose any lost buyer search below. The top card shows our pre-tested lab result immediately with no key required. To test your own custom wording or price point live, edit the draft box on the right and click Run Live Test.</p>
         </div>
       </div>
 
       ${preAb ? `
-        <section class="paper-sheet paper-pad section-block" style="border-top:3px solid var(--accent)">
+        <section class="paper-sheet paper-pad section-block" style="border-top:5px solid var(--berry)">
           <div class="section-head" style="margin-bottom:12px">
             <div>
               <div class="eyebrow" style="margin-bottom:3px">Verified Pre-Tested Result (Instant, No API Key Required)</div>
-              <h2 class="section-title">${esc(plainMeta ? plainMeta.headline : preAb.title)}</h2>
+              <h2 class="section-title" style="font-size:25px">${esc(plainMeta ? plainMeta.headline : preAb.title)}</h2>
             </div>
             <span class="tag-outline tag-accent">Win rate: ${Math.round(preAb.control_win_pct)}% &rarr; ${Math.round(preAb.treatment_win_pct)}% (+${preLift} pts &middot; +${preAb.flips_to_twt} flips)</span>
           </div>
           ${preAb.sample_diff ? `
             <div class="compare-grid">
               <div class="compare-pane is-before">
-                <div class="eyebrow" style="color:var(--rust-ink);margin-bottom:4px">Before (AI Picked ${esc(preAb.sample_diff.before_pick)} #1)</div>
+                <div class="eyebrow" style="color:var(--coral);margin-bottom:4px">Before (AI Picked ${esc(preAb.sample_diff.before_pick)} #1)</div>
                 <p style="font-size:13.3px;color:var(--ink-body)">“${esc(preAb.sample_diff.before_reason)}”</p>
               </div>
               <div class="compare-pane is-after">
-                <div class="eyebrow" style="color:var(--accent);margin-bottom:4px">After (AI Flipped to ${esc(preAb.sample_diff.after_pick)} #1)</div>
+                <div class="eyebrow" style="color:var(--sage);margin-bottom:4px">After (AI Flipped to ${esc(preAb.sample_diff.after_pick)} #1)</div>
                 <p style="font-size:13.3px;color:var(--ink)">“${esc(preAb.sample_diff.after_reason)}”</p>
               </div>
             </div>
@@ -2148,10 +2157,10 @@
         </div>
 
         <div class="callout-note" style="margin-bottom:16px">
-          <div style="font-family:var(--font-serif);font-size:18px;color:var(--ink)">“${esc(sc.query)}”</div>
+          <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--ink)">“${esc(sc.query)}”</div>
           <div style="font-size:13px;color:var(--ink-body);margin-top:3px">${esc(sc.audit_outcome)}</div>
           <details style="margin-top:8px">
-            <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent)">View competitor specs AI compares against</summary>
+            <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--berry)">View competitor specs AI compares against</summary>
             <pre style="white-space:pre-wrap;font-family:var(--font-sans);font-size:12.8px;color:var(--ink-body);margin-top:8px">${escMultiline(sc.competitor_context)}</pre>
           </details>
         </div>
@@ -2180,7 +2189,7 @@
           <span style="font-size:12.5px;color:var(--ink-muted)">Runs 3 checks on Current Page vs. 3 checks on Your Draft directly in your browser.</span>
         </div>
 
-        ${state.sandboxError ? `<p style="margin-top:12px;color:var(--rust-ink);font-size:13px;font-weight:500">${esc(state.sandboxError)}</p>` : ""}
+        ${state.sandboxError ? `<p style="margin-top:12px;color:var(--coral);font-size:13px;font-weight:500">${esc(state.sandboxError)}</p>` : ""}
       </section>
 
       ${res ? `
@@ -2193,7 +2202,7 @@
             <p style="font-size:12.8px;color:var(--ink-muted)"><strong>#1 Pick:</strong> ${esc(res.control_sample.rank_1_brand)} &middot; <strong>Top 3:</strong> ${esc((res.control_sample.top_3_brands || []).join(", "))}</p>
             <p style="font-size:13.8px;margin-top:8px;color:var(--ink-body)">${esc(res.control_sample.reason)}</p>
           </div>
-          <div class="paper-sheet paper-pad" style="border:1.5px solid var(--accent)">
+          <div class="paper-sheet paper-pad" style="border:2px solid var(--sage-card)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
               <strong style="font-size:15px">Your Edited Draft</strong>
               <span class="tag-outline tag-accent">TWT won ${res.treat_wins} of 3</span>
@@ -2207,7 +2216,7 @@
   }
 
   // ==========================================================================
-  // VIEW 7: HOW WE TESTED (BUYER PROFILE BARS + WEEKLY CHART + COLD vs SEARCH CHART)
+  // VIEW 7: TRUE STORY (HOW WE TESTED)
   // ==========================================================================
   function renderWeeklyTrendChart(snaps) {
     if (!snaps || snaps.length < 2) return "";
@@ -2219,22 +2228,22 @@
     const areaPts = `${xAt(0).toFixed(1)},${yAt(0).toFixed(1)} ${linePts} ${xAt(snaps.length - 1).toFixed(1)},${yAt(0).toFixed(1)}`;
 
     return `
-      <div class="compare-pane" style="margin-bottom:16px;background:#FCFBF8">
+      <div class="compare-pane" style="margin-bottom:16px;background:#FFFFFF">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
-          <strong style="font-size:13.5px">Weekly Ranking Trend</strong>
-          <span class="mono" style="font-size:11.5px;color:var(--ink-muted)"><strong style="color:var(--accent)">Green: #1 Share</strong> &middot; <strong style="color:var(--cobalt)">Blue Dashed: Top-3 Shortlist</strong></span>
+          <strong style="font-size:14px">Weekly Ranking Trend</strong>
+          <span class="mono" style="font-size:11.5px;color:var(--ink-muted)"><strong style="color:var(--berry)">Berry: #1 Share</strong> &middot; <strong style="color:var(--indigo)">Indigo Dashed: Top-3 Shortlist</strong></span>
         </div>
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
-          ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#EAE6DC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#686E6B">${g}%</text>`).join("")}
-          <polygon points="${areaPts}" fill="#186A4B" opacity="0.11"/>
-          <polyline fill="none" stroke="#2457A6" stroke-width="2" stroke-dasharray="5,4" points="${top3Pts}"/>
-          <polyline fill="none" stroke="#186A4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
+          ${[0, 25, 50, 75, 100].map((g) => `<line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="#F2E7EC" stroke-width="1"/><text x="${padL - 8}" y="${yAt(g) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#667085">${g}%</text>`).join("")}
+          <polygon points="${areaPts}" fill="#AB406C" opacity="0.11"/>
+          <polyline fill="none" stroke="#5549DE" stroke-width="2" stroke-dasharray="5,4" points="${top3Pts}"/>
+          <polyline fill="none" stroke="#AB406C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
           ${snaps.map((s, i) => {
             const anchor = i === 0 ? "start" : i === snaps.length - 1 ? "end" : "middle";
             return `
-            <circle cx="${xAt(i)}" cy="${yAt(s.top3_all.pct)}" r="4" fill="#2457A6"/>
-            <circle cx="${xAt(i)}" cy="${yAt(s.first_all.pct)}" r="5" fill="#186A4B" stroke="#FFFFFF" stroke-width="1.8"/>
-            <text x="${xAt(i)}" y="${H - 10}" text-anchor="${anchor}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3A3F3D">${esc(s.date)}</text>`;
+            <circle cx="${xAt(i)}" cy="${yAt(s.top3_all.pct)}" r="4" fill="#5549DE"/>
+            <circle cx="${xAt(i)}" cy="${yAt(s.first_all.pct)}" r="5" fill="#AB406C" stroke="#FFFFFF" stroke-width="1.8"/>
+            <text x="${xAt(i)}" y="${H - 10}" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#374151">${esc(s.date)}</text>`;
           }).join("")}
         </svg>
       </div>`;
@@ -2250,7 +2259,7 @@
     const qs = scoped();
 
     const personaRows = (l4.personas || []).map((p) => {
-      const barColor = p.valid_win_pct >= 70 ? "#186A4B" : p.valid_win_pct >= 55 ? "#2457A6" : "#B84A27";
+      const barColor = p.valid_win_pct >= 70 ? "#629859" : p.valid_win_pct >= 55 ? "#5549DE" : "#AB406C";
       return `
         <tr>
           <td style="min-width:210px">
@@ -2294,24 +2303,23 @@
             <span class="code-tag">${q.id}</span>
             <span class="tag-outline ${cls}">${rankTxt}${esc(moved)}</span>
           </div>
-          <div style="font-size:12.5px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(q.label)}</div>
+          <div style="font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(q.label)}</div>
           <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px">#1: ${esc(cur.winner || "")}</div>
         </button>`;
     }).join("") : "";
 
-    // Visual Cold Memory vs Live Search Paired Bars
     const coldVsSearchBars = l4.models.map((m) => {
       const cold = m.cold_pct != null ? m.cold_pct : 3.3;
       const live = m.first[cat];
       return `
         <div style="padding:10px 0;border-bottom:1px solid var(--border)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap">
-            <strong style="font-size:13px">${esc(m.name)} <span style="font-weight:400;color:var(--ink-muted)">(${esc(m.effort)} effort)</span></strong>
-            <span class="mono" style="font-size:12px"><span style="color:var(--ink-muted)">No Search: ${pct(cold)}</span> &rarr; <strong style="color:var(--accent)">With Web Search: ${pct(live)}</strong></span>
+            <strong style="font-size:13.5px">${esc(m.name)} <span style="font-weight:400;color:var(--ink-muted)">(${esc(m.effort)} effort)</span></strong>
+            <span class="mono" style="font-size:12px"><span style="color:var(--ink-muted)">No Search: ${pct(cold)}</span> &rarr; <strong style="color:var(--berry-darker)">With Web Search: ${pct(live)}</strong></span>
           </div>
           <div style="display:flex;flex-direction:column;gap:4px">
-            <div style="height:6px;background:#EFECE3;border-radius:3px;overflow:hidden"><div style="width:${Math.max(2, cold)}%;height:100%;background:#9E9A8E"></div></div>
-            <div style="height:8px;background:#EFECE3;border-radius:3px;overflow:hidden"><div style="width:${Math.max(2, live)}%;height:100%;background:#186A4B"></div></div>
+            <div style="height:6px;background:#F2F4F7;border-radius:3px;overflow:hidden"><div style="width:${Math.max(2, cold)}%;height:100%;background:#98A2B3"></div></div>
+            <div style="height:8px;background:#F2F4F7;border-radius:4px;overflow:hidden"><div style="width:${Math.max(2, live)}%;height:100%;background:#AB406C"></div></div>
           </div>
         </div>`;
     }).join("");
@@ -2327,33 +2335,33 @@
         <td class="num mono">${m.tokens}</td>
         <td class="num mono">${m.runs.toLocaleString()}</td>
         <td class="num mono"><strong>${pct(m.first[cat])}</strong></td>
-        <td class="num mono" style="color:var(--accent);font-weight:600">${pct(m.clean_gut_pct)}</td>
-        <td class="num mono" style="color:var(--rust-ink);font-weight:600">${pct(m.value_cut_pct)}</td>
+        <td class="num mono" style="color:var(--sage);font-weight:600">${pct(m.clean_gut_pct)}</td>
+        <td class="num mono" style="color:var(--berry-darker);font-weight:600">${pct(m.value_cut_pct)}</td>
       </tr>`).join("");
 
     return `
       <div class="exec-header">
         <div class="exec-header-copy">
-          <div class="eyebrow">Plain-English Methodology, Buyer Profiles &amp; Weekly Tracker</div>
-          <h1 class="editorial-title">How this audit works, and why its numbers hold up.</h1>
+          <div class="eyebrow">True Story &middot; Methodology, Buyer Profiles &amp; Weekly Tracker</div>
+          <h1 class="editorial-title">How we built this audit, <span class="twt-underline">with #nothingtohide.</span></h1>
           <p class="editorial-lede">Every number in this report comes from real captured AI responses, never estimates or made-up scores. Here is how the three parts of the study fit together.</p>
         </div>
       </div>
 
       <section class="hairline-grid-3 section-block">
-        <div style="background:var(--accent-wash)">
-          <div class="eyebrow">Part 01 &middot; Real Consumer Apps</div>
-          <h2 class="section-title" style="font-size:19px;margin-bottom:6px">90 Live Shopper Searches</h2>
+        <div style="background:var(--sage-wash)">
+          <div class="eyebrow" style="color:var(--sage)">Part 01 &middot; Real Consumer Apps</div>
+          <h2 class="section-title" style="font-size:24px;margin-bottom:6px">90 Live Shopper Searches</h2>
           <p class="stat-desc">We asked ChatGPT, Google Gemini, and Claude 30 real Indian supplement questions (20 whey, 10 bars) with live web search turned on, saving every word and all 331 cited links.</p>
         </div>
-        <div style="background:var(--cobalt-wash)">
-          <div class="eyebrow" style="color:var(--cobalt)">Part 02 &middot; Controlled Testing Lab</div>
-          <h2 class="section-title" style="font-size:19px;margin-bottom:6px">5,946 Controlled Simulations</h2>
+        <div style="background:var(--indigo-wash)">
+          <div class="eyebrow" style="color:var(--indigo)">Part 02 &middot; Controlled Testing Lab</div>
+          <h2 class="section-title" style="font-size:24px;margin-bottom:6px">5,946 Controlled Simulations</h2>
           <p class="stat-desc">To test why AI drops TWT and pre-test fixes before changing your website, we ran 5,772 GPU experiments across Meta Llama 4 (109B), OpenAI gpt-oss-20b, Gemma 3, and Qwen 3, plus 174 Gemini 4 photo and chat tests.</p>
         </div>
-        <div style="background:var(--amber-wash)">
-          <div class="eyebrow" style="color:var(--amber-ink)">Part 03 &middot; Ongoing Monitoring</div>
-          <h2 class="section-title" style="font-size:19px;margin-bottom:6px">Monday 9:00 AM Auto-Check</h2>
+        <div style="background:var(--berry-wash)">
+          <div class="eyebrow" style="color:var(--berry-darker)">Part 03 &middot; Ongoing Monitoring</div>
+          <h2 class="section-title" style="font-size:24px;margin-bottom:6px">Monday 9:00 AM Auto-Check</h2>
           <p class="stat-desc">Whenever brands adjust prices or a new Reddit thread trends, AI rankings move. An automated Monday morning check re-audits all 30 questions and logs week-over-week shifts below.</p>
         </div>
       </section>
@@ -2392,7 +2400,7 @@
         <div class="paper-sheet paper-pad">
           ${renderWeeklyTrendChart(snaps)}
 
-          <div class="table-wrap" style="margin-bottom:18px;border:1px solid var(--border);border-radius:var(--r-sm)">
+          <div class="table-wrap" style="margin-bottom:18px;border:1px solid var(--border);border-radius:12px">
             <table class="editorial-table">
               <thead>
                 <tr>
@@ -2419,7 +2427,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">3. Cold AI Memory vs. Live Web Search Across All 4 Model Ecosystems</h2>
-            <p class="section-sub">Gray bar = AI answering from memory alone (web search OFF). Green bar = AI answering once live Indian web evidence loads. Click any table row below for sample model output.</p>
+            <p class="section-sub">Gray bar = AI answering from memory alone (web search OFF). Berry bar = AI answering once live Indian web evidence loads. Click any table row below for sample model output.</p>
           </div>
           <button type="button" class="btn-quiet" id="loadAbJsonBtn">Load Custom A/B JSON</button>
         </div>
@@ -2476,25 +2484,21 @@
     Object.keys(VIEWS).forEach(render);
   }
 
-  function closeMobileNav() {
-    const shell = document.getElementById("appShell");
-    const backdrop = document.getElementById("sidebarBackdrop");
-    if (shell) shell.classList.remove("mobile-nav-open");
-    if (backdrop) backdrop.hidden = true;
+  function closeMobileMenu() {
+    const hdr = document.querySelector(".twt-header");
+    if (hdr) hdr.classList.remove("mobile-open");
   }
 
   function show(view) {
     if (!VIEWS[view]) return;
     state.view = view;
-    document.querySelectorAll("#tabs .nav-item").forEach((b) => {
+    document.querySelectorAll("#tabs .twt-nav-link").forEach((b) => {
       const on = b.dataset.view === view;
       b.classList.toggle("is-on", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-on", v.dataset.view === view));
-    const titleEl = document.getElementById("topbarSectionTitle");
-    if (titleEl) titleEl.textContent = SECTION_TITLES[view] || "Summary";
-    closeMobileNav();
+    closeMobileMenu();
   }
 
   function handleAbUpload(file) {
@@ -2519,37 +2523,18 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const shell = document.getElementById("appShell");
-    try {
-      if (localStorage.getItem(SIDEBAR_COLLAPSE_KEY) === "1" && shell) {
-        shell.classList.add("is-collapsed");
-      }
-    } catch (e) {}
-
     renderAll();
 
-    const collapseBtn = document.getElementById("sidebarCollapseBtn");
-    if (collapseBtn && shell) {
-      collapseBtn.addEventListener("click", () => {
-        const collapsed = shell.classList.toggle("is-collapsed");
-        try { localStorage.setItem(SIDEBAR_COLLAPSE_KEY, collapsed ? "1" : "0"); } catch (e) {}
-      });
-    }
-
     const mobileBtn = document.getElementById("mobileMenuBtn");
-    const backdrop = document.getElementById("sidebarBackdrop");
-    if (mobileBtn && shell) {
+    if (mobileBtn) {
       mobileBtn.addEventListener("click", () => {
-        const open = shell.classList.toggle("mobile-nav-open");
-        if (backdrop) backdrop.hidden = !open;
+        const hdr = document.querySelector(".twt-header");
+        if (hdr) hdr.classList.toggle("mobile-open");
       });
-    }
-    if (backdrop) {
-      backdrop.addEventListener("click", closeMobileNav);
     }
 
     document.getElementById("tabs").addEventListener("click", (e) => {
-      const b = e.target.closest(".nav-item");
+      const b = e.target.closest(".twt-nav-link");
       if (b) {
         show(b.dataset.view);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2563,10 +2548,10 @@
     });
 
     document.getElementById("scope").addEventListener("click", (e) => {
-      const b = e.target.closest(".scope-btn[data-cat]");
+      const b = e.target.closest(".twt-cat-pill[data-cat]");
       if (!b) return;
       state.cat = b.dataset.cat;
-      document.querySelectorAll("#scope .scope-btn").forEach((x) => x.classList.toggle("is-on", x === b));
+      document.querySelectorAll("#scope .twt-cat-pill").forEach((x) => x.classList.toggle("is-on", x === b));
       renderAll();
     });
 

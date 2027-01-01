@@ -3,178 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>The Whole Truth Foods | India AI Shopping Visibility Audit</title>
-  <meta name="description" content="How ChatGPT, Google Gemini, and Claude recommend The Whole Truth across 30 Indian supplement questions, why budget and low-calorie searches go to rivals, and 5 pre-tested fixes." />
+  <title>The Whole Truth | India AI Shopping Visibility Audit</title>
+  <meta name="description" content="How ChatGPT, Google Gemini, and Claude rank The Whole Truth across 30 Indian supplement questions, why budget and low-calorie searches go to rivals, and 5 pre-tested fixes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=28" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Patrick+Hand&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/packs/twt_bar_20g_0.webp" />
+  <link rel="preload" as="image" href="./assets/packs/twt_whey_cocoa_0.jpeg" />
+  <link rel="stylesheet" href="./styles.css?v=30" />
 </head>
 <body>
-  <div class="app-shell" id="appShell">
-    <!-- SLIM, QUIET, COLLAPSIBLE LEFT SIDEBAR (1.5PX STROKE ICONS) -->
-    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
-      <div class="sidebar-head">
-        <a href="#" class="brand-link" id="homeLink" title="The Whole Truth: AI Visibility Summary">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect>
-              <path d="M8 12.5l2.5 2.5L16 9"></path>
+  <!-- STICKY DUAL-TIER TWT HEADER (74PX WHITE NAVBAR + 32PX BLACK ANNOUNCEMENT BAR) -->
+  <header class="twt-header">
+    <div class="twt-navbar">
+      <div class="twt-navbar-inner">
+        <div class="twt-brand-cluster">
+          <a href="#" class="twt-logo" id="homeLink" aria-label="The Whole Truth AI Visibility Home">
+            <span class="twt-logo-whole">whole</span>
+            <span class="twt-logo-line">
+              <span>The</span>
+              <svg class="twt-caret-svg" width="13" height="14" viewBox="0 0 16 18" fill="none" aria-hidden="true">
+                <path d="M2.2 15.5L8 3.2L13.8 15.5" stroke="#AB406C" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Truth</span>
+            </span>
+          </a>
+
+          <span class="twt-brand-divider" aria-hidden="true"></span>
+
+          <div class="twt-pincode-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#AB406C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">The Whole Truth</span>
-            <span class="brand-sub">AI Shopping Audit</span>
-          </span>
-        </a>
-        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse or expand sidebar" aria-label="Collapse or expand sidebar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-            <line x1="9" y1="4" x2="9" y2="20"></line>
-          </svg>
-        </button>
-      </div>
-
-      <nav class="sidebar-nav" id="tabs" role="tablist" aria-label="Report sections">
-        <div class="nav-group-label">Overview</div>
-        <button type="button" class="nav-item is-on" data-view="summary" role="tab" aria-selected="true" title="Summary">
-          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="8" height="10" rx="1.5"></rect>
-            <rect x="13" y="3" width="8" height="6" rx="1.5"></rect>
-            <rect x="13" y="11" width="8" height="10" rx="1.5"></rect>
-            <rect x="3" y="15" width="8" height="6" rx="1.5"></rect>
-          </svg>
-          <span class="nav-label">Summary</span>
-        </button>
-
-        <div class="nav-group-label">Findings</div>
-        <button type="button" class="nav-item" data-view="discoveries" role="tab" aria-selected="false" title="4 Key Discoveries">
-          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="21" y1="21" x2="16.2" y2="16.2"></line>
-            <line x1="11" y1="8" x2="11" y2="14"></line>
-            <line x1="8" y1="11" x2="14" y2="11"></line>
-          </svg>
-          <span class="nav-label">Key Discoveries</span>
-          <span class="nav-count">4</span>
-        </button>
-
-        <button type="button" class="nav-item" data-view="questions" role="tab" aria-selected="false" title="What Shoppers See (30 Questions)">
-          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-          <span class="nav-label">What Shoppers See</span>
-          <span class="nav-count">30</span>
-        </button>
-
-        <button type="button" class="nav-item" data-view="sources" role="tab" aria-selected="false" title="Websites AI Trusts">
-          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <span class="nav-label">Websites AI Trusts</span>
-        </button>
-
-        <div class="nav-group-label">Action &amp; Proof</div>
-        <button type="button" class="nav-item" data-view="fixes" role="tab" aria-selected="false" title="5 Fixes to Ship">
-          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 11 12 14 22 4"></polyline>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
-          <span class="nav-label">5 Fixes to Ship</span>
-          <span class="nav-count">5</span>
-        </button>
-
-        <button type="button" class="nav-item" data-view="sandbox" role="tab" aria-selected="false" title="Test New Copy">
-          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-          </svg>
-          <span class="nav-label">Test New Copy</span>
-        </button>
-
-        <button type="button" class="nav-item" data-view="method" role="tab" aria-selected="false" title="How We Tested">
-          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"></line>
-            <line x1="12" y1="20" x2="12" y2="4"></line>
-            <line x1="6" y1="20" x2="6" y2="14"></line>
-          </svg>
-          <span class="nav-label">How We Tested</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-foot">
-        <div class="sidebar-meta">
-          <div class="sidebar-meta-line"><span class="status-dot"></span>Weekly check active</div>
-          <div class="sidebar-meta-sub">6,036 AI decisions verified</div>
+            <div>
+              <span class="twt-pin-top">AI Shopping Audit</span>
+              <span class="twt-pin-bot">India &middot; 6,036 Runs</span>
+            </div>
+          </div>
         </div>
-        <div class="sidebar-foot-links">
-          <button type="button" class="text-btn" id="printMemoFooterBtn">Save PDF</button>
-          <span class="sep">&middot;</span>
-          <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">GitHub &nearr;</a>
-        </div>
-      </div>
-    </aside>
 
-    <!-- MAIN CONTENT WORKSPACE -->
-    <div class="workspace">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <nav class="twt-nav" id="tabs" role="tablist" aria-label="Audit sections">
+          <button type="button" class="twt-nav-link is-on" data-view="summary" role="tab" aria-selected="true">Summary</button>
+          <button type="button" class="twt-nav-link" data-view="discoveries" role="tab" aria-selected="false">4 Discoveries</button>
+          <button type="button" class="twt-nav-link" data-view="questions" role="tab" aria-selected="false">What Shoppers See</button>
+          <button type="button" class="twt-nav-link" data-view="fixes" role="tab" aria-selected="false">
+            <span>5 Fixes</span>
+            <span class="twt-nextgen-stamp">+29 pts</span>
+          </button>
+          <button type="button" class="twt-nav-link" data-view="sources" role="tab" aria-selected="false">What AI Reads</button>
+          <button type="button" class="twt-nav-link" data-view="sandbox" role="tab" aria-selected="false">Test Copy</button>
+          <button type="button" class="twt-nav-link" data-view="method" role="tab" aria-selected="false">True Story (Method)</button>
+        </nav>
+
+        <div class="twt-nav-actions">
+          <div class="twt-barkhana-toggle" id="scope" role="group" aria-label="Product category">
+            <button type="button" class="twt-cat-pill is-on" data-cat="all">All</button>
+            <button type="button" class="twt-cat-pill" data-cat="whey">Whey</button>
+            <button type="button" class="twt-cat-pill" data-cat="bars">Bars</button>
+          </div>
+
+          <button type="button" class="twt-icon-action" id="printMemoBtn" title="Save or Print PDF" aria-label="Save or Print PDF">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9V2h12v7"></path>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" height="8" width="12"></rect>
+            </svg>
+          </button>
+
+          <button type="button" class="twt-icon-action twt-mobile-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="7" x2="21" y2="7"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="17" x2="21" y2="17"></line>
             </svg>
           </button>
-          <div class="breadcrumb">
-            <span class="breadcrumb-root">The Whole Truth Foods</span>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current" id="topbarSectionTitle">Summary</span>
-          </div>
         </div>
-
-        <div class="topbar-right">
-          <div class="scope-control" id="scope" role="group" aria-label="Product category filter">
-            <button type="button" class="scope-btn is-on" data-cat="all">All Products</button>
-            <button type="button" class="scope-btn" data-cat="whey">Whey Protein</button>
-            <button type="button" class="scope-btn" data-cat="bars">Protein Bars</button>
-          </div>
-
-          <button type="button" class="btn-quiet" id="printMemoBtn" title="Print or Save Report as PDF">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9V2h12v7"></path>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-              <rect x="6" y="14" height="8" width="12"></rect>
-            </svg>
-            <span>Export PDF</span>
-          </button>
-        </div>
-      </header>
-
-      <main class="main-stage" id="app">
-        <section class="view is-on" id="view-summary" data-view="summary"></section>
-        <section class="view" id="view-discoveries" data-view="discoveries"></section>
-        <section class="view" id="view-questions" data-view="questions"></section>
-        <section class="view" id="view-fixes" data-view="fixes"></section>
-        <section class="view" id="view-sources" data-view="sources"></section>
-        <section class="view" id="view-sandbox" data-view="sandbox"></section>
-        <section class="view" id="view-method" data-view="method"></section>
-      </main>
-
-      <footer class="page-footer">
-        <span>Independent AI shopping visibility study prepared for <strong>The Whole Truth Foods</strong> by Mitesh</span>
-        <span>India Supplement Category &middot; Audited Dec 2026 &middot; Auto-checked Mondays 09:00 IST</span>
-      </footer>
+      </div>
     </div>
-  </div>
 
-  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <!-- 32PX SOLID BLACK TWT ANNOUNCEMENT BAR -->
+    <div class="twt-announce-bar">
+      <div class="twt-announce-inner">
+        <span><strong>#1 Brand in India</strong> - 35.6% AI recommendation share</span>
+        <span class="twt-announce-mid">90 live ChatGPT, Gemini &amp; Claude searches + 5,946 GPU lab tests</span>
+        <span class="twt-announce-right">Auto-checked Mondays 09:00 IST &middot; <u>#nothingtohide</u></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN AUDIT WORKSPACE -->
+  <main class="twt-main" id="app">
+    <section class="view is-on" id="view-summary" data-view="summary"></section>
+    <section class="view" id="view-discoveries" data-view="discoveries"></section>
+    <section class="view" id="view-questions" data-view="questions"></section>
+    <section class="view" id="view-fixes" data-view="fixes"></section>
+    <section class="view" id="view-sources" data-view="sources"></section>
+    <section class="view" id="view-sandbox" data-view="sandbox"></section>
+    <section class="view" id="view-method" data-view="method"></section>
+  </main>
+
   <input type="file" id="abFileInput" accept=".json,application/json" hidden />
 
-  <script src="./data/twt_seed_bundle.js?v=28"></script>
-  <script src="./data/twt_weekly_drift.js?v=28"></script>
-  <script src="./data/twt_deep_insights.js?v=28"></script>
-  <script src="./app.js?v=28"></script>
+  <!-- AUTHENTIC TWT #1A181E DARK FOOTER WITH #C1FF64 LIME ACCENT -->
+  <footer class="twt-footer">
+    <div class="twt-footer-inner">
+      <div class="twt-footer-left">
+        <div class="twt-logo twt-logo-dark">
+          <span class="twt-logo-whole">whole</span>
+          <span class="twt-logo-line">
+            <span>The</span>
+            <svg class="twt-caret-svg" width="13" height="14" viewBox="0 0 16 18" fill="none" aria-hidden="true">
+              <path d="M2.2 15.5L8 3.2L13.8 15.5" stroke="#C1FF64" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Truth</span>
+          </span>
+        </div>
+        <p class="twt-footer-copy">
+          Independent outside-in AI shopping visibility audit prepared for <strong>The Whole Truth Foods</strong> by Mitesh. Every percentage, price, and quote comes from real captured AI answers. Zero placeholders.
+        </p>
+      </div>
+
+      <div class="twt-footer-right">
+        <span class="twt-lime-pill">#nothingtohide &middot; 6,036 Verified Runs</span>
+        <div class="twt-footer-links">
+          <button type="button" class="twt-footer-btn" id="printMemoFooterBtn">Download PDF Report</button>
+          <span>&middot;</span>
+          <a href="https://github.com/snoopywoody/twt-ai-visibility" target="_blank" rel="noopener">View Data &amp; Notebooks on GitHub &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data/twt_seed_bundle.js?v=30"></script>
+  <script src="./data/twt_weekly_drift.js?v=30"></script>
+  <script src="./data/twt_deep_insights.js?v=30"></script>
+  <script src="./app.js?v=30"></script>
 </body>
 </html>
