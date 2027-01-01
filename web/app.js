@@ -1,6 +1,6 @@
 // The Whole Truth Foods: India AI Shopping Visibility
-// Single sculpted typeface (Plus Jakarta Sans, tabular-nums) + Progressive Disclosure:
-// Visuals & crisp 1-line takeaways upfront; full quotes & methodology 1 click away.
+// Authentic TWT Typography: GoodDogNew + ObviouslyNarrow headers everywhere,
+// uniform Plus Jakarta Sans (tabular-nums) body/tables/charts, progressive disclosure.
 // Strictly zero em dashes or en dashes anywhere.
 
 (function () {
@@ -829,7 +829,7 @@
       <section class="grid-2 section-block">
         <div class="paper-sheet paper-pad">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <h2 class="section-title" style="font-size:17px">By AI Assistant</h2>
+            <h2 class="section-title" style="font-size:22px">By AI Assistant</h2>
             <span class="chart-sub">Solid = #1 &middot; Faded = #2/#3</span>
           </div>
           <div>${platformStackedHtml}</div>
@@ -837,7 +837,7 @@
 
         <div class="paper-sheet paper-pad">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <h2 class="section-title" style="font-size:17px">By Shopper Goal</h2>
+            <h2 class="section-title" style="font-size:22px">By Shopper Goal</h2>
             <span class="chart-sub">${qs.length} Indian buyer questions</span>
           </div>
           <div>${goalBarsHtml}</div>
@@ -992,7 +992,7 @@
 
         <div class="callout-note">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
-            <span class="eyebrow" style="margin:0">${esc(mRes.model)} Verdict</span>
+            <span class="pane-kicker" style="margin:0">${esc(mRes.model)} Verdict</span>
             <span class="tag-outline ${mRes.twt_won ? "tag-accent" : "tag-amber"}">Picked: ${esc(mRes.winner_pack)}</span>
           </div>
           <p style="font-size:13.5px;color:var(--ink)">${esc(firstSentence(mRes.reason, 280))}</p>
@@ -1005,15 +1005,15 @@
             <p style="margin-bottom:12px"><strong>Full Verdict:</strong> “${esc(mRes.reason)}”</p>
             <div class="grid-3">
               <div>
-                <div class="eyebrow" style="color:var(--sage)">Helped TWT (${mRes.praised_twt.length})</div>
+                <div class="pane-kicker" style="color:var(--sage)">Helped TWT (${mRes.praised_twt.length})</div>
                 <ul class="bullet-list">${mRes.praised_twt.slice(0, 4).map((c) => `<li class="bullet-item is-good">${esc(c)}</li>`).join("")}</ul>
               </div>
               <div>
-                <div class="eyebrow" style="color:var(--coral)">Hurt TWT (${mRes.penalized_twt.length})</div>
+                <div class="pane-kicker" style="color:var(--coral)">Hurt TWT (${mRes.penalized_twt.length})</div>
                 <ul class="bullet-list">${mRes.penalized_twt.slice(0, 4).map((c) => `<li class="bullet-item is-bad">${esc(c)}</li>`).join("")}</ul>
               </div>
               <div>
-                <div class="eyebrow" style="color:var(--indigo)">Read on Rival (${mRes.noticed_rival.length})</div>
+                <div class="pane-kicker" style="color:var(--indigo)">Read on Rival (${mRes.noticed_rival.length})</div>
                 <ul class="bullet-list">${mRes.noticed_rival.slice(0, 4).map((c) => `<li class="bullet-item">${esc(c)}</li>`).join("")}</ul>
               </div>
             </div>
@@ -1042,7 +1042,7 @@
     return `
       <div class="grid-2" style="margin-bottom:16px">
         <div class="paper-sheet paper-pad" style="padding:16px 20px">
-          <div class="eyebrow" style="margin-bottom:8px">+61% Wrong-SKU Price Inflation (Claude Raw Whey Check)</div>
+          <h3 class="chart-title" style="margin-bottom:8px">+61% Wrong-SKU Price Inflation (Claude Raw Whey Check)</h3>
           <div style="display:flex;flex-direction:column;gap:7px">
             <div>
               <div style="display:flex;justify-content:space-between;font-size:12px"><span>Nakpro Raw Whey</span><strong>Rs 2.65/g</strong></div>
@@ -1089,11 +1089,11 @@
 
           <div class="compare-grid">
             <div class="compare-pane is-before">
-              <div class="eyebrow" style="color:var(--coral);margin-bottom:4px">What AI Claimed (${esc((ev.app || "").toUpperCase())} &middot; ${esc(ev.query_id || "")})</div>
+              <div class="pane-kicker" style="color:var(--coral);margin-bottom:4px">What AI Claimed (${esc((ev.app || "").toUpperCase())} &middot; ${esc(ev.query_id || "")})</div>
               <p style="font-size:13px;color:var(--ink)">${esc(active.ai_claim_summary)}</p>
             </div>
             <div class="compare-pane is-after">
-              <div class="eyebrow" style="color:var(--sage);margin-bottom:4px">Verified TWT Truth &amp; Fix</div>
+              <div class="pane-kicker" style="color:var(--sage);margin-bottom:4px">Verified TWT Truth &amp; Fix</div>
               <p style="font-size:13px;color:var(--ink)">${esc(active.verified_truth)}</p>
             </div>
           </div>
@@ -1243,7 +1243,7 @@
       return `
         <div class="transcript-step">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-            <span class="eyebrow" style="margin:0">Turn ${num} &middot; ${esc(label)}</span>
+            <span class="pane-kicker" style="margin:0">Turn ${num} &middot; ${esc(label)}</span>
             <span class="tag-outline ${won ? "tag-accent" : "tag-amber"}">#1: ${esc(turnObj.rank_1_brand)}</span>
           </div>
           <div class="transcript-prompt">“${esc(promptTxt)}”</div>
@@ -1254,7 +1254,7 @@
     return `
       <div class="paper-sheet paper-pad" style="margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-          <strong style="font-size:15px">Turn-2 Crossover (40 Three-Turn Chats Across 5 Models)</strong>
+          <h3 class="chart-title">Turn-2 Crossover (40 Three-Turn Chats Across 5 Models)</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <span class="tag-outline tag-accent">Question rival sweeteners: ${pct(atk.turn1_pct)} &rarr; ${pct(atk.turn2_pct)} TWT</span>
             <span class="tag-outline tag-amber">Question TWT price/kcal: ${pct(def.turn1_pct)} &rarr; ${pct(def.turn2_pct)} TWT</span>
@@ -1280,7 +1280,7 @@
         <nav class="master-list">${scButtons}</nav>
         <div class="paper-sheet paper-pad">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-            <strong style="font-size:15px">${esc(String(activeDlg.title).replace(/\s*->\s*/g, " -> "))}</strong>
+            <h3 class="card-heading">${esc(String(activeDlg.title).replace(/\s*->\s*/g, " -> "))}</h3>
             <div class="inline-tabs">
               ${availModels.map((m) => `<button type="button" class="inline-tab ${activeDlg.model_key === m.key ? "is-on" : ""}" data-pb-model="${esc(m.key)}">${esc(m.label)}</button>`).join("")}
             </div>
@@ -1398,10 +1398,10 @@
     return `
       <div class="paper-sheet paper-pad">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-          <span class="eyebrow" style="margin:0">${q.id} &middot; ${q.category === "whey" ? "Whey Protein" : "Protein Bars"}</span>
+          <span class="pane-kicker" style="margin:0">${q.id} &middot; ${q.category === "whey" ? "Whey Protein" : "Protein Bars"}</span>
           <span class="tag-outline ${firstCount(q) >= 2 ? "tag-accent" : "tag-amber"}">${firstCount(q)}/3 #1 &middot; ${top3Count(q)}/3 Top 3</span>
         </div>
-        <h2 style="font-size:19px;font-weight:700;letter-spacing:-0.02em;margin-bottom:14px">“${esc(q.text)}”</h2>
+        <h2 class="section-title" style="margin-bottom:14px">“${esc(q.text)}”</h2>
 
         <div class="hairline-grid-3" style="margin-bottom:12px">${summaryStrip}</div>
         ${appRows}
@@ -1419,7 +1419,7 @@
       <div class="toolbar-row">
         <div>
           <div class="eyebrow" style="margin-bottom:2px">90 Verbatim Answers &amp; 331 Cited Links</div>
-          <h1 class="editorial-title" style="font-size:26px">What Shoppers Ask &amp; What AI Replies</h1>
+          <h1 class="editorial-title" style="font-size:32px">What Shoppers Ask &amp; What AI Replies</h1>
         </div>
 
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -1488,8 +1488,8 @@
             <div style="display:flex;align-items:center;gap:12px;min-width:0">
               <span class="fix-acc-num">0${idx + 1}</span>
               <div>
-                <div style="font-size:15px;font-weight:700;color:var(--ink)">${esc(meta.headline)}</div>
-                <div style="font-size:12px;color:var(--ink-muted);margin-top:1px">${esc(meta.speed)} &middot; Upgrades ${esc((ex.queries || []).join(", "))}</div>
+                <h3 class="card-heading">${esc(meta.headline)}</h3>
+                <div style="font-size:12px;color:var(--ink-muted);margin-top:2px">${esc(meta.speed)} &middot; Upgrades ${esc((ex.queries || []).join(", "))}</div>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -1501,11 +1501,11 @@
           <div class="fix-acc-body">
             <div class="grid-2" style="margin-top:14px">
               <div class="compare-pane">
-                <div class="eyebrow" style="color:var(--ink-muted);margin-bottom:3px">Why TWT Loses Today</div>
+                <div class="pane-kicker" style="color:var(--ink-muted);margin-bottom:3px">Why TWT Loses Today</div>
                 <p style="font-size:13px">${esc(meta.why_short)}</p>
               </div>
               <div class="compare-pane is-cobalt">
-                <div class="eyebrow" style="color:var(--indigo);margin-bottom:3px">What We Tested</div>
+                <div class="pane-kicker" style="color:var(--indigo);margin-bottom:3px">What We Tested</div>
                 <p style="font-size:13px;color:var(--ink)">${esc(meta.tested_short)}</p>
               </div>
             </div>
@@ -1513,11 +1513,11 @@
             ${sd ? `
               <div class="compare-grid" style="margin-top:12px">
                 <div class="compare-pane is-before">
-                  <div class="eyebrow" style="color:var(--coral);margin-bottom:3px">Before (${esc(sd.before_pick)} #1)</div>
+                  <div class="pane-kicker" style="color:var(--coral);margin-bottom:3px">Before (${esc(sd.before_pick)} #1)</div>
                   <p style="font-size:12.6px">“${esc(sd.before_reason)}”</p>
                 </div>
                 <div class="compare-pane is-after">
-                  <div class="eyebrow" style="color:var(--sage);margin-bottom:3px">After (${esc(sd.after_pick)} #1)</div>
+                  <div class="pane-kicker" style="color:var(--sage);margin-bottom:3px">After (${esc(sd.after_pick)} #1)</div>
                   <p style="font-size:12.6px;color:var(--ink)">“${esc(sd.after_reason)}”</p>
                 </div>
               </div>` : ""}
@@ -1844,7 +1844,7 @@
         ${preAb ? `
           <div class="callout-note" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
             <div>
-              <span class="eyebrow" style="margin:0">Pre-Tested A100 Result</span>
+              <span class="pane-kicker" style="margin:0">Pre-Tested A100 Result</span>
               <div style="font-size:13.5px;font-weight:600;margin-top:2px">${esc(plainMeta ? plainMeta.short_title : preAb.title)}</div>
             </div>
             <span class="tag-outline tag-accent">${Math.round(preAb.control_win_pct)}% &rarr; ${Math.round(preAb.treatment_win_pct)}% (+${preLift} pts &middot; +${preAb.flips_to_twt} flips)</span>
@@ -1886,7 +1886,7 @@
                 <div class="compare-pane is-before"><strong>Before (${esc(preAb.sample_diff.before_pick)} #1):</strong> “${esc(preAb.sample_diff.before_reason)}”</div>
                 <div class="compare-pane is-after"><strong>After (${esc(preAb.sample_diff.after_pick)} #1):</strong> “${esc(preAb.sample_diff.after_reason)}”</div>
               </div>` : ""}
-            <pre style="white-space:pre-wrap;font-family:var(--font-sans);font-size:12.2px">${escMultiline(sc.competitor_context)}</pre>
+            <pre class="mono-spec">${escMultiline(sc.competitor_context)}</pre>
           </div>
         </details>
       </section>
@@ -2075,7 +2075,7 @@
                 </table>
               </div>
               <div class="callout-note" style="margin-top:10px">
-                <div class="eyebrow" style="margin-bottom:2px">${esc(sel.name)} Sample Output</div>
+                <div class="pane-kicker" style="margin-bottom:2px">${esc(sel.name)} Sample Output</div>
                 <p style="font-size:12.6px">“${esc(sel.sample_trace)}”</p>
               </div>
             </div>
